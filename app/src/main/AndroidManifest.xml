@@ -56,6 +56,16 @@
             android:theme="@style/AppTheme" />
 
         <activity
+            android:name="org.andstatus.todoagenda.WidgetClickActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:finishOnTaskLaunch="true"
+            android:launchMode="singleTop"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.ToDoAgenda.WidgetClick" />
+
+        <activity
             android:name="org.andstatus.todoagenda.WidgetConfigurationActivity"
             android:excludeFromRecents="true"
             android:finishOnTaskLaunch="true"

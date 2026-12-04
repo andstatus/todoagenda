@@ -1,6 +1,8 @@
 package org.andstatus.todoagenda.widget
 
 import android.content.Intent
+import android.util.Log
+import org.andstatus.todoagenda.WidgetClickActivity
 import org.andstatus.todoagenda.RemoteViewsFactory
 import org.andstatus.todoagenda.layout.TimeSection
 import org.andstatus.todoagenda.prefs.InstanceSettings
@@ -107,7 +109,25 @@ abstract class WidgetEntry protected constructor(
                 .formatDate(entryDate)
         }
 
-    fun newOnClickFillInIntent(): Intent = Intent().putExtra(EXTRA_WIDGET_ENTRY_ID, entryId)
+    /**
+     * Data, which is added to a click on this entry.
+     *
+     * The whole destination intent is put into the click, so the click can be served after this
+     * app's process was killed and after the entries were reloaded (they get new [entryId]s).
+     * [entryId] is kept as a fallback for clicks on entries of previously drawn lists.
+     */
+    fun newOnClickFillInIntent(destination: Intent?): Intent =
+        Intent()
+            .putExtra(EXTRA_WIDGET_ENTRY_ID, entryId)
+            .apply {
+                destination?.let {
+                    try {
+                        putExtra(WidgetClickActivity.EXTRA_WIDGET_DESTINATION, it.toUri(Intent.URI_INTENT_SCHEME))
+                    } catch (e: Exception) {
+                        Log.w(TAG, "Unable to serialize destination of $this", e)
+                    }
+                }
+            }
 
     override fun toString(): String =
         entryPosition.value + " [" +
@@ -146,6 +166,7 @@ abstract class WidgetEntry protected constructor(
         get() = this as? CalendarEntry ?: error("Should be CalendarEntry: $this")
 
     companion object {
+        private val TAG = WidgetEntry::class.java.simpleName
         val EXTRA_WIDGET_ENTRY_ID: String = RemoteViewsFactory.PACKAGE + ".extra.WIDGET_ENTRY_ID"
         private val idGenerator = AtomicLong(0)
 

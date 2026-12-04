@@ -23,7 +23,9 @@ import org.andstatus.todoagenda.prefs.OrderedEventSource
 import org.andstatus.todoagenda.prefs.colors.BackgroundColorPref
 import org.andstatus.todoagenda.prefs.colors.Shading
 import org.andstatus.todoagenda.prefs.colors.TextColorPref
+import org.andstatus.todoagenda.util.CalendarIntentUtil
 import org.andstatus.todoagenda.util.InstanceId
+import org.andstatus.todoagenda.util.IntentUtil
 import org.andstatus.todoagenda.util.MyClock
 import org.andstatus.todoagenda.util.RemoteViewsUtil
 import org.andstatus.todoagenda.util.StringUtil
@@ -83,7 +85,7 @@ class RemoteViewsFactory(
         if (position < widgetEntries.size) {
             val views = getRemoteViewsAt(position) ?: return null
             val entry = widgetEntries[position]
-            views.setOnClickFillInIntent(R.id.event_entry, entry.newOnClickFillInIntent())
+            views.setOnClickFillInIntent(R.id.event_entry, newOnClickFillInIntent(entry))
             if (position == widgetEntries.size - 1) {
                 InstanceState.listRedrawn(widgetId)
             }
@@ -114,6 +116,9 @@ class RemoteViewsFactory(
         }
         return null
     }
+
+    private fun newOnClickFillInIntent(entry: WidgetEntry): Intent =
+        entry.newOnClickFillInIntent(visualizerFor(entry)?.newViewEntryIntent(entry))
 
     private val settings: InstanceSettings
         get() = AllSettings.instanceFromId(context, widgetId)
@@ -473,10 +478,11 @@ class RemoteViewsFactory(
             for (id in HEADER_DATE_VIEW_IDS) {
                 rv.setViewVisibility(id, if (id == viewId) View.VISIBLE else View.GONE)
             }
-            rv.setOnClickPendingIntent(
-                viewId,
-                getActionPendingIntent(settings, ACTION_OPEN_CALENDAR),
-            )
+            getActivityPendingIntent(
+                settings,
+                ACTION_OPEN_CALENDAR,
+                CalendarIntentUtil.newOpenCalendarAtDayIntent(DateTime(settings.timeZone)),
+            )?.let { rv.setOnClickPendingIntent(viewId, it) }
             val formattedDate =
                 settings
                     .widgetHeaderDateFormatter()
@@ -553,10 +559,14 @@ class RemoteViewsFactory(
                 rv.setViewVisibility(R.id.add_event, View.GONE)
             } else {
                 rv.setViewVisibility(R.id.add_event, View.VISIBLE)
-                rv.setOnClickPendingIntent(
-                    R.id.add_event,
-                    getActionPendingIntent(settings, ACTION_ADD_CALENDAR_EVENT),
-                )
+                val addEventIntent =
+                    settings
+                        .getFirstSource(true)
+                        .source.providerType
+                        .getEventProvider(settings.context, settings.widgetId)
+                        .addEventIntent
+                getActivityPendingIntent(settings, ACTION_ADD_CALENDAR_EVENT, addEventIntent)
+                    ?.let { rv.setOnClickPendingIntent(R.id.add_event, it) }
                 RemoteViewsUtil.setHeaderButtonSize(settings, rv, R.id.add_event)
             }
         }
@@ -569,10 +579,14 @@ class RemoteViewsFactory(
                 rv.setViewVisibility(R.id.add_task, View.GONE)
             } else {
                 rv.setViewVisibility(R.id.add_task, View.VISIBLE)
-                rv.setOnClickPendingIntent(
-                    R.id.add_task,
-                    getActionPendingIntent(settings, ACTION_ADD_TASK),
-                )
+                val addTaskIntent =
+                    settings
+                        .getFirstSource(false)
+                        .source.providerType
+                        .getEventProvider(settings.context, settings.widgetId)
+                        .addEventIntent
+                getActivityPendingIntent(settings, ACTION_ADD_TASK, addTaskIntent)
+                    ?.let { rv.setOnClickPendingIntent(R.id.add_task, it) }
                 RemoteViewsUtil.setHeaderButtonSize(settings, rv, R.id.add_task)
             }
         }
@@ -592,10 +606,11 @@ class RemoteViewsFactory(
             settings: InstanceSettings,
             rv: RemoteViews,
         ) {
-            rv.setOnClickPendingIntent(
-                R.id.overflow_menu,
-                getActionPendingIntent(settings, ACTION_CONFIGURE),
-            )
+            getActivityPendingIntent(
+                settings,
+                ACTION_CONFIGURE,
+                MainActivity.intentToConfigure(settings.context, settings.widgetId),
+            )?.let { rv.setOnClickPendingIntent(R.id.overflow_menu, it) }
             RemoteViewsUtil.setHeaderButtonSize(settings, rv, R.id.overflow_menu)
         }
 
@@ -626,14 +641,14 @@ class RemoteViewsFactory(
                 factory.getRemoteViewsAt(position)?.let { views ->
                     // Collection children cannot have their own PendingIntent; the click is
                     // resolved by the pending intent template on the ListView below.
-                    views.setOnClickFillInIntent(R.id.event_entry, entry.newOnClickFillInIntent())
+                    views.setOnClickFillInIntent(R.id.event_entry, factory.newOnClickFillInIntent(entry))
                     items.addItem(factory.getItemId(position), views)
                 }
             }
             rv.setRemoteAdapter(R.id.event_list, items.build())
             rv.setPendingIntentTemplate(
                 R.id.event_list,
-                getActionPendingIntent(settings, ACTION_VIEW_ENTRY),
+                getEntryTemplatePendingIntent(settings),
             )
             InstanceState.listRedrawn(settings.widgetId)
             Log.d(TAG, "${settings.widgetId} configureWidgetEntriesCollection, items:${factory.widgetEntries.size}")
@@ -649,7 +664,7 @@ class RemoteViewsFactory(
             rv.setRemoteAdapter(R.id.event_list, intent)
             rv.setPendingIntentTemplate(
                 R.id.event_list,
-                getActionPendingIntent(settings, ACTION_VIEW_ENTRY),
+                getEntryTemplatePendingIntent(settings),
             )
         }
 
@@ -667,7 +682,7 @@ class RemoteViewsFactory(
                 factory.getRemoteViewsAt(position)?.let { views ->
                     views.setOnClickPendingIntent(
                         R.id.event_entry,
-                        getEntryPendingIntent(settings, entry.entryId),
+                        getEntryPendingIntent(settings, position, factory.newOnClickFillInIntent(entry)),
                     )
                     rv.addView(R.id.event_list, views)
                 }
@@ -690,32 +705,24 @@ class RemoteViewsFactory(
             RemoteViewsUtil.setHeaderButtonSize(settings, rv, R.id.go_to_today)
         }
 
+        /**
+         * A row of a non-scrollable layout gets its own pending intent, so the destination may be
+         * passed untouched. An activity pending intent is used, because since Android 17
+         * a background process isn't allowed to start an activity (see issue #210).
+         */
         private fun getEntryPendingIntent(
             settings: InstanceSettings,
-            entryId: Long,
+            position: Int,
+            fillInIntent: Intent,
         ): PendingIntent {
-            val requestCode = ACTION_VIEW_ENTRY.hashCode() + settings.widgetId
+            val requestCode = ACTION_VIEW_ENTRY.hashCode() + settings.widgetId * MAX_NUMBER_OF_WIDGETS + position
             val intent =
-                Intent(
-                    settings.context.applicationContext,
-                    EnvironmentChangedReceiver::class.java,
-                ).setAction(ACTION_VIEW_ENTRY)
-                    .setData(
-                        (
-                            "intent:" +
-                                ACTION_VIEW_ENTRY.lowercase(MyLocale.locale) +
-                                settings.widgetId +
-                                ":" +
-                                entryId
-                        ).toUri(),
-                    ).putExtra(
-                        AppWidgetManager.EXTRA_APPWIDGET_ID,
-                        settings.widgetId,
-                    ).putExtra(
-                        WidgetEntry.EXTRA_WIDGET_ENTRY_ID,
-                        entryId,
-                    )
-            return PendingIntent.getBroadcast(
+                Intent(settings.context.applicationContext, WidgetClickActivity::class.java)
+                    .setAction(ACTION_VIEW_ENTRY)
+                    .setData(("intent:" + ACTION_VIEW_ENTRY.lowercase(MyLocale.locale) + settings.widgetId).toUri())
+                    .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, settings.widgetId)
+                    .putExtras(fillInIntent)
+            return PendingIntent.getActivity(
                 settings.context,
                 requestCode,
                 intent,
@@ -723,6 +730,29 @@ class RemoteViewsFactory(
             )
         }
 
+        /**
+         * A click on a row of a scrollable layout is resolved by the widget host: it merges this
+         * template with the row's fill-in intent, which carries the destination of the row.
+         */
+        private fun getEntryTemplatePendingIntent(settings: InstanceSettings): PendingIntent {
+            val requestCode = ACTION_VIEW_ENTRY.hashCode() + settings.widgetId
+            val intent =
+                Intent(settings.context.applicationContext, WidgetClickActivity::class.java)
+                    .setAction(ACTION_VIEW_ENTRY)
+                    .setData(("intent:" + ACTION_VIEW_ENTRY.lowercase(MyLocale.locale) + settings.widgetId).toUri())
+                    .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, settings.widgetId)
+            // A mutable pending intent is required, because the widget host adds the row's data
+            var flags = PendingIntent.FLAG_UPDATE_CURRENT
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                flags += PendingIntent.FLAG_MUTABLE
+            }
+            return PendingIntent.getActivity(settings.context, requestCode, intent, flags)
+        }
+
+        /**
+         * Actions, which only update the widget. They don't open any screen, so no activity
+         * restrictions apply and a broadcast is enough.
+         */
         fun getActionPendingIntent(
             settings: InstanceSettings,
             action: String,
@@ -734,11 +764,42 @@ class RemoteViewsFactory(
                     .setAction(action)
                     .setData(("intent:" + action.lowercase(MyLocale.locale) + settings.widgetId).toUri())
                     .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, settings.widgetId)
-            var flags = PendingIntent.FLAG_UPDATE_CURRENT
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                flags += PendingIntent.FLAG_MUTABLE
-            }
-            return PendingIntent.getBroadcast(settings.context, requestCode, intent, flags)
+            return PendingIntent.getBroadcast(
+                settings.context,
+                requestCode,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+        }
+
+        /**
+         * An action, which opens a screen. Such a click must be dispatched by an activity pending
+         * intent: since Android 17 a background process (a broadcast receiver in particular)
+         * isn't allowed to start an activity (see issue #210).
+         */
+        private fun getActivityPendingIntent(
+            settings: InstanceSettings,
+            action: String,
+            activityIntent: Intent?,
+        ): PendingIntent? {
+            if (activityIntent == null) return null
+            val requestCode = action.hashCode() + settings.widgetId
+            val toStart =
+                if (activityIntent.component != null) {
+                    activityIntent
+                } else {
+                    IntentUtil.firstResolvable(
+                        settings.context,
+                        activityIntent,
+                        CalendarIntentUtil.newOpenCalendarAtDayIntent(DateTime(settings.timeZone)),
+                    )
+                } ?: return null
+            return PendingIntent.getActivity(
+                settings.context,
+                requestCode,
+                toStart.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
         }
     }
 }
