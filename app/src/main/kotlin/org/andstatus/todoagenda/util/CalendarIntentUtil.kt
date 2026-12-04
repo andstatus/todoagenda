@@ -17,7 +17,8 @@ object CalendarIntentUtil {
         val builder = CalendarContract.CONTENT_URI.buildUpon()
         builder.appendPath(TIME)
         ContentUris.appendId(builder, goToTime.millis)
-        intent.setData(builder.build())
+        // Calendar apps register for the "time/epoch" data type, not for the path alone
+        intent.setDataAndType(builder.build(), "time/epoch")
         return intent
     }
 
@@ -26,7 +27,7 @@ object CalendarIntentUtil {
             .withMillisOfSecond(0)
         val endTime = beginTime.plusHours(1)
         return IntentUtil.newIntent(Intent.ACTION_INSERT)
-            .setData(CalendarContract.Events.CONTENT_URI)
+            .setDataAndType(CalendarContract.Events.CONTENT_URI, "vnd.android.cursor.item/event")
             .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, beginTime.millis)
             .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, endTime.millis)
     }

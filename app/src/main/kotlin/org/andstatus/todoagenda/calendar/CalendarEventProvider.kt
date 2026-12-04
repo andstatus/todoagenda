@@ -274,7 +274,11 @@ class CalendarEventProvider(
 
     fun newViewEventIntent(event: CalendarEvent): Intent {
         val intent = IntentUtil.newViewIntent()
-        intent.data = ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, event.eventId)
+        // Calendar apps register for this data type, not for the event URI path alone
+        intent.setDataAndType(
+            ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, event.eventId),
+            "vnd.android.cursor.item/event",
+        )
         intent.putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, event.startMillis)
         intent.putExtra(CalendarContract.EXTRA_EVENT_END_TIME, event.endMillis)
         return intent

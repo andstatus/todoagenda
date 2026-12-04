@@ -8,6 +8,14 @@
     <uses-permission android:name="org.tasks.permission.READ_TASKS" />
 
     <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="content" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.INSERT" />
+            <data android:scheme="content" />
+        </intent>
         <provider
             android:authorities="org.tasks"
             android:exported="false" />
