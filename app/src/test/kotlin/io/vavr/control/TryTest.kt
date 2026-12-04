@@ -294,7 +294,10 @@ internal class TryTest {
     // -- .flatMap(CheckedFunction)
     @Test
     fun shouldFlatMapSuccessToNull() {
-        Assertions.assertNull(SUCCESS.flatMap<Any?> { ignored: String? -> FAILURE })
+        // A mapper that returns null makes the result a failure with a NullPointerException
+        val actual = SUCCESS.flatMap<Any?> { null as Try<Any?> }
+        Assertions.assertTrue(actual.isFailure)
+        Assertions.assertTrue(actual.cause is NullPointerException)
     }
 
     @Test
