@@ -592,7 +592,7 @@ private constructor() : Iterable<T>, Serializable {
         }
 
         override val cause: Throwable
-            get() = throw UnsupportedOperationException("get cause on Success")
+            get() = throw UnsupportedOperationException("getCause() on Success")
 
         override val isFailure: Boolean = false
 
