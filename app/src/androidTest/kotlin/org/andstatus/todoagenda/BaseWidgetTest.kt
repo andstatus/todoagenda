@@ -59,14 +59,14 @@ abstract class BaseWidgetTest : AnnotationSpec() {
         provider.updateAppSettings(tag)
         if (provider.usesActualWidget) {
             InstanceState.clear(provider.widgetId)
-            EnvironmentChangedReceiver.updateWidget(provider.context, provider.widgetId)
+            updateWidget(provider.context, provider.widgetId)
             if (!RemoteViewsFactory.factories.containsKey(provider.widgetId)) {
                 waitForRemoteViewsFactoryCreation()
             }
             waitTillWidgetIsUpdated(tag)
             waitTillWidgetIsReloaded(tag)
             waitTillWidgetIsRedrawn(tag)
-            EnvironmentChangedReceiver.sleep(1000)
+            mySleep(1000)
             if (InstanceState[provider.widgetId].listReloaded == 0L) {
                 Log.d(tag, provider.widgetId.toString() + " was not reloaded by a Launcher")
                 factory.onDataSetChanged()
@@ -83,7 +83,7 @@ abstract class BaseWidgetTest : AnnotationSpec() {
         while (RemoteViewsFactory.factories[settings.widgetId] == null &&
             abs(System.currentTimeMillis() - start) < MAX_MILLIS_TO_WAIT_FOR_FACTORY_CREATION
         ) {
-            EnvironmentChangedReceiver.sleep(20)
+            mySleep(20)
         }
     }
 
@@ -94,7 +94,7 @@ abstract class BaseWidgetTest : AnnotationSpec() {
                 Log.d(tag, provider.widgetId.toString() + " updated")
                 break
             }
-            EnvironmentChangedReceiver.sleep(20)
+            mySleep(20)
         }
     }
 
@@ -105,7 +105,7 @@ abstract class BaseWidgetTest : AnnotationSpec() {
                 Log.d(tag, provider.widgetId.toString() + " reloaded")
                 break
             }
-            EnvironmentChangedReceiver.sleep(20)
+            mySleep(20)
         }
     }
 
@@ -116,7 +116,7 @@ abstract class BaseWidgetTest : AnnotationSpec() {
                 Log.d(tag, provider.widgetId.toString() + " redrawn")
                 break
             }
-            EnvironmentChangedReceiver.sleep(20)
+            mySleep(20)
         }
     }
 
@@ -171,5 +171,13 @@ abstract class BaseWidgetTest : AnnotationSpec() {
         val TAG: String = BaseWidgetTest::class.java.simpleName
         private const val MAX_MILLIS_TO_WAIT_FOR_LAUNCHER = 2000
         private const val MAX_MILLIS_TO_WAIT_FOR_FACTORY_CREATION = 40000
+
+        fun mySleep(millis: Int) {
+            try {
+                Thread.sleep(millis.toLong())
+            } catch (_: InterruptedException) {
+                // Ignored
+            }
+        }
     }
 }

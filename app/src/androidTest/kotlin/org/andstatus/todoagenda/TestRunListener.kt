@@ -1,6 +1,7 @@
 package org.andstatus.todoagenda
 
 import android.util.Log
+import org.andstatus.todoagenda.BaseWidgetTest.Companion.mySleep
 import org.andstatus.todoagenda.prefs.AllSettings
 import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.provider.FakeCalendarContentProvider
@@ -13,7 +14,7 @@ import org.junit.runner.notification.RunListener
 class TestRunListener : RunListener() {
     init {
         Log.i(TAG, "TestRunListener created")
-        EnvironmentChangedReceiver.sleep(5000)
+        mySleep(5000)
     }
 
     @Throws(Exception::class)
@@ -25,7 +26,7 @@ class TestRunListener : RunListener() {
 
     private fun restoreApp() {
         Log.i(TAG, "On restore app")
-        EnvironmentChangedReceiver.sleep(2000)
+        mySleep(2000)
         FakeCalendarContentProvider.Companion.tearDown()
         AllSettings.forget()
         EventProviderType.forget()

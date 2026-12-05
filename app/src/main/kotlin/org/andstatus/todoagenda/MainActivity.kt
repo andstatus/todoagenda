@@ -117,7 +117,7 @@ class MainActivity :
                 View.GONE
             }
 
-        EnvironmentChangedReceiver.updateAllWidgets(this)
+        updateAllWidgets(this)
     }
 
     private fun fillWidgetList() {

@@ -39,7 +39,7 @@ class WidgetConfigurationActivity :
         super.onPause()
         if (saveOnPause) {
             ApplicationPreferences.save(this, widgetId)
-            EnvironmentChangedReceiver.updateWidget(this, widgetId)
+            updateWidget(this, widgetId)
         }
     }
 

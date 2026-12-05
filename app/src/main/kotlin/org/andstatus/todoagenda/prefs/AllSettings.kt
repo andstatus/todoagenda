@@ -9,6 +9,7 @@ import org.andstatus.todoagenda.R
 import org.andstatus.todoagenda.prefs.MyLocale.setLocale
 import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.provider.WidgetData
+import org.andstatus.todoagenda.updateWidget
 import org.json.JSONObject
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
@@ -42,7 +43,7 @@ object AllSettings {
                 if (save(TAG, "newInstance", settings)) {
                     EventProviderType.initialize(context, true)
                     EnvironmentChangedReceiver.registerReceivers(instances)
-                    EnvironmentChangedReceiver.updateWidget(context, widgetId)
+                    updateWidget(context, widgetId)
                 }
             }
             return settings
