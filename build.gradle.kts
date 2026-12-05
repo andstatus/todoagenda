@@ -1,5 +1,4 @@
 buildscript {
-    val kotlinVersion = "2.2.10"
     val targetSdkVersion = 37
 
     repositories {
@@ -9,7 +8,9 @@ buildscript {
 
     dependencies {
         classpath("com.android.tools.build:gradle:9.5.3")
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
+        // https://kotlinlang.org/docs/releases.html#release-details
+        // https://mvnrepository.com/artifact/org.jetbrains.kotlin/kotlin-gradle-plugin
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")
     }
 
     // https://github.com/facebook/flipper/issues/146#issuecomment-463667556
@@ -20,10 +21,6 @@ buildscript {
             }
         }
     }
-}
-
-plugins {
-    id("org.jetbrains.kotlin.jvm") version "2.2.10"
 }
 
 extra["compileSdkVersion"] = 37
@@ -43,7 +40,6 @@ extra["preferenceVersion"] = "1.2.1"
 extra["testCoreVersion"] = "1.7.0"
 extra["testRulesVersion"] = "1.7.0"
 extra["testRunnerVersion"] = "1.7.0"
-extra["kotlinVersion"] = "2.2.10" // https://kotlinlang.org/docs/releases.html#release-details
 extra["ktxVersion"] = "1.19.1" // https://androidx.tech/artifacts/core/core-ktx/
 
 allprojects {

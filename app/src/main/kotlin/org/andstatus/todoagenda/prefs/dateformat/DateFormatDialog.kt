@@ -61,7 +61,7 @@ class DateFormatDialog(
     override fun onCreateDialogView(context: Context): View {
         val dialogView = LayoutInflater.from(context).inflate(R.layout.dateformat_preference, null) as LinearLayout
         typeSpinner =
-            dialogView.findViewById<Spinner?>(R.id.date_format_type).also {
+            checkNotNull(dialogView.findViewById<Spinner>(R.id.date_format_type)).also {
                 val adapter: ArrayAdapter<CharSequence> =
                     ArrayAdapter<CharSequence>(
                         context,
@@ -74,12 +74,12 @@ class DateFormatDialog(
                 it.setOnItemSelectedListener(this)
             }
         customPatternText =
-            dialogView.findViewById<EditText?>(R.id.custom_pattern).apply {
+            checkNotNull(dialogView.findViewById<EditText>(R.id.custom_pattern)).apply {
                 setText(preference.value.pattern)
                 addTextChangedListener(this@DateFormatDialog)
             }
         sampleDateText =
-            dialogView.findViewById<EditText?>(R.id.sample_date).apply {
+            checkNotNull(dialogView.findViewById<EditText>(R.id.sample_date)).apply {
                 setText(getSampleDateText())
                 addTextChangedListener(this@DateFormatDialog)
             }

@@ -52,7 +52,7 @@ internal object HexEdit {
 
             override fun afterTextChanged(s: Editable) {}
             private fun shouldTrimAlphaDigits(): Boolean {
-                return hexEdit.filters == withoutAlphaDigits
+                return hexEdit.filters.contentEquals(withoutAlphaDigits)
             }
         }
 

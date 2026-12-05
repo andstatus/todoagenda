@@ -1,6 +1,5 @@
 plugins {
     id("com.android.library")
-    id("org.jetbrains.kotlin.android")
 }
 
 extra["bintrayRepo"] = "maven"
@@ -40,8 +39,6 @@ android {
 
     defaultConfig {
         minSdk = rootMinSdkVersion
-        (this as com.android.build.gradle.internal.dsl.DefaultConfig)
-            .targetSdkVersion(rootTargetSdkVersion)
     }
     buildTypes {
         getByName("release") {
@@ -52,8 +49,11 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlinOptions {
-        jvmTarget = "11"
+    testOptions {
+        targetSdk = rootTargetSdkVersion
+    }
+    lint {
+        targetSdk = rootTargetSdkVersion
     }
     namespace = "com.rarepebble.colorpicker"
 }

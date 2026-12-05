@@ -200,7 +200,7 @@ class ColorPreference
                                 standardiseColorDigits(defaultValue.toString()),
                             )
                         }
-                    )!!
+                    )
                 }
 
             private fun standardiseColorDigits(s: String?): String? =
