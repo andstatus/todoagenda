@@ -48,21 +48,26 @@ fun gotoToday(
     val factory: RemoteViewsFactory? = RemoteViewsFactory.factories[widgetId]
     val position1 = factory?.tomorrowsPosition ?: 0
     val position2 = factory?.todaysPosition ?: 0
-    gotoPosition(context, widgetId, position1)
+    gotoPosition(context, settings, widgetId, position1)
     if (position1 >= 0 && position2 >= 0 && position1 != position2) {
-        EnvironmentChangedReceiver.sleep(1000)
+        val appContext = context.applicationContext
+        Handler(Looper.getMainLooper()).postDelayed(
+            { gotoPosition(appContext, settings, widgetId, position2) },
+            1000,
+        )
+    } else {
+        gotoPosition(context, settings, widgetId, position2)
     }
-    gotoPosition(context, widgetId, position2)
 }
 
 private fun gotoPosition(
     context: Context,
+    settings: InstanceSettings,
     widgetId: Int,
     position: Int,
 ) {
     if (widgetId == 0 || position < 0) return
     val appWidgetManager = AppWidgetManager.getInstance(context)
-    val settings = AllSettings.instanceFromId(context, widgetId)
     val rv =
         RemoteViews(
             context.packageName,

@@ -667,7 +667,7 @@ class RemoteViewsFactory(
                 factory.getRemoteViewsAt(position)?.let { views ->
                     views.setOnClickPendingIntent(
                         R.id.event_entry,
-                        getEntryPendingIntent(settings, entry.entryId),
+                        getActionPendingIntent(settings, ACTION_VIEW_ENTRY, entry.entryId),
                     )
                     rv.addView(R.id.event_list, views)
                 }
@@ -690,55 +690,37 @@ class RemoteViewsFactory(
             RemoteViewsUtil.setHeaderButtonSize(settings, rv, R.id.go_to_today)
         }
 
-        private fun getEntryPendingIntent(
-            settings: InstanceSettings,
-            entryId: Long,
-        ): PendingIntent {
-            val requestCode = ACTION_VIEW_ENTRY.hashCode() + settings.widgetId
-            val intent =
-                Intent(
-                    settings.context.applicationContext,
-                    EnvironmentChangedReceiver::class.java,
-                ).setAction(ACTION_VIEW_ENTRY)
-                    .setData(
-                        (
-                            "intent:" +
-                                ACTION_VIEW_ENTRY.lowercase(MyLocale.locale) +
-                                settings.widgetId +
-                                ":" +
-                                entryId
-                        ).toUri(),
-                    ).putExtra(
-                        AppWidgetManager.EXTRA_APPWIDGET_ID,
-                        settings.widgetId,
-                    ).putExtra(
-                        WidgetEntry.EXTRA_WIDGET_ENTRY_ID,
-                        entryId,
-                    )
-            return PendingIntent.getBroadcast(
-                settings.context,
-                requestCode,
-                intent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-            )
-        }
-
-        fun getActionPendingIntent(
+        private fun getActionPendingIntent(
             settings: InstanceSettings,
             action: String,
+            entryId: Long? = null,
         ): PendingIntent {
             // We need unique request codes for each widget
             val requestCode = action.hashCode() + settings.widgetId
+            val widgetId = settings.widgetId
+            val data = "intent:$action:$widgetId" + (entryId?.let { ":$it" } ?: "")
             val intent =
-                Intent(settings.context.applicationContext, EnvironmentChangedReceiver::class.java)
+                Intent(settings.context, WidgetClickActivity::class.java)
                     .setAction(action)
-                    .setData(("intent:" + action.lowercase(MyLocale.locale) + settings.widgetId).toUri())
-                    .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, settings.widgetId)
-            var flags = PendingIntent.FLAG_UPDATE_CURRENT
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                flags += PendingIntent.FLAG_MUTABLE
+                    .setData(data.toUri())
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId)
+            if (entryId != null) {
+                intent.putExtra(WidgetEntry.EXTRA_WIDGET_ENTRY_ID, entryId)
             }
-            return PendingIntent.getBroadcast(settings.context, requestCode, intent, flags)
+            // Collection rows supply their entry ID through a fill-in intent.
+            val mutability =
+                if (action == ACTION_VIEW_ENTRY && entryId == null) {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0
+                } else {
+                    PendingIntent.FLAG_IMMUTABLE
+                }
+            return PendingIntent.getActivity(
+                settings.context,
+                requestCode,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT or mutability,
+            )
         }
     }
 }
