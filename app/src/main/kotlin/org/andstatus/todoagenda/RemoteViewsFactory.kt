@@ -667,7 +667,7 @@ class RemoteViewsFactory(
                 factory.getRemoteViewsAt(position)?.let { views ->
                     views.setOnClickPendingIntent(
                         R.id.event_entry,
-                        getEntryPendingIntent(settings, entry.entryId),
+                        getEntryPendingIntent(settings, position, entry.entryId),
                     )
                     rv.addView(R.id.event_list, views)
                 }
@@ -690,32 +690,24 @@ class RemoteViewsFactory(
             RemoteViewsUtil.setHeaderButtonSize(settings, rv, R.id.go_to_today)
         }
 
+        /**
+         * A row of a non-scrollable layout gets its own pending intent, so each row may point to
+         * its own destination. An activity pending intent is used, because a background process
+         * isn't allowed to start an activity since Android 17 (see issue #210).
+         */
         private fun getEntryPendingIntent(
             settings: InstanceSettings,
+            position: Int,
             entryId: Long,
         ): PendingIntent {
-            val requestCode = ACTION_VIEW_ENTRY.hashCode() + settings.widgetId
+            val requestCode = ACTION_VIEW_ENTRY.hashCode() + settings.widgetId * MAX_NUMBER_OF_WIDGETS + position
             val intent =
-                Intent(
-                    settings.context.applicationContext,
-                    EnvironmentChangedReceiver::class.java,
-                ).setAction(ACTION_VIEW_ENTRY)
-                    .setData(
-                        (
-                            "intent:" +
-                                ACTION_VIEW_ENTRY.lowercase(MyLocale.locale) +
-                                settings.widgetId +
-                                ":" +
-                                entryId
-                        ).toUri(),
-                    ).putExtra(
-                        AppWidgetManager.EXTRA_APPWIDGET_ID,
-                        settings.widgetId,
-                    ).putExtra(
-                        WidgetEntry.EXTRA_WIDGET_ENTRY_ID,
-                        entryId,
-                    )
-            return PendingIntent.getBroadcast(
+                Intent(settings.context.applicationContext, WidgetClickActivity::class.java)
+                    .setAction(ACTION_VIEW_ENTRY)
+                    .setData(("intent:" + ACTION_VIEW_ENTRY.lowercase(MyLocale.locale) + settings.widgetId).toUri())
+                    .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, settings.widgetId)
+                    .putExtra(WidgetEntry.EXTRA_WIDGET_ENTRY_ID, entryId)
+            return PendingIntent.getActivity(
                 settings.context,
                 requestCode,
                 intent,
@@ -723,22 +715,38 @@ class RemoteViewsFactory(
             )
         }
 
+        /** Actions, which open a screen. They are dispatched by [WidgetClickActivity]. */
+        private val UI_ACTIONS =
+            setOf(ACTION_OPEN_CALENDAR, ACTION_ADD_CALENDAR_EVENT, ACTION_ADD_TASK, ACTION_CONFIGURE, ACTION_VIEW_ENTRY)
+
         fun getActionPendingIntent(
             settings: InstanceSettings,
             action: String,
         ): PendingIntent {
             // We need unique request codes for each widget
             val requestCode = action.hashCode() + settings.widgetId
+            val opensScreen = UI_ACTIONS.contains(action)
             val intent =
-                Intent(settings.context.applicationContext, EnvironmentChangedReceiver::class.java)
-                    .setAction(action)
+                Intent(
+                    settings.context.applicationContext,
+                    if (opensScreen) WidgetClickActivity::class.java else EnvironmentChangedReceiver::class.java,
+                ).setAction(action)
                     .setData(("intent:" + action.lowercase(MyLocale.locale) + settings.widgetId).toUri())
                     .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, settings.widgetId)
             var flags = PendingIntent.FLAG_UPDATE_CURRENT
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                flags += PendingIntent.FLAG_MUTABLE
+                // Only the template of a collection's rows needs a mutable pending intent
+                flags += if (action == ACTION_VIEW_ENTRY) {
+                    PendingIntent.FLAG_MUTABLE
+                } else {
+                    PendingIntent.FLAG_IMMUTABLE
+                }
             }
-            return PendingIntent.getBroadcast(settings.context, requestCode, intent, flags)
+            return if (opensScreen) {
+                PendingIntent.getActivity(settings.context, requestCode, intent, flags)
+            } else {
+                PendingIntent.getBroadcast(settings.context, requestCode, intent, flags)
+            }
         }
     }
 }
