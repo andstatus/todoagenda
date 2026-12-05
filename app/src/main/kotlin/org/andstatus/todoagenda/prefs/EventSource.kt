@@ -2,9 +2,12 @@ package org.andstatus.todoagenda.prefs
 
 import android.graphics.Color
 import android.util.Log
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import org.andstatus.todoagenda.provider.EventProviderType
-import org.json.JSONException
-import org.json.JSONObject
+import org.andstatus.todoagenda.util.optInt
+import org.andstatus.todoagenda.util.optString
 
 class EventSource(
     val providerType: EventProviderType,
@@ -53,19 +56,13 @@ class EventSource(
         return this
     }
 
-    fun toJson(): JSONObject {
-        val json = JSONObject()
-        try {
-            json.put(KEY_PROVIDER_TYPE, providerType.id)
-            json.put(KEY_ID, id)
-            json.put(KEY_TITLE, title)
-            json.put(KEY_SUMMARY, summary)
-            json.put(KEY_COLOR, color)
-            json.put(KEY_IS_AVAILABLE, isAvailable)
-        } catch (e: JSONException) {
-            e.printStackTrace()
-        }
-        return json
+    fun toJson(): JsonObject = buildJsonObject {
+        put(KEY_PROVIDER_TYPE, providerType.id)
+        put(KEY_ID, id)
+        put(KEY_TITLE, title)
+        put(KEY_SUMMARY, summary)
+        put(KEY_COLOR, color)
+        put(KEY_IS_AVAILABLE, isAvailable)
     }
 
     override fun toString(): String =
@@ -147,8 +144,8 @@ class EventSource(
             return EventSource(providerType, id, "(id:$id)", "", Color.RED, false)
         }
 
-        fun fromJson(json: JSONObject?): EventSource {
-            if (json == null || !json.has(KEY_PROVIDER_TYPE)) return EMPTY
+        fun fromJson(json: JsonObject?): EventSource {
+            if (json == null || !json.containsKey(KEY_PROVIDER_TYPE)) return EMPTY
             val providerType: EventProviderType = EventProviderType.fromId(json.optInt(KEY_PROVIDER_TYPE))
             val id = json.optInt(KEY_ID)
             val title = json.optString(KEY_TITLE)

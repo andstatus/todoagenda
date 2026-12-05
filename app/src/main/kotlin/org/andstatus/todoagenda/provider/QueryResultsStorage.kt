@@ -3,15 +3,20 @@ package org.andstatus.todoagenda.provider
 import android.content.Context
 import android.content.Intent
 import android.util.Log
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonArray
+import kotlinx.serialization.json.jsonObject
 import org.andstatus.todoagenda.R
 import org.andstatus.todoagenda.RemoteViewsFactory
 import org.andstatus.todoagenda.prefs.AllSettings
 import org.andstatus.todoagenda.provider.QueryResult.Companion.rowsToTake
 import org.andstatus.todoagenda.util.DateUtil
+import org.andstatus.todoagenda.util.getJsonArray
+import org.andstatus.todoagenda.util.has
+import org.andstatus.todoagenda.util.toPrettyJson
 import org.joda.time.DateTime
-import org.json.JSONArray
-import org.json.JSONException
-import org.json.JSONObject
 import java.util.Optional
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.atomic.AtomicReference
@@ -66,18 +71,18 @@ class QueryResultsStorage {
 
     private fun toJsonString(context: Context?, widgetId: Int): String {
         return try {
-            toJson(context, widgetId, true).toString(2)
-        } catch (e: JSONException) {
+            toJson(context, widgetId, true).toPrettyJson()
+        } catch (e: SerializationException) {
             "Error while formatting data $e"
         }
     }
 
-    @Throws(JSONException::class)
-    fun toJson(context: Context?, widgetId: Int, withSettings: Boolean): JSONObject {
-        val resultsArray = JSONArray()
-        results.take(rowsToTake("$TAG:toJson", results.size)).forEach { result ->
-            if (result.widgetId == widgetId) {
-                resultsArray.put(result.toJson())
+    fun toJson(context: Context?, widgetId: Int, withSettings: Boolean): JsonObject {
+        val resultsArray = buildJsonArray {
+            results.take(rowsToTake("$TAG:toJson", results.size)).forEach { result ->
+                if (result.widgetId == widgetId) {
+                    add(result.toJson())
+                }
             }
         }
         val widgetData: WidgetData =
@@ -85,10 +90,10 @@ class QueryResultsStorage {
                 context,
                 if (withSettings) AllSettings.instanceFromId(context, widgetId) else null
             )
-        val json = widgetData.toJson()
-        json.put(KEY_RESULTS_VERSION, RESULTS_VERSION)
-        json.put(KEY_RESULTS, resultsArray)
-        return json
+        return JsonObject(widgetData.toJson() + mapOf(
+            KEY_RESULTS_VERSION to JsonPrimitive(RESULTS_VERSION),
+            KEY_RESULTS to resultsArray,
+        ))
     }
 
     override fun equals(other: Any?): Boolean {
@@ -202,18 +207,13 @@ class QueryResultsStorage {
             storage = if (needToStoreResults) QueryResultsStorage() else null
         }
 
-        fun fromJson(widgetId: Int, jsonStorage: JSONObject): QueryResultsStorage {
+        fun fromJson(widgetId: Int, jsonStorage: JsonObject): QueryResultsStorage {
             val resultsStorage = QueryResultsStorage()
             if (jsonStorage.has(KEY_RESULTS)) {
                 try {
-                    val jsonResults = jsonStorage.getJSONArray(KEY_RESULTS)
-                    for (ind in 0 until jsonResults.length()) {
-                        resultsStorage.addResult(
-                            QueryResult.fromJson(
-                                jsonResults.getJSONObject(ind),
-                                widgetId
-                            )
-                        )
+                    val jsonResults = jsonStorage.getJsonArray(KEY_RESULTS)
+                    for (result in jsonResults) {
+                        resultsStorage.addResult(QueryResult.fromJson(result.jsonObject, widgetId))
                     }
                 } catch (e: Exception) {
                     Log.w(TAG, "Error reading results", e)

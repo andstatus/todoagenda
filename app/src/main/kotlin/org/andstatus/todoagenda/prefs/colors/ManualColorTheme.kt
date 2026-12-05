@@ -3,10 +3,15 @@ package org.andstatus.todoagenda.prefs.colors
 import android.content.Context
 import android.graphics.Color
 import android.util.Log
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonObjectBuilder
+import kotlinx.serialization.json.put
 import org.andstatus.todoagenda.layout.TextShadow
 import org.andstatus.todoagenda.prefs.ApplicationPreferences
-import org.json.JSONException
-import org.json.JSONObject
+import org.andstatus.todoagenda.util.getInt
+import org.andstatus.todoagenda.util.getString
+import org.andstatus.todoagenda.util.has
 
 /** Colors, which the user defined for the theme.
  * All of them are the user's choices, so all of them are stored to JSON.
@@ -37,24 +42,19 @@ class ManualColorTheme(
             widgetBackgroundColor = widgetBackgroundColor,
         )
 
-    override fun toJson(json: JSONObject): JSONObject {
-        super.toJson(json)
-        try {
-            for (pref in BackgroundColorPref.entries) {
-                json.put(pref.colorPreferenceName, getBackgroundColor(pref))
-            }
-            json.put(PREF_TEXT_COLOR_SOURCE, textColorSource.value)
-            for (pref in TextColorPref.entries) {
-                json.put(
-                    pref.shadingPreferenceName,
-                    textShadings.textShadingStored(pref).shading.themeName,
-                )
-                json.put(pref.colorPreferenceName, textColors.textColorStored(pref).color)
-            }
-        } catch (e: JSONException) {
-            throw RuntimeException("Saving manual color theme to JSON", e)
+    override fun writeJson(json: JsonObjectBuilder) {
+        super.writeJson(json)
+        for (pref in BackgroundColorPref.entries) {
+            json.put(pref.colorPreferenceName, getBackgroundColor(pref))
         }
-        return json
+        json.put(PREF_TEXT_COLOR_SOURCE, textColorSource.value)
+        for (pref in TextColorPref.entries) {
+            json.put(
+                pref.shadingPreferenceName,
+                textShadings.textShadingStored(pref).shading.themeName,
+            )
+            json.put(pref.colorPreferenceName, textColors.textColorStored(pref).color)
+        }
     }
 
     companion object {
@@ -62,7 +62,7 @@ class ManualColorTheme(
 
         fun fromJson(
             colorThemeType: ColorThemeType,
-            json: JSONObject,
+            json: JsonObject,
         ): ManualColorTheme =
             try {
                 val backgroundColors: MutableMap<BackgroundColorPref, ShadingAndColor> =
@@ -110,7 +110,7 @@ class ManualColorTheme(
                     timeUntilBackgroundSource = parseTimeUntilBackgroundSource(json),
                     isEmpty = false,
                 )
-            } catch (_: JSONException) {
+            } catch (_: SerializationException) {
                 Log.w(TAG, "fromJson failed, $colorThemeType\n$json")
                 EMPTY
             }

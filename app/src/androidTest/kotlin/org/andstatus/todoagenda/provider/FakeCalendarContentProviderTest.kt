@@ -9,7 +9,6 @@ import io.kotest.matchers.types.shouldNotBeSameInstanceAs
 import org.andstatus.todoagenda.BaseWidgetTest
 import org.andstatus.todoagenda.calendar.CalendarEventProvider
 import org.andstatus.todoagenda.util.PermissionsUtil
-import org.json.JSONException
 import java.util.function.Function
 
 /**
@@ -118,7 +117,6 @@ class FakeCalendarContentProviderTest : BaseWidgetTest() {
     }
 
     @Test
-    @Throws(JSONException::class)
     fun testJsonToAndFrom() {
         val inputs1 = provider.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.birthday)
         val jsonOutput = inputs1.toJson(provider.context, provider.widgetId, true)

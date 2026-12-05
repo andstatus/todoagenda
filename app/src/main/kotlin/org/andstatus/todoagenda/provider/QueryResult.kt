@@ -5,13 +5,25 @@ import android.database.MatrixCursor
 import android.net.Uri
 import android.text.TextUtils
 import android.util.Log
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonArray
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.util.DateUtil
+import org.andstatus.todoagenda.util.asStoredString
+import org.andstatus.todoagenda.util.getInt
+import org.andstatus.todoagenda.util.getJsonArray
+import org.andstatus.todoagenda.util.getLong
+import org.andstatus.todoagenda.util.getString
+import org.andstatus.todoagenda.util.optString
+import org.andstatus.todoagenda.util.toPrettyJson
 import org.joda.time.DateTime
 import org.joda.time.DateTimeZone
-import org.json.JSONArray
-import org.json.JSONException
-import org.json.JSONObject
 import java.util.Arrays
 import kotlin.math.min
 
@@ -127,33 +139,28 @@ class QueryResult internal constructor(
 
     override fun toString(): String {
         return try {
-            toJson().toString(2)
-        } catch (e: JSONException) {
+            toJson().toPrettyJson()
+        } catch (e: SerializationException) {
             (TAG + " Error converting to Json "
                 + e.message + "; " + rows.toString())
         }
     }
 
-    @Throws(JSONException::class)
-    fun toJson(): JSONObject {
-        val json = JSONObject()
-        json.put(KEY_PROVIDER_TYPE, providerType.id)
-        json.put(KEY_EXECUTED_AT, executedAt!!.millis)
+    fun toJson(): JsonObject = buildJsonObject {
+        put(KEY_PROVIDER_TYPE, providerType.id)
+        put(KEY_EXECUTED_AT, executedAt!!.millis)
         val zone = executedAt.zone
-        json.put(KEY_TIME_ZONE_ID, zone.id)
-        json.put(KEY_MILLIS_OFFSET_FROM_UTC_TO_LOCAL, zone.getOffset(executedAt))
-        json.put(KEY_STANDARD_MILLIS_OFFSET_FROM_UTC_TO_LOCAL, zone.getStandardOffset(executedAt.millis))
-        json.put(KEY_URI, if (uri != null) uri.toString() else "")
-        json.put(KEY_PROJECTION, arrayOfStingsToJson(projection))
-        json.put(KEY_SELECTION, if (selection != null) selection else "")
-        json.put(KEY_SELECTION_ARGS, arrayOfStingsToJson(selectionArgs))
-        json.put(KEY_SORT_ORDER, if (sortOrder != null) sortOrder else "")
-        val jsonArray = JSONArray()
-        rows.take(rowsToTake("toJson", rows.size)).forEach { row ->
-            jsonArray.put(row.toJson())
+        put(KEY_TIME_ZONE_ID, zone.id)
+        put(KEY_MILLIS_OFFSET_FROM_UTC_TO_LOCAL, zone.getOffset(executedAt))
+        put(KEY_STANDARD_MILLIS_OFFSET_FROM_UTC_TO_LOCAL, zone.getStandardOffset(executedAt.millis))
+        put(KEY_URI, uri?.toString().orEmpty())
+        put(KEY_PROJECTION, JsonArray(projection.map(::JsonPrimitive)))
+        put(KEY_SELECTION, selection)
+        put(KEY_SELECTION_ARGS, JsonArray(selectionArgs.orEmpty().map(::JsonPrimitive)))
+        put(KEY_SORT_ORDER, sortOrder.orEmpty())
+        putJsonArray(KEY_ROWS) {
+            rows.take(rowsToTake("toJson", rows.size)).forEach { add(it.toJson()) }
         }
-        json.put(KEY_ROWS, jsonArray)
-        return json
     }
 
     fun dropNullColumns(): QueryResult {
@@ -186,45 +193,27 @@ class QueryResult internal constructor(
             return rowsTotake
         }
 
-        @Throws(JSONException::class)
-        fun fromJson(json: JSONObject, widgetId: Int): QueryResult {
+        fun fromJson(json: JsonObject, widgetId: Int): QueryResult {
             val result = QueryResult(
                 EventProviderType.fromId(json.getInt(KEY_PROVIDER_TYPE)),
                 widgetId,
                 DateTime(json.getLong(KEY_EXECUTED_AT), dateTimeZoneFromJson(json))
             )
             result.uri = Uri.parse(json.getString(KEY_URI))
-            result.projection = jsonToArrayOfStrings(json.getJSONArray(KEY_PROJECTION))
+            result.projection = json.getJsonArray(KEY_PROJECTION).map { it.asStoredString() }.toTypedArray()
             result.selection = json.getString(KEY_SELECTION)
-            result.selectionArgs = jsonToArrayOfStrings(json.getJSONArray(KEY_SELECTION_ARGS))
+            result.selectionArgs = json.getJsonArray(KEY_SELECTION_ARGS).map { it.asStoredString() }.toTypedArray()
             result.sortOrder = json.getString(KEY_SORT_ORDER)
-            val jsonArray = json.getJSONArray(KEY_ROWS)
-            for (ind in 0 until rowsToTake("fromJson", jsonArray.length())) {
-                result.addRow(QueryRow.fromJson(jsonArray.getJSONObject(ind)))
+            val jsonArray = json.getJsonArray(KEY_ROWS)
+            for (ind in 0 until rowsToTake("fromJson", jsonArray.size)) {
+                result.addRow(QueryRow.fromJson(jsonArray[ind].jsonObject))
             }
             return result
         }
 
-        private fun dateTimeZoneFromJson(json: JSONObject): DateTimeZone {
+        private fun dateTimeZoneFromJson(json: JsonObject): DateTimeZone {
             val zoneId = DateUtil.validatedTimeZoneId(json.optString(KEY_TIME_ZONE_ID))
             return DateTimeZone.forID(if (TextUtils.isEmpty(zoneId)) "UTC" else zoneId)
-        }
-
-        @Throws(JSONException::class)
-        private fun jsonToArrayOfStrings(jsonArray: JSONArray): Array<String> {
-            return Array<String>(jsonArray.length()) { ind ->
-                jsonArray.getString(ind)
-            }
-        }
-
-        private fun arrayOfStingsToJson(array: Array<String>?): JSONArray {
-            val jsonArray = JSONArray()
-            if (array != null) {
-                for (item in array) {
-                    jsonArray.put(item)
-                }
-            }
-            return jsonArray
         }
     }
 }

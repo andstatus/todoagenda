@@ -10,10 +10,10 @@ import org.andstatus.todoagenda.prefs.OrderedEventSource
 import org.andstatus.todoagenda.provider.QueryRow
 import org.andstatus.todoagenda.util.DateUtil
 import org.andstatus.todoagenda.util.MyClock
+import org.andstatus.todoagenda.util.toPrettyJson
 import org.joda.time.DateTime
 import org.joda.time.DateTimeZone
 import org.joda.time.LocalDateTime
-import org.json.JSONException
 import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -35,7 +35,6 @@ class IllegalInstantDueToTimeZoneTransitionTest : BaseWidgetTest() {
      * I couldn't reproduce the problem though.
      */
     @Test
-    @Throws(JSONException::class)
     fun testIllegalInstantDueToTimeZoneOffsetTransition() {
         reproducedTimeZoneOffsetTransitionException()
         oneTimeDst("2014-09-07T00:00:00+00:00")
@@ -44,7 +43,7 @@ class IllegalInstantDueToTimeZoneTransitionTest : BaseWidgetTest() {
         oneTimeDst("2011-03-27T00:00:00+00:00")
         oneTimeDst("1980-04-06T00:00:00+00:00")
         if (provider.firstActiveEventSource === OrderedEventSource.EMPTY) {
-            Log.e(TAG, settings.toJson().toString(2))
+            Log.e(TAG, settings.toJson().toPrettyJson())
             fail("No active event sources")
         }
         provider.addRow(

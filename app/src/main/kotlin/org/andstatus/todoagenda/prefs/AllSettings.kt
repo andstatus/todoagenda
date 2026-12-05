@@ -3,6 +3,7 @@ package org.andstatus.todoagenda.prefs
 import android.app.Activity
 import android.content.Context
 import android.util.Log
+import kotlinx.serialization.json.JsonObject
 import org.andstatus.todoagenda.AppWidgetProvider
 import org.andstatus.todoagenda.EnvironmentChangedReceiver
 import org.andstatus.todoagenda.R
@@ -10,7 +11,6 @@ import org.andstatus.todoagenda.prefs.MyLocale.setLocale
 import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.provider.WidgetData
 import org.andstatus.todoagenda.updateWidget
-import org.json.JSONObject
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -168,7 +168,7 @@ object AllSettings {
         }
     }
 
-    fun restoreWidgetSettings(activity: Activity, json: JSONObject?, targetWidgetId: Int): InstanceSettings {
+    fun restoreWidgetSettings(activity: Activity, json: JsonObject?, targetWidgetId: Int): InstanceSettings {
         val settings: InstanceSettings = WidgetData.fromJson(json)
             .getSettingsForWidget(activity, instances[targetWidgetId], targetWidgetId)
             .copy(snapshotModeIn = SnapshotMode.SNAPSHOT_TIME)

@@ -1,9 +1,11 @@
 package org.andstatus.todoagenda.prefs
 
 import android.util.Log
-import org.json.JSONArray
-import org.json.JSONException
-import org.json.JSONObject
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import org.andstatus.todoagenda.util.asStoredString
 
 /**
  * @author yvolk@yurivolkov.com
@@ -35,25 +37,21 @@ class OrderedEventSource(
                 mutableListOf()
             } else {
                 try {
-                    fromJsonArray(JSONArray(sources))
-                } catch (e: JSONException) {
+                    fromJsonArray(Json.decodeFromString<JsonArray>(sources.removePrefix("\uFEFF")))
+                } catch (e: SerializationException) {
                     Log.w(TAG, "Failed to parse event sources: $sources", e)
                     mutableListOf()
                 }
             }
 
-        fun fromJsonArray(jsonArray: JSONArray): MutableList<OrderedEventSource> {
+        fun fromJsonArray(jsonArray: JsonArray): MutableList<OrderedEventSource> {
             val list: MutableList<OrderedEventSource> = ArrayList()
-            for (index in 0 until jsonArray.length()) {
-                val jsonObject = jsonArray.optJSONObject(index)
-                val source: EventSource =
-                    if (jsonObject == null) {
-                        EventSource.fromStoredString(jsonArray.optString(index))
-                    } else {
-                        EventSource
-                            .fromJson(jsonObject)
-                            .toAvailable()
-                    }
+            for (entry in jsonArray) {
+                val source = if (entry is JsonObject) {
+                    EventSource.fromJson(entry).toAvailable()
+                } else {
+                    EventSource.fromStoredString(entry.asStoredString())
+                }
                 if (source !== EventSource.EMPTY) {
                     add(list, source)
                 }
@@ -84,12 +82,7 @@ class OrderedEventSource(
 
         fun toJsonString(eventSources: List<OrderedEventSource>?): String = toJsonArray(eventSources).toString()
 
-        fun toJsonArray(sources: List<OrderedEventSource>?): JSONArray {
-            val jsonObjects: MutableList<JSONObject> = ArrayList()
-            for (source in sources!!) {
-                jsonObjects.add(source.source.toJson())
-            }
-            return JSONArray(jsonObjects)
-        }
+        fun toJsonArray(sources: List<OrderedEventSource>?): JsonArray =
+            JsonArray(sources!!.map { it.source.toJson() })
     }
 }

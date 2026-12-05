@@ -4,6 +4,10 @@ import android.content.Context
 import android.util.Log
 import androidx.annotation.RawRes
 import androidx.test.platform.app.InstrumentationRegistry
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonObject
 import org.andstatus.todoagenda.calendar.CalendarEvent
 import org.andstatus.todoagenda.prefs.AllSettings
 import org.andstatus.todoagenda.prefs.ApplicationPreferences
@@ -14,7 +18,6 @@ import org.andstatus.todoagenda.prefs.SettingsStorage
 import org.andstatus.todoagenda.prefs.SnapshotMode
 import org.andstatus.todoagenda.util.RawResourceUtils
 import org.joda.time.DateTime
-import org.json.JSONObject
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
 
@@ -141,10 +144,15 @@ class FakeCalendarContentProvider private constructor(
         @RawRes jsonResId: Int,
     ): QueryResultsStorage =
         try {
-            val json =
-                JSONObject(RawResourceUtils.getString(InstrumentationRegistry.getInstrumentation().context, jsonResId))
-            json.getJSONObject(QueryResultsStorage.KEY_SETTINGS).put(InstanceSettings.PREF_WIDGET_ID, widgetId)
-            val widgetData = WidgetData.fromJson(json)
+            val json = Json.decodeFromString<JsonObject>(
+                RawResourceUtils.getString(InstrumentationRegistry.getInstrumentation().context, jsonResId)
+            )
+            val settingsKey = QueryResultsStorage.KEY_SETTINGS
+            val widgetSettings = json.getValue(settingsKey).jsonObject
+            val settingsForWidget = JsonObject(
+                widgetSettings + (InstanceSettings.PREF_WIDGET_ID to JsonPrimitive(widgetId))
+            )
+            val widgetData = WidgetData.fromJson(JsonObject(json + (settingsKey to settingsForWidget)))
             settings =
                 widgetData.getSettingsForWidget(
                     context,

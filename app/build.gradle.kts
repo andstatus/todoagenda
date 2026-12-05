@@ -89,6 +89,7 @@ dependencies {
     implementation("androidx.preference:preference:$preferenceVersion")
     implementation(project(":colorpicker"))
     implementation("androidx.core:core-ktx:$ktxVersion")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
 
     androidTestImplementation("junit:junit:$junitVersion")
     androidTestImplementation("io.kotest:kotest-runner-junit4:$kotestVersion") {

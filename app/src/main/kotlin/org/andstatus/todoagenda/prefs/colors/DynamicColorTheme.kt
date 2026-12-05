@@ -4,13 +4,13 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color
 import androidx.annotation.ColorRes
+import kotlinx.serialization.json.JsonObject
 import org.andstatus.todoagenda.layout.TextShadow
 import org.andstatus.todoagenda.prefs.ApplicationPreferences
 import org.andstatus.todoagenda.prefs.colors.ColorThemeType.SEMANTIC_DARK
 import org.andstatus.todoagenda.prefs.colors.ColorThemeType.SEMANTIC_LIGHT
 import org.andstatus.todoagenda.prefs.colors.ColorThemeType.TONAL_DARK
 import org.andstatus.todoagenda.prefs.colors.ColorThemeType.TONAL_LIGHT
-import org.json.JSONObject
 
 /** Colors, which the device provides for the theme, e.g. the Material You palette.
  * They don't depend on the user's choices, so only the user's settings and the theme type
@@ -32,7 +32,7 @@ class DynamicColorTheme(
     companion object {
         fun fromJson(
             colorThemeType: ColorThemeType,
-            json: JSONObject,
+            json: JsonObject,
         ): DynamicColorTheme =
             DynamicColorTheme(
                 colorThemeType = colorThemeType,

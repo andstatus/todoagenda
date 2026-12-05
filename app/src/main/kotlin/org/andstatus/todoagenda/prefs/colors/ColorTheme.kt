@@ -4,18 +4,21 @@ import android.content.Context
 import android.graphics.Color
 import android.view.ContextThemeWrapper
 import androidx.annotation.AttrRes
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonObjectBuilder
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import org.andstatus.todoagenda.R
 import org.andstatus.todoagenda.layout.TextShadow
 import org.andstatus.todoagenda.util.RemoteViewsUtil
+import org.andstatus.todoagenda.util.optString
 import org.andstatus.todoagenda.widget.WidgetEntry
-import org.json.JSONException
-import org.json.JSONObject
 
 /** Colors and related settings for one theme, of one Widget.
  *
  * Colors are either defined by the user ([ManualColorTheme]) or are provided by the device
  * ([DynamicColorTheme]), so each variant stores to JSON only the settings it owns. Settings,
- * which are the same for all variants, are stored by [toJson] of this class.
+ * which are the same for all variants, are stored by [writeJson] of this class.
  *
  * @author yvolk@yurivolkov.com
  */
@@ -35,16 +38,14 @@ sealed class ColorTheme(
     /** Behind the whole widget, under the header and entry backgrounds. Not stored: only dynamic sources set it */
     abstract val widgetBackgroundColor: Int
 
-    /** Stores this theme's settings to [json]. Each theme variant stores its own settings only */
-    open fun toJson(json: JSONObject): JSONObject {
-        try {
-            json.put(PREF_COLOR_THEME_TYPE, colorThemeType.value)
-            json.put(PREF_TEXT_SHADOW, textShadow.value)
-            json.put(PREF_TIME_UNTIL_BACKGROUND_SOURCE, timeUntilBackgroundSource.value)
-        } catch (e: JSONException) {
-            throw RuntimeException("Saving color theme settings to JSON", e)
-        }
-        return json
+    /** Returns this theme's settings as JSON. Each theme variant stores only the settings it owns. */
+    fun toJson(): JsonObject = buildJsonObject { writeJson(this) }
+
+    /** Stores the settings shared by all themes. */
+    protected open fun writeJson(json: JsonObjectBuilder) {
+        json.put(PREF_COLOR_THEME_TYPE, colorThemeType.value)
+        json.put(PREF_TEXT_SHADOW, textShadow.value)
+        json.put(PREF_TIME_UNTIL_BACKGROUND_SOURCE, timeUntilBackgroundSource.value)
     }
 
     fun getBackgroundColor(colorPref: BackgroundColorPref): Int = getBackground(colorPref).color
@@ -59,10 +60,10 @@ sealed class ColorTheme(
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (other == null || other !is ColorTheme) return false
-        return toJson(JSONObject()).toString() == other.toJson(JSONObject()).toString()
+        return toJson().toString() == other.toJson().toString()
     }
 
-    override fun hashCode(): Int = toJson(JSONObject()).toString().hashCode()
+    override fun hashCode(): Int = toJson().toString().hashCode()
 
     fun getTextColor(
         context: Context,
@@ -121,7 +122,7 @@ sealed class ColorTheme(
 
         fun fromJson(
             typeOverride: ColorThemeType?,
-            json: JSONObject,
+            json: JsonObject,
         ): ColorTheme {
             val colorThemeType =
                 typeOverride ?: ColorThemeType.fromValue(json.optString(PREF_COLOR_THEME_TYPE))
@@ -146,9 +147,9 @@ sealed class ColorTheme(
                 DynamicColorTheme.fromApplicationPreferences(colorThemeType, context)
             }
 
-        fun parseTextShadow(json: JSONObject): TextShadow = TextShadow.fromValue(json.optString(PREF_TEXT_SHADOW, PREF_TEXT_SHADOW_DEFAULT))
+        fun parseTextShadow(json: JsonObject): TextShadow = TextShadow.fromValue(json.optString(PREF_TEXT_SHADOW, PREF_TEXT_SHADOW_DEFAULT))
 
-        fun parseTimeUntilBackgroundSource(json: JSONObject): TimeUntilBackgroundSource =
+        fun parseTimeUntilBackgroundSource(json: JsonObject): TimeUntilBackgroundSource =
             TimeUntilBackgroundSource.fromValue(
                 json.optString(
                     PREF_TIME_UNTIL_BACKGROUND_SOURCE,

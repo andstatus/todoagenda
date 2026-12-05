@@ -3,13 +3,16 @@ package org.andstatus.todoagenda.prefs
 import android.content.Context
 import android.content.res.Configuration
 import android.util.Log
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import org.andstatus.todoagenda.layout.EventEntryLayout
 import org.andstatus.todoagenda.layout.WidgetHeaderLayout
 import org.andstatus.todoagenda.prefs.colors.ColorSettingsSource
 import org.andstatus.todoagenda.prefs.colors.ColorTheme
 import org.andstatus.todoagenda.prefs.colors.ColorThemes
 import org.andstatus.todoagenda.prefs.colors.DarkLightTheme
-import org.andstatus.todoagenda.prefs.colors.TextColorPref
 import org.andstatus.todoagenda.prefs.dateformat.DateFormatType
 import org.andstatus.todoagenda.prefs.dateformat.DateFormatValue
 import org.andstatus.todoagenda.prefs.dateformat.DateFormatter
@@ -21,11 +24,17 @@ import org.andstatus.todoagenda.util.InstanceId
 import org.andstatus.todoagenda.util.MyClock
 import org.andstatus.todoagenda.util.MyClock.Companion.defaultTimeZone
 import org.andstatus.todoagenda.util.StringUtil
+import org.andstatus.todoagenda.util.getBoolean
+import org.andstatus.todoagenda.util.getInt
+import org.andstatus.todoagenda.util.getJsonArray
+import org.andstatus.todoagenda.util.getJsonObject
+import org.andstatus.todoagenda.util.getString
+import org.andstatus.todoagenda.util.has
+import org.andstatus.todoagenda.util.optInt
+import org.andstatus.todoagenda.util.optString
 import org.andstatus.todoagenda.widget.Alignment
 import org.joda.time.DateTime
 import org.joda.time.DateTimeZone
-import org.json.JSONException
-import org.json.JSONObject
 import java.io.IOException
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.stream.Collectors
@@ -195,10 +204,10 @@ data class InstanceSettings(
         return false
     }
 
-    fun toShortJson(): JSONObject = toJson(true)
+    fun toShortJson(): JsonObject = toJson(true)
 
-    fun toJson(skipQueryResults: Boolean = false): JSONObject =
-        JSONObject().apply {
+    fun toJson(skipQueryResults: Boolean = false): JsonObject =
+        buildJsonObject {
             put(PREF_WIDGET_ID, widgetId)
             //
             // ----------------------------------------------------------------------------------
@@ -228,7 +237,7 @@ data class InstanceSettings(
             // Colors
             put(PREF_COLOR_SETTINGS_SOURCE, colorSettingsSource.value)
             put(PREF_DARK_LIGHT_THEME, darkLightTheme.value)
-            colorThemes.toJson(this)
+            colorThemes.writeJson(this)
             //
             // ----------------------------------------------------------------------------------
             // Event details
@@ -507,7 +516,7 @@ data class InstanceSettings(
         fun fromJson(
             context: Context?,
             storedSettings: InstanceSettings?,
-            json: JSONObject,
+            json: JsonObject,
         ): InstanceSettings {
             val widgetId = json.optInt(PREF_WIDGET_ID)
             return if (widgetId == 0 || context == null) {
@@ -520,7 +529,7 @@ data class InstanceSettings(
         private fun fromJsonInner(
             context: Context,
             storedSettings: InstanceSettings?,
-            json: JSONObject,
+            json: JsonObject,
             widgetId: Int,
         ): InstanceSettings =
             try {
@@ -546,7 +555,7 @@ data class InstanceSettings(
                     if (json.has(PREF_RESULTS_STORAGE)) {
                         QueryResultsStorage.fromJson(
                             widgetId,
-                            json.getJSONObject(PREF_RESULTS_STORAGE),
+                            json.getJsonObject(PREF_RESULTS_STORAGE),
                         )
                     } else {
                         EMPTY.resultsStorage
@@ -847,7 +856,7 @@ data class InstanceSettings(
                     // Calendars and task lists
                     activeEventSourcesIn =
                         if (json.has(PREF_ACTIVE_SOURCES)) {
-                            val jsonArray = json.getJSONArray(PREF_ACTIVE_SOURCES)
+                            val jsonArray = json.getJsonArray(PREF_ACTIVE_SOURCES)
                             OrderedEventSource.fromJsonArray(jsonArray)
                         } else {
                             EMPTY.activeEventSourcesIn
@@ -904,7 +913,7 @@ data class InstanceSettings(
                         },
                     resultsStorage = resultsStorage,
                 )
-            } catch (e: JSONException) {
+            } catch (e: SerializationException) {
                 Log.w(TAG, "setFromJson failed, widgetId:$widgetId\n$json, $e")
                 EMPTY
             }

@@ -1,11 +1,14 @@
 package org.andstatus.todoagenda.prefs.colors
 
 import android.content.Context
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonObjectBuilder
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.InstanceSettings.Companion.PREF_DARK_THEME
-import org.json.JSONArray
-import org.json.JSONException
-import org.json.JSONObject
+import org.andstatus.todoagenda.util.getJsonObject
+import org.andstatus.todoagenda.util.has
 
 class ColorThemes(
     private val themesMap: Map<ColorThemeType, ColorTheme> = emptyMap(),
@@ -60,33 +63,27 @@ class ColorThemes(
             }
     }
 
-    fun toJson(json: JSONObject): JSONObject {
-        try {
-            val themesArray = JSONArray()
-            themesMap.values
-                .filter { it.colorThemeType.supportedByDevice }
-                .forEach { theme ->
-                    themesArray.put(theme.toJson(JSONObject()))
-                }
-            json.put(PREF_COLOR_THEMES, themesArray)
-        } catch (e: JSONException) {
-            throw RuntimeException("Saving ColorThemes to JSON", e)
-        }
-        return json
+    fun writeJson(json: JsonObjectBuilder) {
+        val themes = themesMap.values
+            .filter { it.colorThemeType.supportedByDevice }
+            .map { it.toJson() }
+        json.put(PREF_COLOR_THEMES, JsonArray(themes))
     }
 
     companion object {
         const val PREF_COLOR_THEMES = "colorThemes"
 
-        fun fromJson(rootJson: JSONObject): ColorThemes {
-            val themesArray: JSONArray =
-                rootJson.optJSONArray(PREF_COLOR_THEMES)
+        fun fromJson(rootJson: JsonObject): ColorThemes {
+            val themesArray: JsonArray =
+                rootJson[PREF_COLOR_THEMES] as? JsonArray
                     ?: return fromJsonV4p14(rootJson)
 
-            return (0 until themesArray.length())
-                .mapNotNull { index ->
+            return themesArray
+                .mapNotNull { theme ->
+                    val themeJson = theme as? JsonObject
+                        ?: throw SerializationException("Expected an object in '$PREF_COLOR_THEMES'")
                     ColorTheme
-                        .fromJson(null, themesArray.getJSONObject(index))
+                        .fromJson(null, themeJson)
                         .takeIf { it.colorThemeType.supportedByDevice }
                 }.associateBy { it.colorThemeType }
                 .let {
@@ -95,7 +92,7 @@ class ColorThemes(
         }
 
         /** For app versions up to 4.14 */
-        private fun fromJsonV4p14(json: JSONObject): ColorThemes {
+        private fun fromJsonV4p14(json: JsonObject): ColorThemes {
             val colorThemeMap: MutableMap<ColorThemeType, ColorTheme> = mutableMapOf()
             ColorTheme
                 .fromJson(ColorThemeType.LIGHT, json)
@@ -103,15 +100,11 @@ class ColorThemes(
                     colorThemeMap[it.colorThemeType] = it
                 }
             if (ColorThemeType.DARK.supportedByDevice && json.has(PREF_DARK_THEME)) {
-                val legacyDarkThemeJson =
-                    JSONObject(json.getJSONObject(PREF_DARK_THEME).toString()).apply {
-                        // Add settings that were stored at the Widget's level, not inside a theme
-                        listOf(
-                            ColorTheme.PREF_TEXT_SHADOW,
-                            ColorTheme.PREF_TIME_UNTIL_BACKGROUND_SOURCE,
-                        ).filter { !has(it) && json.has(it) }
-                            .forEach { put(it, json.get(it)) }
-                    }
+                // Use the settings stored at the widget level as defaults for the legacy dark theme.
+                val widgetDefaults = json.filterKeys {
+                    it == ColorTheme.PREF_TEXT_SHADOW || it == ColorTheme.PREF_TIME_UNTIL_BACKGROUND_SOURCE
+                }
+                val legacyDarkThemeJson = JsonObject(widgetDefaults + json.getJsonObject(PREF_DARK_THEME))
                 ColorTheme
                     .fromJson(ColorThemeType.DARK, legacyDarkThemeJson)
                     .also {

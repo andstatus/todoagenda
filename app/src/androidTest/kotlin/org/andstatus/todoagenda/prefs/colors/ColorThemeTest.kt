@@ -5,11 +5,14 @@ import io.kotest.core.spec.style.AnnotationSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import io.kotest.runner.junit4.KotestTestRunner
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.int
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonArray
 import org.andstatus.todoagenda.layout.TextShadow
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.colors.ColorTheme.Companion.PREF_COLOR_THEME_TYPE
-import org.json.JSONArray
-import org.json.JSONObject
 import org.junit.runner.RunWith
 
 /**
@@ -54,28 +57,28 @@ class ColorThemeTest : AnnotationSpec() {
     @Test
     fun manualThemeStoresAllItsSettings() {
         val theme = manualTheme()
-        val json = theme.toJson(JSONObject())
+        val json = theme.toJson()
         BackgroundColorPref.entries.forEach { pref ->
-            json.has(pref.colorPreferenceName) shouldBe true
-            json.getInt(pref.colorPreferenceName) shouldBe backgroundColor
+            json.containsKey(pref.colorPreferenceName) shouldBe true
+            json.getValue(pref.colorPreferenceName).jsonPrimitive.int shouldBe backgroundColor
         }
-        json.getString(ColorTheme.PREF_TEXT_COLOR_SOURCE) shouldBe TextColorSource.COLORS.value
+        json.getValue(ColorTheme.PREF_TEXT_COLOR_SOURCE).jsonPrimitive.content shouldBe TextColorSource.COLORS.value
         TextColorPref.entries.forEach { pref ->
-            json.getString(pref.shadingPreferenceName) shouldBe pref.defaultShading.themeName
-            json.getInt(pref.colorPreferenceName) shouldBe textColor
+            json.getValue(pref.shadingPreferenceName).jsonPrimitive.content shouldBe pref.defaultShading.themeName
+            json.getValue(pref.colorPreferenceName).jsonPrimitive.int shouldBe textColor
         }
-        json.getString(ColorTheme.PREF_TEXT_SHADOW) shouldBe TextShadow.DARK_SHADOW.value
-        json.getString(ColorTheme.PREF_TIME_UNTIL_BACKGROUND_SOURCE) shouldBe
+        json.getValue(ColorTheme.PREF_TEXT_SHADOW).jsonPrimitive.content shouldBe TextShadow.DARK_SHADOW.value
+        json.getValue(ColorTheme.PREF_TIME_UNTIL_BACKGROUND_SOURCE).jsonPrimitive.content shouldBe
             TimeUntilBackgroundSource.YELLOW.value
     }
 
     @Test
     fun manualThemeRoundTripsThroughJSON() {
         val theme = manualTheme()
-        val restored = ColorTheme.fromJson(theme.colorThemeType, theme.toJson(JSONObject()))
+        val restored = ColorTheme.fromJson(theme.colorThemeType, theme.toJson())
         restored.shouldBeInstanceOf<ManualColorTheme>()
         restored shouldBe theme
-        restored.toJson(JSONObject()).toString() shouldBe theme.toJson(JSONObject()).toString()
+        restored.toJson().toString() shouldBe theme.toJson().toString()
         restored.textShadow shouldBe TextShadow.DARK_SHADOW
         restored.timeUntilBackgroundSource shouldBe TimeUntilBackgroundSource.YELLOW
     }
@@ -83,16 +86,16 @@ class ColorThemeTest : AnnotationSpec() {
     @Test
     fun dynamicThemeStoresOnlyItsTypeAndSettings() {
         val theme = dynamicTheme()
-        val json = theme.toJson(JSONObject())
-        json.keys().asSequence().toSet() shouldBe
+        val json = theme.toJson()
+        json.keys shouldBe
             setOf(
                 ColorTheme.PREF_TEXT_SHADOW,
                 ColorTheme.PREF_TIME_UNTIL_BACKGROUND_SOURCE,
                 PREF_COLOR_THEME_TYPE,
             )
-        json.getString(PREF_COLOR_THEME_TYPE) shouldBe ColorThemeType.TONAL_DARK.value
-        json.getString(ColorTheme.PREF_TEXT_SHADOW) shouldBe TextShadow.LIGHT_SHADOW.value
-        json.getString(ColorTheme.PREF_TIME_UNTIL_BACKGROUND_SOURCE) shouldBe
+        json.getValue(PREF_COLOR_THEME_TYPE).jsonPrimitive.content shouldBe ColorThemeType.TONAL_DARK.value
+        json.getValue(ColorTheme.PREF_TEXT_SHADOW).jsonPrimitive.content shouldBe TextShadow.LIGHT_SHADOW.value
+        json.getValue(ColorTheme.PREF_TIME_UNTIL_BACKGROUND_SOURCE).jsonPrimitive.content shouldBe
             TimeUntilBackgroundSource.WHITE.value
         withClue("Colors are still used for drawing, even though they aren't stored") {
             theme.textColorSource shouldBe TextColorSource.COLORS
@@ -107,7 +110,7 @@ class ColorThemeTest : AnnotationSpec() {
         if (!ColorThemeType.TONAL_LIGHT.supportedByDevice) return
 
         val json =
-            JSONObject().apply {
+            buildJsonObject {
                 put(BackgroundColorPref.WIDGET_HEADER.colorPreferenceName, backgroundColor)
                 put(TextColorPref.WIDGET_HEADER.colorPreferenceName, textColor)
                 put(ColorTheme.PREF_TEXT_COLOR_SOURCE, TextColorSource.COLORS.value)
@@ -125,10 +128,8 @@ class ColorThemeTest : AnnotationSpec() {
         restored.textShadow shouldBe TextShadow.DARK_SHADOW
         restored.timeUntilBackgroundSource shouldBe TimeUntilBackgroundSource.BLACK
         restored
-            .toJson(JSONObject())
-            .keys()
-            .asSequence()
-            .toSet() shouldBe
+            .toJson()
+            .keys shouldBe
             setOf(
                 ColorTheme.PREF_TEXT_SHADOW,
                 ColorTheme.PREF_TIME_UNTIL_BACKGROUND_SOURCE,
@@ -139,13 +140,13 @@ class ColorThemeTest : AnnotationSpec() {
     @Test
     fun widgetLevelSettingsAreAppliedToLegacyThemes() {
         val legacyJson =
-            JSONObject().apply {
+            buildJsonObject {
                 put(ColorTheme.PREF_TEXT_SHADOW, TextShadow.LIGHT_SHADOW.value)
                 put(
                     ColorTheme.PREF_TIME_UNTIL_BACKGROUND_SOURCE,
                     TimeUntilBackgroundSource.BLACK.value,
                 )
-                put(InstanceSettings.PREF_DARK_THEME, JSONObject())
+                put(InstanceSettings.PREF_DARK_THEME, buildJsonObject {})
             }
         val themes = ColorThemes.fromJson(legacyJson)
         themes.manualColorTheme(ColorThemeType.LIGHT).textShadow shouldBe TextShadow.LIGHT_SHADOW
@@ -161,20 +162,15 @@ class ColorThemeTest : AnnotationSpec() {
     @Test
     fun widgetLevelSettingsArentAppliedToTheNewFormat() {
         val json =
-            JSONObject().apply {
+            buildJsonObject {
                 put(ColorTheme.PREF_TEXT_SHADOW, TextShadow.LIGHT_SHADOW.value)
                 put(
                     ColorTheme.PREF_TIME_UNTIL_BACKGROUND_SOURCE,
                     TimeUntilBackgroundSource.BLACK.value,
                 )
-                put(
-                    ColorThemes.PREF_COLOR_THEMES,
-                    JSONArray().apply {
-                        val json = JSONObject()
-                        json.put(PREF_COLOR_THEME_TYPE, ColorThemeType.LIGHT.value)
-                        put(ColorThemeType.LIGHT.value, json)
-                    },
-                )
+                putJsonArray(ColorThemes.PREF_COLOR_THEMES) {
+                    add(buildJsonObject { put(PREF_COLOR_THEME_TYPE, ColorThemeType.LIGHT.value) })
+                }
             }
         val theme = ColorThemes.fromJson(json).manualColorTheme(ColorThemeType.LIGHT)
         theme.textShadow shouldBe TextShadow.NO_SHADOW
@@ -197,7 +193,7 @@ class ColorThemeTest : AnnotationSpec() {
             )
         val restored =
             ColorThemes.fromJson(
-                (ColorThemes() + lightTheme + darkTheme).toJson(JSONObject()),
+                buildJsonObject { (ColorThemes() + lightTheme + darkTheme).writeJson(this) },
             )
         restored.manualColorTheme(ColorThemeType.LIGHT).textShadow shouldBe TextShadow.DARK_SHADOW
         restored.manualColorTheme(ColorThemeType.LIGHT).timeUntilBackgroundSource shouldBe
@@ -225,25 +221,25 @@ class ColorThemeTest : AnnotationSpec() {
     @Test
     fun jsonVariantDependsOnThemeType() {
         ColorTheme
-            .fromJson(ColorThemeType.LIGHT, JSONObject())
+            .fromJson(ColorThemeType.LIGHT, buildJsonObject {})
             .shouldBeInstanceOf<ManualColorTheme>()
         ColorTheme
-            .fromJson(ColorThemeType.DARK, JSONObject())
+            .fromJson(ColorThemeType.DARK, buildJsonObject {})
             .shouldBeInstanceOf<ManualColorTheme>()
         if (ColorThemeType.TONAL_LIGHT.supportedByDevice) {
             ColorTheme
-                .fromJson(ColorThemeType.TONAL_LIGHT, JSONObject())
+                .fromJson(ColorThemeType.TONAL_LIGHT, buildJsonObject {})
                 .shouldBeInstanceOf<DynamicColorTheme>()
             ColorTheme
-                .fromJson(ColorThemeType.TONAL_DARK, JSONObject())
+                .fromJson(ColorThemeType.TONAL_DARK, buildJsonObject {})
                 .shouldBeInstanceOf<DynamicColorTheme>()
         }
         if (ColorThemeType.SEMANTIC_LIGHT.supportedByDevice) {
             ColorTheme
-                .fromJson(ColorThemeType.SEMANTIC_LIGHT, JSONObject())
+                .fromJson(ColorThemeType.SEMANTIC_LIGHT, buildJsonObject {})
                 .shouldBeInstanceOf<DynamicColorTheme>()
             ColorTheme
-                .fromJson(ColorThemeType.SEMANTIC_DARK, JSONObject())
+                .fromJson(ColorThemeType.SEMANTIC_DARK, buildJsonObject {})
                 .shouldBeInstanceOf<DynamicColorTheme>()
         }
     }

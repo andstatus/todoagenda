@@ -3,9 +3,21 @@ package org.andstatus.todoagenda.provider
 import android.database.Cursor
 import android.provider.CalendarContract
 import androidx.core.database.getStringOrNull
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.doubleOrNull
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.longOrNull
+import kotlinx.serialization.json.put
 import org.andstatus.todoagenda.provider.QueryRow.TypedValue.CursorFieldType
-import org.json.JSONException
-import org.json.JSONObject
+import org.andstatus.todoagenda.util.has
+import org.andstatus.todoagenda.util.optInt
+import org.andstatus.todoagenda.util.toPrettyJson
 
 /**
  * Useful for logging and Mocking CalendarContentProvider
@@ -83,23 +95,40 @@ class QueryRow {
             value = any
         }
 
-        @Throws(JSONException::class)
-        fun toJson(): JSONObject {
-            val json = JSONObject()
-            json.put(KEY_TYPE, type.code)
-            json.put(KEY_VALUE, value)
-            return json
+        fun toJson(): JsonObject = buildJsonObject {
+            put(KEY_TYPE, type.code)
+            when (val storedValue = value) {
+                null -> Unit // Older snapshots omit the value for null columns.
+                is Boolean -> put(KEY_VALUE, storedValue)
+                is Number -> {
+                    if ((storedValue is Double || storedValue is Float) && !storedValue.toDouble().isFinite()) {
+                        throw SerializationException("Non-finite cursor value")
+                    }
+                    put(KEY_VALUE, storedValue)
+                }
+                is JsonElement -> put(KEY_VALUE, storedValue)
+                else -> put(KEY_VALUE, storedValue.toString())
+            }
         }
 
         companion object {
             private const val KEY_TYPE = "type"
             private const val KEY_VALUE = "value"
-            fun fromJson(json: JSONObject): TypedValue {
+            fun fromJson(json: JsonObject): TypedValue {
                 var type = CursorFieldType.UNKNOWN
                 if (json.has(KEY_TYPE)) {
                     type = CursorFieldType.fromColumnType(json.optInt(KEY_TYPE))
                 }
-                return TypedValue(type, json.opt(KEY_VALUE))
+                val value = when (val element = json[KEY_VALUE]) {
+                    null, JsonNull -> element
+                    is JsonPrimitive -> if (element.isString) {
+                        element.content
+                    } else {
+                        element.longOrNull ?: element.doubleOrNull ?: element.booleanOrNull ?: element.content
+                    }
+                    else -> element
+                }
+                return TypedValue(type, value)
             }
         }
     }
@@ -178,8 +207,8 @@ class QueryRow {
 
     override fun toString(): String {
         return try {
-            toJson().toString(2)
-        } catch (e: JSONException) {
+            toJson().toPrettyJson()
+        } catch (e: SerializationException) {
             (TAG + " Error converting to Json "
                 + e.message + "; " + mRow.toString())
         }
@@ -203,13 +232,10 @@ class QueryRow {
         } else null
     }
 
-    @Throws(JSONException::class)
-    fun toJson(): JSONObject {
-        val json = JSONObject()
+    fun toJson(): JsonObject = buildJsonObject {
         for ((key, value) in mRow) {
-            json.put(key, value.toJson())
+            put(key, value.toJson())
         }
-        return json
     }
 
     fun dropNullColumns() {
@@ -236,15 +262,10 @@ class QueryRow {
             return row
         }
 
-        @Throws(JSONException::class)
-        fun fromJson(json: JSONObject?): QueryRow {
+        fun fromJson(json: JsonObject?): QueryRow {
             val row = QueryRow()
-            if (json != null) {
-                val it = json.keys()
-                while (it.hasNext()) {
-                    val columnName = it.next()
-                    row.mRow[columnName] = TypedValue.fromJson(json.getJSONObject(columnName))
-                }
+            json?.forEach { (columnName, value) ->
+                row.mRow[columnName] = TypedValue.fromJson(value.jsonObject)
             }
             return row
         }

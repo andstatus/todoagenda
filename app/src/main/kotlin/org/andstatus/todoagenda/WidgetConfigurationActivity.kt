@@ -9,8 +9,13 @@ import android.os.Handler
 import android.os.ParcelFileDescriptor
 import android.util.Log
 import android.widget.Toast
+import androidx.core.net.toUri
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.buildJsonObject
 import org.andstatus.todoagenda.prefs.AllSettings
 import org.andstatus.todoagenda.prefs.ApplicationPreferences
 import org.andstatus.todoagenda.prefs.ApplicationPreferences.getSupportedColorSettingsSource
@@ -20,8 +25,6 @@ import org.andstatus.todoagenda.prefs.colors.DynamicColorsPreferencesFragment
 import org.andstatus.todoagenda.prefs.colors.ManualColorsPreferencesFragment
 import org.andstatus.todoagenda.provider.WidgetData
 import org.andstatus.todoagenda.util.PermissionsUtil
-import org.json.JSONException
-import org.json.JSONObject
 import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
@@ -190,7 +193,7 @@ ${e.message}"""
     private fun restoreSettings(uri: Uri?) {
         if (uri == null) return
         val jsonObject = readJson(uri)
-        if (jsonObject.length() == 0) return
+        if (jsonObject.isEmpty()) return
         if (!AllSettings.restoreWidgetSettings(this, jsonObject, widgetId).isEmpty) {
             saveOnPause = false
             val duration = 3000
@@ -208,7 +211,7 @@ ${e.message}"""
         }
     }
 
-    private fun readJson(uri: Uri): JSONObject {
+    private fun readJson(uri: Uri): JsonObject {
         val BUFFER_LENGTH = 10000
         var `in`: InputStream? = null
         var reader: Reader? = null
@@ -219,15 +222,15 @@ ${e.message}"""
             var count: Int
             reader = InputStreamReader(`in`, StandardCharsets.UTF_8)
             while (reader.read(buffer).also { count = it } != -1) {
-                builder.append(buffer, 0, count)
+                builder.appendRange(buffer, 0, count)
             }
-            return JSONObject(builder.toString())
+            return Json.decodeFromString<JsonObject>(builder.toString().removePrefix("\uFEFF"))
         } catch (e: IOException) {
             val msg = """Error while reading ${getText(R.string.app_name)} settings from $uri
 ${e.message}"""
             Log.w(TAG, msg, e)
             Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
-        } catch (e: JSONException) {
+        } catch (e: SerializationException) {
             val msg = """Error while reading ${getText(R.string.app_name)} settings from $uri
 ${e.message}"""
             Log.w(TAG, msg, e)
@@ -248,7 +251,7 @@ ${e.message}"""
                 }
             }
         }
-        return JSONObject()
+        return buildJsonObject {}
     }
 
     companion object {
@@ -267,7 +270,7 @@ ${e.message}"""
             widgetId: Int,
         ): Intent =
             Intent(context, WidgetConfigurationActivity::class.java)
-                .setData(Uri.parse("intent:configure$widgetId"))
+                .setData("intent:configure$widgetId".toUri())
                 .setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP + Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS)
                 .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId)
     }
