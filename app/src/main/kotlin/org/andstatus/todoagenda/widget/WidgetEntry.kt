@@ -1,7 +1,6 @@
 package org.andstatus.todoagenda.widget
 
 import android.content.Intent
-import org.andstatus.todoagenda.RemoteViewsFactory
 import org.andstatus.todoagenda.layout.TimeSection
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.OrderedEventSource
@@ -9,7 +8,6 @@ import org.andstatus.todoagenda.prefs.dateformat.DateFormatType
 import org.andstatus.todoagenda.util.DateUtil
 import org.andstatus.todoagenda.util.MyClock
 import org.joda.time.DateTime
-import java.util.concurrent.atomic.AtomicLong
 
 abstract class WidgetEntry protected constructor(
     val settings: InstanceSettings,
@@ -19,7 +17,6 @@ abstract class WidgetEntry protected constructor(
     isOngoing: Boolean,
     val endDate: DateTime?,
 ) : Comparable<WidgetEntry> {
-    val entryId = idGenerator.incrementAndGet()
     val entryDate: DateTime = fixEntryDate(entryPosition, entryDateIn)
     val entryDay: DateTime
     val timeSection: TimeSection
@@ -107,7 +104,8 @@ abstract class WidgetEntry protected constructor(
                 .formatDate(entryDate)
         }
 
-    fun newOnClickFillInIntent(): Intent = Intent().putExtra(EXTRA_WIDGET_ENTRY_ID, entryId)
+    fun newOnClickFillInIntent(): Intent =
+        Intent().putExtra(WidgetEntryClick.EXTRA, WidgetEntryClick.fromEntry(this).toJson().toString())
 
     override fun toString(): String =
         entryPosition.value + " [" +
@@ -146,9 +144,6 @@ abstract class WidgetEntry protected constructor(
         get() = this as? CalendarEntry ?: error("Should be CalendarEntry: $this")
 
     companion object {
-        val EXTRA_WIDGET_ENTRY_ID: String = RemoteViewsFactory.PACKAGE + ".extra.WIDGET_ENTRY_ID"
-        private val idGenerator = AtomicLong(0)
-
         private fun fixEntryDate(
             entryPosition: WidgetEntryPosition,
             entryDate: DateTime?,

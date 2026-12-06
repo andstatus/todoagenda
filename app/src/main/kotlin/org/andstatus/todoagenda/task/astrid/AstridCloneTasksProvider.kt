@@ -18,7 +18,6 @@ import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.task.AbstractTaskProvider
 import org.andstatus.todoagenda.task.TaskEvent
 import org.andstatus.todoagenda.util.IntentUtil
-import org.andstatus.todoagenda.widget.WidgetEvent
 import java.util.function.Function
 
 class AstridCloneTasksProvider private constructor(
@@ -129,9 +128,9 @@ class AstridCloneTasksProvider private constructor(
         }
     }
 
-    override fun newViewEventIntent(event: WidgetEvent): Intent {
+    override fun newViewEventIntent(eventId: Long): Intent {
         return IntentUtil.newViewIntent()
-            .setData(ContentUris.withAppendedId(TASKS_URI, event.eventId))
+            .setData(ContentUris.withAppendedId(TASKS_URI, eventId))
     }
 
     override val addEventIntent: Intent

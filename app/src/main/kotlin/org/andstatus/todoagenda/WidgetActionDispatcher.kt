@@ -4,10 +4,13 @@ import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
 import android.util.Log
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.Json
 import org.andstatus.todoagenda.prefs.AllSettings
+import org.andstatus.todoagenda.task.AbstractTaskProvider
 import org.andstatus.todoagenda.util.CalendarIntentUtil
 import org.andstatus.todoagenda.util.PermissionsUtil
-import org.andstatus.todoagenda.widget.WidgetEntry
+import org.andstatus.todoagenda.widget.WidgetEntryClick
 import org.joda.time.DateTime
 
 private const val TAG = "WidgetActionDispatcher"
@@ -33,9 +36,7 @@ internal fun dispatchWidgetAction(
         RemoteViewsFactory.ACTION_OPEN_CALENDAR -> {
             val openCalendar =
                 CalendarIntentUtil.newOpenCalendarAtDayIntent(
-                    DateTime(
-                        settings!!.timeZone,
-                    ),
+                    DateTime(settings!!.timeZone).millis,
                 )
             startActivity(context, openCalendar, action, widgetId, "Open Calendar")
             updateWidget(context, widgetId)
@@ -87,23 +88,33 @@ private fun viewEntry(
     action: String,
     widgetId: Int,
 ) {
-    val entry: WidgetEntry = intentToWidgetEntry(intent, widgetId) ?: return
-    val activityIntent: Intent? = RemoteViewsFactory.getOnClickIntent(widgetId, entry)
+    val entry = intentToWidgetEntry(intent) ?: return
+    val activityIntent = when (entry) {
+        is WidgetEntryClick.CalendarDay -> CalendarIntentUtil.newOpenCalendarAtDayIntent(entry.timeMillis)
+        is WidgetEntryClick.CalendarOccurrence ->
+            CalendarIntentUtil.newViewEventIntent(entry.eventId, entry.startMillis, entry.endMillis)
+
+        is WidgetEntryClick.Task ->
+            (entry.providerType.getEventProvider(context, widgetId) as? AbstractTaskProvider)
+                ?.newViewEventIntent(entry.eventId)
+    }
     startActivity(
         context,
         activityIntent,
         action,
         widgetId,
-        "View entry:${entry.title}",
+        "View entry",
     )
 }
 
-private fun intentToWidgetEntry(
-    intent: Intent,
-    widgetId: Int,
-): WidgetEntry? {
-    val entryId = intent.getLongExtra(WidgetEntry.EXTRA_WIDGET_ENTRY_ID, 0)
-    return RemoteViewsFactory.getWidgetEntry(widgetId, entryId)
+private fun intentToWidgetEntry(intent: Intent): WidgetEntryClick? {
+    val json = intent.getStringExtra(WidgetEntryClick.EXTRA) ?: return null
+    return try {
+        WidgetEntryClick.fromJson(Json.decodeFromString(json))
+    } catch (_: SerializationException) {
+        Log.w(TAG, "Invalid widget entry click payload")
+        null
+    }
 }
 
 private fun startActivity(

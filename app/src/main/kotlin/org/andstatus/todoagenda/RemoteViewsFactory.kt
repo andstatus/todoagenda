@@ -34,6 +34,7 @@ import org.andstatus.todoagenda.widget.DayHeaderVisualizer
 import org.andstatus.todoagenda.widget.LastEntry
 import org.andstatus.todoagenda.widget.LastEntryVisualizer
 import org.andstatus.todoagenda.widget.WidgetEntry
+import org.andstatus.todoagenda.widget.WidgetEntryClick
 import org.andstatus.todoagenda.widget.WidgetEntryPosition
 import org.andstatus.todoagenda.widget.WidgetEntryVisualizer
 import org.joda.time.DateTime
@@ -80,39 +81,27 @@ class RemoteViewsFactory(
     }
 
     override fun getViewAt(position: Int): RemoteViews? {
-        if (position < widgetEntries.size) {
-            val views = getRemoteViewsAt(position) ?: return null
-            val entry = widgetEntries[position]
-            views.setOnClickFillInIntent(R.id.event_entry, entry.newOnClickFillInIntent())
-            if (position == widgetEntries.size - 1) {
-                InstanceState.listRedrawn(widgetId)
-            }
-            return views
+        val entries = widgetEntries
+        val entry = entries.getOrNull(position)
+        if (entry == null) {
+            logEvent("no view at:$position, size:${entries.size}")
+            return null
         }
-        logEvent("no view at:" + position + ", size:" + widgetEntries.size)
-        return null
+        val views = getRemoteViews(entry, position) ?: return null
+        views.setOnClickFillInIntent(R.id.event_entry, entry.newOnClickFillInIntent())
+        if (position == entries.lastIndex) {
+            InstanceState.listRedrawn(widgetId)
+        }
+        return views
     }
 
-    internal fun getRemoteViewsAt(position: Int): RemoteViews? {
-        if (position < widgetEntries.size) {
-            val entry = widgetEntries[position]
-            val visualizer = visualizerFor(entry)
-            return if (visualizer != null) {
-                visualizer.getRemoteViews(entry, position)
-            } else {
-                logEvent("no visualizer at:$position for $entry")
-                null
-            }
+    private fun getRemoteViews(entry: WidgetEntry, position: Int): RemoteViews? {
+        val visualizer = visualizers.firstOrNull { it.isFor(entry) }
+        if (visualizer == null) {
+            logEvent("no visualizer at:$position for $entry")
+            return null
         }
-        logEvent("no view at:" + position + ", size:" + widgetEntries.size)
-        return null
-    }
-
-    private fun visualizerFor(entry: WidgetEntry?): WidgetEntryVisualizer? {
-        for (visualizer in visualizers) {
-            if (visualizer.isFor(entry!!)) return visualizer
-        }
-        return null
+        return visualizer.getRemoteViews(entry, position)
     }
 
     private val settings: InstanceSettings
@@ -353,30 +342,6 @@ class RemoteViewsFactory(
         const val ACTION_CONFIGURE = "$PACKAGE.action.CONFIGURE"
         const val ACTION_MIDNIGHT_ALARM = "$PACKAGE.action.MIDNIGHT_ALARM"
         const val ACTION_PERIODIC_ALARM = "$PACKAGE.action.PERIODIC_ALARM"
-
-        fun getWidgetEntry(
-            widgetId: Int,
-            entryId: Long,
-        ): WidgetEntry? {
-            if (widgetId == 0 || entryId == 0L) return null
-            val factory = factories[widgetId] ?: return null
-            return factory.widgetEntries
-                .stream()
-                .filter { we: WidgetEntry? -> we!!.entryId == entryId }
-                .findFirst()
-                .orElse(null)
-        }
-
-        fun getOnClickIntent(
-            widgetId: Int,
-            entry: WidgetEntry,
-        ): Intent? {
-            if (widgetId == 0) return null
-            val factory = factories[widgetId] ?: return null
-            factory.logEvent("Clicked entryId:${entry.entryId}, entry: $entry")
-            val visualizer = factory.visualizerFor(entry)
-            return visualizer?.newViewEntryIntent(entry)
-        }
 
         fun updateWidget(
             context: Context,
@@ -636,7 +601,7 @@ class RemoteViewsFactory(
                     .setHasStableIds(false)
                     .setViewTypeCount(factory.getViewTypeCount())
             factory.widgetEntries.forEachIndexed { position, entry ->
-                factory.getRemoteViewsAt(position)?.let { views ->
+                factory.getRemoteViews(entry, position)?.let { views ->
                     // Collection children cannot have their own PendingIntent; the click is
                     // resolved by the pending intent template on the ListView below.
                     views.setOnClickFillInIntent(R.id.event_entry, entry.newOnClickFillInIntent())
@@ -677,10 +642,10 @@ class RemoteViewsFactory(
             factory.onDataSetChanged()
             rv.removeAllViews(R.id.event_list)
             factory.widgetEntries.forEachIndexed { position, entry ->
-                factory.getRemoteViewsAt(position)?.let { views ->
+                factory.getRemoteViews(entry, position)?.let { views ->
                     views.setOnClickPendingIntent(
                         R.id.event_entry,
-                        getActionPendingIntent(settings, ACTION_VIEW_ENTRY, entry.entryId),
+                        getActionPendingIntent(settings, ACTION_VIEW_ENTRY, entry),
                     )
                     rv.addView(R.id.event_list, views)
                 }
@@ -703,27 +668,29 @@ class RemoteViewsFactory(
             RemoteViewsUtil.setHeaderButtonSize(settings, rv, R.id.go_to_today)
         }
 
-        private fun getActionPendingIntent(
+        internal fun getActionPendingIntent(
             settings: InstanceSettings,
             action: String,
-            entryId: Long? = null,
+            entry: WidgetEntry? = null,
         ): PendingIntent {
             // We need unique request codes for each widget
             val requestCode = action.hashCode() + settings.widgetId
             val widgetId = settings.widgetId
-            val data = "intent:$action:$widgetId" + (entryId?.let { ":$it" } ?: "")
+            val clickJson = entry?.let { WidgetEntryClick.fromEntry(it).toJson().toString() }
+            // PendingIntent identity ignores extras, so direct row clicks also carry the target in the URI.
+            val data = "intent:$action:$widgetId" + (clickJson?.let { ":${Uri.encode(it)}" } ?: "")
             val intent =
                 Intent(settings.context, WidgetClickActivity::class.java)
                     .setAction(action)
                     .setData(data.toUri())
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId)
-            if (entryId != null) {
-                intent.putExtra(WidgetEntry.EXTRA_WIDGET_ENTRY_ID, entryId)
+            if (clickJson != null) {
+                intent.putExtra(WidgetEntryClick.EXTRA, clickJson)
             }
-            // Collection rows supply their entry ID through a fill-in intent.
+            // Collection rows supply their click target through a fill-in intent.
             val mutability =
-                if (action == ACTION_VIEW_ENTRY && entryId == null) {
+                if (action == ACTION_VIEW_ENTRY && entry == null) {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0
                 } else {
                     PendingIntent.FLAG_IMMUTABLE

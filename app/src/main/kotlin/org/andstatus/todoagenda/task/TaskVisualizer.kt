@@ -1,6 +1,5 @@
 package org.andstatus.todoagenda.task
 
-import android.content.Intent
 import android.view.View
 import android.widget.RemoteViews
 import org.andstatus.todoagenda.R
@@ -17,9 +16,6 @@ class TaskVisualizer(
 ) : EventEntryVisualizer(eventProvider) {
     private val taskProvider: AbstractTaskProvider
         get() = super.eventProvider as AbstractTaskProvider
-
-    override fun newViewEntryIntent(entry: WidgetEntry): Intent =
-        entry.event?.let { taskProvider.newViewEventIntent(it) } ?: super.newViewEntryIntent(entry)
 
     override fun setIndicators(
         entry: WidgetEntry?,

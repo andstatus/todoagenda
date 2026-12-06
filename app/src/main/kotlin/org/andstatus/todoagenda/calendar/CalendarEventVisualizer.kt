@@ -1,6 +1,5 @@
 package org.andstatus.todoagenda.calendar
 
-import android.content.Intent
 import android.util.Log
 import android.view.View
 import android.widget.RemoteViews
@@ -21,11 +20,6 @@ class CalendarEventVisualizer(
 ) : EventEntryVisualizer(eventProvider) {
     private val calendarEventProvider: CalendarEventProvider
         get() = eventProvider as CalendarEventProvider
-
-    override fun newViewEntryIntent(entry: WidgetEntry): Intent {
-        val calendarEntry = entry as CalendarEntry
-        return calendarEventProvider.newViewEventIntent(calendarEntry.event)
-    }
 
     override fun setIndicators(
         entry: WidgetEntry?,

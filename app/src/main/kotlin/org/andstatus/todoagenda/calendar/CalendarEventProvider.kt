@@ -33,7 +33,6 @@ import org.andstatus.todoagenda.prefs.OrderedEventSource
 import org.andstatus.todoagenda.provider.EventProvider
 import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.util.CalendarIntentUtil
-import org.andstatus.todoagenda.util.IntentUtil
 import org.andstatus.todoagenda.util.MyClock
 import org.andstatus.todoagenda.widget.EventStatus
 import org.joda.time.DateTime
@@ -271,14 +270,6 @@ class CalendarEventProvider(
                 eventSources
             }
         }
-
-    fun newViewEventIntent(event: CalendarEvent): Intent {
-        val intent = IntentUtil.newViewIntent()
-        intent.data = ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, event.eventId)
-        intent.putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, event.startMillis)
-        intent.putExtra(CalendarContract.EXTRA_EVENT_END_TIME, event.endMillis)
-        return intent
-    }
 
     override val addEventIntent: Intent
         get() = CalendarIntentUtil.newAddCalendarEventIntent(settings.timeZone)

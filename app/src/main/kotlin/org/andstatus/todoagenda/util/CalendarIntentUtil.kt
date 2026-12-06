@@ -12,14 +12,20 @@ object CalendarIntentUtil {
     /**
      * https://developer.android.com/guide/topics/providers/calendar-provider.html#intents
      */
-    fun newOpenCalendarAtDayIntent(goToTime: DateTime): Intent {
+    fun newOpenCalendarAtDayIntent(timeMillis: Long): Intent {
         val intent = IntentUtil.newViewIntent()
         val builder = CalendarContract.CONTENT_URI.buildUpon()
         builder.appendPath(TIME)
-        ContentUris.appendId(builder, goToTime.millis)
+        ContentUris.appendId(builder, timeMillis)
         intent.setData(builder.build())
         return intent
     }
+
+    fun newViewEventIntent(eventId: Long, startMillis: Long, endMillis: Long): Intent =
+        IntentUtil.newViewIntent()
+            .setData(ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, eventId))
+            .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, startMillis)
+            .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, endMillis)
 
     fun newAddCalendarEventIntent(timeZone: DateTimeZone?): Intent {
         val beginTime = DateTime(timeZone).plusHours(1).withMinuteOfHour(0).withSecondOfMinute(0)

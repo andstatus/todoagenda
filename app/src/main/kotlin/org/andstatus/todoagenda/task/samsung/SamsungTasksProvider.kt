@@ -16,7 +16,6 @@ import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.task.AbstractTaskProvider
 import org.andstatus.todoagenda.task.TaskEvent
 import org.andstatus.todoagenda.util.IntentUtil
-import org.andstatus.todoagenda.widget.WidgetEvent
 import java.util.function.Function
 
 class SamsungTasksProvider(
@@ -142,12 +141,12 @@ class SamsungTasksProvider(
         )
     }
 
-    override fun newViewEventIntent(event: WidgetEvent): Intent =
+    override fun newViewEventIntent(eventId: Long): Intent =
         IntentUtil
             .newViewIntent()
-            .setData(ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, event.eventId))
+            .setData(ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, eventId))
             .putExtra(SamsungTasksContract.INTENT_EXTRA_TASK, true)
-            .putExtra(SamsungTasksContract.INTENT_EXTRA_SELECTED, event.eventId)
+            .putExtra(SamsungTasksContract.INTENT_EXTRA_SELECTED, eventId)
             .putExtra(SamsungTasksContract.INTENT_EXTRA_ACTION_VIEW_FOCUS, 0)
             .putExtra(SamsungTasksContract.INTENT_EXTRA_DETAIL_MODE, true)
             .putExtra(SamsungTasksContract.INTENT_EXTRA_LAUNCH_FROM_WIDGET, true)
