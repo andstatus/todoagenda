@@ -12,6 +12,9 @@ import org.andstatus.todoagenda.prefs.ApplicationPreferences
 import org.andstatus.todoagenda.prefs.InstanceSettings
 
 private const val TAG = "GoToToday"
+private const val SCROLL_MILLIS_PER_ENTRY = 17L
+private const val SCROLL_SETTLE_MILLIS = 350L
+private const val MAX_SCROLL_WAIT_MILLIS = 8000L
 
 fun clearBootCompleted(context: Context) {
     Log.d(TAG, "clearBootCompleted")
@@ -50,25 +53,27 @@ fun gotoToday(
     )
     if (tomorrowsPosition < 0) return
 
-    val tomorrowsDelayMillis = if (delayed) 500L else 100L
-    gotoPositionDelayed(settings, widgetId, tomorrowsPosition, tomorrowsDelayMillis)
-    if (todaysPosition != tomorrowsPosition) {
-        // Wait till previous scroll ends.
-        val scrollEntriesPerSecond = 20
-        val delayMillis = tomorrowsDelayMillis + 1000L * (1 + todaysPosition / scrollEntriesPerSecond)
-        gotoPositionDelayed(settings, widgetId, todaysPosition, delayMillis)
-    }
-}
-
-private fun gotoPositionDelayed(
-    settings: InstanceSettings,
-    widgetId: Int,
-    todaysPosition: Int,
-    delayMillis: Long,
-) {
-    Handler(Looper.getMainLooper()).postDelayed(
-        { gotoPosition(settings, widgetId, todaysPosition) },
-        delayMillis,
+    val lastPosition = factory?.widgetEntries?.lastIndex ?: tomorrowsPosition
+    // RemoteViews does not report the first visible row or when the scroll finishes.
+    val maxScrollDistance = maxOf(tomorrowsPosition, lastPosition - tomorrowsPosition)
+    // Allow roughly one frame per row at 60 Hz, with extra time for the launcher to apply RemoteViews.
+    // The limit keeps the second command ahead of the usual cached-process freeze.
+    val scrollWaitMillis = (SCROLL_SETTLE_MILLIS + maxScrollDistance * SCROLL_MILLIS_PER_ENTRY)
+        .coerceAtMost(MAX_SCROLL_WAIT_MILLIS)
+    val handler = Handler(Looper.getMainLooper())
+    val initialDelayMillis = if (delayed) 500L else 100L
+    handler.postDelayed(
+        {
+            gotoPosition(settings, widgetId, tomorrowsPosition)
+            if (todaysPosition >= 0 && todaysPosition != tomorrowsPosition) {
+                // Give the launcher time to scroll before sending the second position.
+                handler.postDelayed(
+                    { gotoPosition(settings, widgetId, todaysPosition) },
+                    scrollWaitMillis,
+                )
+            }
+        },
+        initialDelayMillis,
     )
 }
 
