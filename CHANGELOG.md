@@ -2,7 +2,7 @@
 
 <a id="v4.15"/>
 
-### 2026-10-29 v4.15.1 Material You dynamic color themes
+### 2026-12-06 v4.15.2 Material You dynamic color themes
 * "Color settings source" options added for the
   [Tonal palette](https://source.android.com/docs/core/display/dynamic-color) (Android 12+)
   and the [Semantic palette](https://m3.material.io/styles/color/roles) (Color roles, Android 14+).
@@ -10,7 +10,9 @@
   [#175](https://github.com/andstatus/todoagenda/issues/175)
 * "Dark/Light theme" option added to allow editing and applying Dark and Light color themes
   without toggling device (system) "Dark theme".
-* Widget updates fixes.
+* Widget updates fixes. [#190](https://github.com/andstatus/todoagenda/issues/190)
+* Widget clicks fixes. [#210](https://github.com/andstatus/todoagenda/issues/210)
+* Widget automatically scrolls to Today on boot completed event in Android. [#198](https://github.com/andstatus/todoagenda/issues/198)
 
 <a id="v4.14"/>
 
