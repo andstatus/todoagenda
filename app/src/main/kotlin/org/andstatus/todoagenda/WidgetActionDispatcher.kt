@@ -16,9 +16,7 @@ internal fun dispatchWidgetAction(
     context: Context,
     intent: Intent,
 ) {
-    // Widget settings outlive WidgetClickActivity and must use the application context.
-    val appContext = context.applicationContext
-    AllSettings.ensureLoadedFromFiles(appContext)
+    AllSettings.ensureLoadedFromFiles(context)
     val widgetId = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0)
     val settings = AllSettings.loadedInstances[widgetId]
     val action =
@@ -26,7 +24,7 @@ internal fun dispatchWidgetAction(
             RemoteViewsFactory.ACTION_REFRESH
         } else if (PermissionsUtil.mustRequestPermissions(context)) {
             // Recheck
-            AllSettings.reInitialize(appContext)
+            AllSettings.reInitialize(context)
             if (PermissionsUtil.mustRequestPermissions(context)) RemoteViewsFactory.ACTION_CONFIGURE else intent.action
         } else {
             intent.action

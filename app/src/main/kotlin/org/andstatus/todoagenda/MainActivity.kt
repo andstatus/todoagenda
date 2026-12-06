@@ -14,6 +14,7 @@ import android.widget.ListView
 import android.widget.SimpleAdapter
 import android.widget.TextView
 import androidx.core.app.ActivityCompat.OnRequestPermissionsResultCallback
+import androidx.core.net.toUri
 import org.andstatus.todoagenda.prefs.AllSettings
 import org.andstatus.todoagenda.prefs.ApplicationPreferences
 import org.andstatus.todoagenda.prefs.ApplicationPreferences.isAskForPermissions
@@ -185,15 +186,15 @@ class MainActivity :
         protected const val KEY_ID = "id"
 
         fun intentToConfigure(
-            context: Context?,
+            context: Context,
             widgetId: Int,
         ): Intent =
             intentToStartMe(context)
-                .setData(Uri.parse("intent:configureMain$widgetId"))
+                .setData("intent:configureMain$widgetId".toUri())
                 .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId)
 
-        fun intentToStartMe(context: Context?): Intent =
-            Intent(context!!.applicationContext, MainActivity::class.java)
+        fun intentToStartMe(context: Context): Intent =
+            Intent(context.applicationContext, MainActivity::class.java)
                 .setFlags(
                     Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK or
                         Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS,

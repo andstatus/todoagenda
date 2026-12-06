@@ -55,24 +55,26 @@ object AllSettings {
     fun ensureLoadedFromFiles(context: Context, reInitialize: Boolean = false) {
         if (instancesLoaded.get() && !reInitialize) return
         synchronized(instances) {
-            if (reInitialize) setLocale(context)
+            // Widget settings outlive WidgetClickActivity and other Activities and must use the application context.
+            val appContext: Context = context.applicationContext
+            if (reInitialize) setLocale(appContext)
             if (instancesLoaded.get() && !reInitialize) return
             instances.clear()
-            EventProviderType.initialize(context, reInitialize)
-            for (widgetId in AppWidgetProvider.getWidgetIds(context)) {
+            EventProviderType.initialize(appContext, reInitialize)
+            for (widgetId in AppWidgetProvider.getWidgetIds(appContext)) {
                 var settings: InstanceSettings
                 try {
-                    val json = SettingsStorage.loadJsonFromFile(context, getStorageKey(widgetId))
-                    settings = InstanceSettings.fromJson(context, instances[widgetId], json)
+                    val json = SettingsStorage.loadJsonFromFile(appContext, getStorageKey(widgetId))
+                    settings = InstanceSettings.fromJson(appContext, instances[widgetId], json)
                     if (settings.widgetId == 0) {
-                        newInstance(context, widgetId)
+                        newInstance(appContext, widgetId)
                     } else {
                         settings.logMe(TAG, "ensureLoadedFromFiles put", widgetId)
                         instances[widgetId] = settings
                     }
                 } catch (e: Exception) { // Starting from API21 android.system.ErrnoException may be thrown
                     Log.e("loadInstances", "widgetId:$widgetId", e)
-                    newInstance(context, widgetId)
+                    newInstance(appContext, widgetId)
                 }
             }
             instancesLoaded.set(true)

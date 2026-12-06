@@ -79,9 +79,9 @@ class WidgetData private constructor(private val jsonData: JsonObject) {
         private fun getAppInfo(context: Context): JsonObject = buildJsonObject {
             try {
                 val pm = context.packageManager
-                val applicationContext = context.applicationContext
+                val appContext = context.applicationContext
                 val pi = pm.getPackageInfo(
-                    (applicationContext ?: context).packageName, 0
+                    (appContext ?: context).packageName, 0
                 )
                 pi.versionName?.let { put(KEY_APP_VERSION_NAME, it) }
                 put(KEY_APP_VERSION_CODE, pi.versionCode)

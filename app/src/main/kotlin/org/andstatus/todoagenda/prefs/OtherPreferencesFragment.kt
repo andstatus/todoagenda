@@ -167,15 +167,15 @@ class OtherPreferencesFragment :
     ) {
         when (key) {
             InstanceSettings.PREF_WIDGET_INSTANCE_NAME -> {
-                requireActivity().finish()
-                startActivity(
-                    MainActivity.intentToConfigure(
-                        activity,
-                        ApplicationPreferences.getWidgetId(
-                            activity,
+                activity?.let {
+                    it.finish()
+                    startActivity(
+                        MainActivity.intentToConfigure(
+                            it,
+                            ApplicationPreferences.getWidgetId(it),
                         ),
-                    ),
-                )
+                    )
+                }
             }
 
             InstanceSettings.PREF_START_HOUR_OF_DAY -> {
