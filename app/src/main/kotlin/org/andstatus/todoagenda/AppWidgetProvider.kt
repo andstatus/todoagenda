@@ -104,7 +104,7 @@ class AppWidgetProvider : android.appwidget.AppWidgetProvider() {
                 } else if (!updated) {
                     Log.w(TAG, "$widgetId update failed; not notifying its collection")
                 }
-                delayedGotoToday(settings)
+                gotoTodayOnBootCompleted(settings)
             }
         }
     }

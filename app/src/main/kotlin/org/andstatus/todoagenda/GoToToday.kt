@@ -11,14 +11,14 @@ import org.andstatus.todoagenda.prefs.AllSettings
 import org.andstatus.todoagenda.prefs.ApplicationPreferences
 import org.andstatus.todoagenda.prefs.InstanceSettings
 
-private val TAG = "GoToToday"
+private const val TAG = "GoToToday"
 
 fun clearBootCompleted(context: Context) {
     Log.d(TAG, "clearBootCompleted")
     ApplicationPreferences.clearBootCompleted(context)
 }
 
-fun delayedGotoToday(settings: InstanceSettings) {
+fun gotoTodayOnBootCompleted(settings: InstanceSettings) {
     val context = settings.context
     val widgetId = settings.widgetId
     if (!settings.isScrollableLayout ||
@@ -26,51 +26,62 @@ fun delayedGotoToday(settings: InstanceSettings) {
     ) {
         return
     }
-    Log.d(TAG, "Posting gotoToday for widgetId:$widgetId")
-    // Execute scrolling with delay, waiting for the list to complete layout
-    Handler(Looper.getMainLooper()).postDelayed(
-        {
-            ApplicationPreferences.addBootCompleted(context, widgetId)
-            gotoToday(context, widgetId)
-        },
-        500,
-    )
+    ApplicationPreferences.addBootCompleted(context, widgetId)
+    Log.d(TAG, "gotoTodayOnBootCompleted for widgetId:$widgetId")
+    gotoToday(context, widgetId, true)
 }
 
 fun gotoToday(
     context: Context,
     widgetId: Int,
+    delayed: Boolean = false,
 ) {
     val settings = AllSettings.instanceFromId(context, widgetId)
     if (!settings.isScrollableLayout) return
 
-    Log.d(TAG, "gotoToday for widgetId:$widgetId")
     val factory: RemoteViewsFactory? = RemoteViewsFactory.factories[widgetId]
-    val position1 = factory?.tomorrowsPosition ?: 0
-    val position2 = factory?.todaysPosition ?: 0
-    gotoPosition(context, settings, widgetId, position1)
-    if (position1 >= 0 && position2 >= 0 && position1 != position2) {
-        val appContext = context.applicationContext
-        Handler(Looper.getMainLooper()).postDelayed(
-            { gotoPosition(appContext, settings, widgetId, position2) },
-            1000,
-        )
-    } else {
-        gotoPosition(context, settings, widgetId, position2)
+    val tomorrowsPosition = factory?.tomorrowsOrLastPosition ?: -1
+    val todaysPosition = factory?.todaysOrPastPosition ?: -1
+    Log.d(
+        TAG,
+        "gotoToday" +
+            (if (delayed) " delayed" else "") +
+            " for widgetId:$widgetId. today:$todaysPosition, tomorrow:$tomorrowsPosition",
+    )
+    if (tomorrowsPosition < 0) return
+
+    val tomorrowsDelayMillis = if (delayed) 500L else 100L
+    gotoPositionDelayed(settings, widgetId, tomorrowsPosition, tomorrowsDelayMillis)
+    if (todaysPosition != tomorrowsPosition) {
+        // Wait till previous scroll ends.
+        val scrollEntriesPerSecond = 20
+        val delayMillis = tomorrowsDelayMillis + 1000L * (1 + todaysPosition / scrollEntriesPerSecond)
+        gotoPositionDelayed(settings, widgetId, todaysPosition, delayMillis)
     }
 }
 
+private fun gotoPositionDelayed(
+    settings: InstanceSettings,
+    widgetId: Int,
+    todaysPosition: Int,
+    delayMillis: Long,
+) {
+    Handler(Looper.getMainLooper()).postDelayed(
+        { gotoPosition(settings, widgetId, todaysPosition) },
+        delayMillis,
+    )
+}
+
 private fun gotoPosition(
-    context: Context,
     settings: InstanceSettings,
     widgetId: Int,
     position: Int,
 ) {
     if (widgetId == 0 || position < 0) return
-    val appWidgetManager = AppWidgetManager.getInstance(context)
+    val appWidgetManager = AppWidgetManager.getInstance(settings.context)
     val rv =
         RemoteViews(
-            context.packageName,
+            settings.context.packageName,
             WidgetRootLayout.forWidget(true, settings.widgetHeaderLayout).layoutId,
         )
     Log.d(TAG, "gotoPosition, Scrolling widget $widgetId to position $position")

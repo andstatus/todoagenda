@@ -72,7 +72,8 @@ object AllSettings {
                         settings.logMe(TAG, "ensureLoadedFromFiles put", widgetId)
                         instances[widgetId] = settings
                     }
-                } catch (e: Exception) { // Starting from API21 android.system.ErrnoException may be thrown
+                } catch (e: Exception) {
+                    // Starting from API21 android.system.ErrnoException may be thrown
                     Log.e("loadInstances", "widgetId:$widgetId", e)
                     newInstance(appContext, widgetId)
                 }

@@ -141,19 +141,26 @@ class RemoteViewsFactory(
         return visualizers
     }
 
-    val todaysPosition: Int
+    val todaysOrPastPosition: Int
         get() {
+            if (widgetEntries.isEmpty()) return -1
+
+            var pastPosition = 0
             for (ind in 0 until widgetEntries.size - 1) {
-                if (widgetEntries[ind].timeSection != TimeSection.PAST) return ind
+                when (widgetEntries[ind].timeSection) {
+                    TimeSection.PAST -> pastPosition = ind
+                    else -> return ind
+                }
             }
-            return widgetEntries.size - 1
+            return pastPosition
         }
-    val tomorrowsPosition: Int
+
+    val tomorrowsOrLastPosition: Int
         get() {
             for (ind in 0 until widgetEntries.size - 1) {
                 if (widgetEntries[ind].timeSection == TimeSection.FUTURE) return ind
             }
-            return if (widgetEntries.isNotEmpty()) 0 else -1
+            return widgetEntries.size - 1
         }
 
     private fun queryWidgetEntries(settings: InstanceSettings): List<WidgetEntry> {

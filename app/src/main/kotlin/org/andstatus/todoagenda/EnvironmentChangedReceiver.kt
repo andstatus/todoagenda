@@ -128,6 +128,5 @@ class EnvironmentChangedReceiver : BroadcastReceiver() {
         fun forget() {
             registeredReceiver.set(null)
         }
-
     }
 }
