@@ -354,20 +354,26 @@ class RemoteViewsFactory(
         const val ACTION_MIDNIGHT_ALARM = "$PACKAGE.action.MIDNIGHT_ALARM"
         const val ACTION_PERIODIC_ALARM = "$PACKAGE.action.PERIODIC_ALARM"
 
-        fun getOnClickIntent(
+        fun getWidgetEntry(
             widgetId: Int,
             entryId: Long,
-        ): Intent? {
+        ): WidgetEntry? {
             if (widgetId == 0 || entryId == 0L) return null
             val factory = factories[widgetId] ?: return null
-            val entry =
-                factory.widgetEntries
-                    .stream()
-                    .filter { we: WidgetEntry? -> we!!.entryId == entryId }
-                    .findFirst()
-                    .orElse(null)
-            factory.logEvent("Clicked entryId:$entryId, entry: $entry")
-            if (entry == null) return null
+            return factory.widgetEntries
+                .stream()
+                .filter { we: WidgetEntry? -> we!!.entryId == entryId }
+                .findFirst()
+                .orElse(null)
+        }
+
+        fun getOnClickIntent(
+            widgetId: Int,
+            entry: WidgetEntry,
+        ): Intent? {
+            if (widgetId == 0) return null
+            val factory = factories[widgetId] ?: return null
+            factory.logEvent("Clicked entryId:${entry.entryId}, entry: $entry")
             val visualizer = factory.visualizerFor(entry)
             return visualizer?.newViewEntryIntent(entry)
         }

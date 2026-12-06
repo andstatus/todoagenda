@@ -87,15 +87,23 @@ private fun viewEntry(
     action: String,
     widgetId: Int,
 ) {
-    val entryId = intent.getLongExtra(WidgetEntry.EXTRA_WIDGET_ENTRY_ID, 0)
-    val activityIntent: Intent? = RemoteViewsFactory.getOnClickIntent(widgetId, entryId)
+    val entry: WidgetEntry = intentToWidgetEntry(intent, widgetId) ?: return
+    val activityIntent: Intent? = RemoteViewsFactory.getOnClickIntent(widgetId, entry)
     startActivity(
         context,
         activityIntent,
         action,
         widgetId,
-        "Open Calendar/Tasks app.\nentryId:$entryId",
+        "View entry:${entry.title}",
     )
+}
+
+private fun intentToWidgetEntry(
+    intent: Intent,
+    widgetId: Int,
+): WidgetEntry? {
+    val entryId = intent.getLongExtra(WidgetEntry.EXTRA_WIDGET_ENTRY_ID, 0)
+    return RemoteViewsFactory.getWidgetEntry(widgetId, entryId)
 }
 
 private fun startActivity(
