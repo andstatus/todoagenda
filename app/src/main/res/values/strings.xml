@@ -70,9 +70,22 @@
     <string name="app_description_4000_chars_max_part14">Android 7+ supported. Supports Android tablets.</string>
 
     <!-- Preference frame: Layout -->
-    <string name="compact_layout_title">Compact layout</string>
-    <string name="compact_layout_off_desc">Normal space between widget parts</string>
-    <string name="compact_layout_on_desc">Minimum space between widget parts, thin borders</string>
+    <string name="entry_spacing_title">Vertical space between entries</string>
+    <string name="entry_spacing_desc">Vertical space between entries. "Compact" also removes horizontal padding</string>
+    <string name="entry_spacing_compact">Compact</string>
+    <string name="entry_spacing_normal">Normal</string>
+    <string name="entry_spacing_relaxed">Relaxed</string>
+    <string name="entry_spacing_loose">Loose</string>
+    <string name="font_category_title">Font</string>
+    <string name="text_category_title">Text</string>
+    <string name="font_family_title">Font</string>
+    <string name="device_default_font">Device default</string>
+    <string name="typography_preview_title">Preview</string>
+    <string name="typography_preview_entry_title">Design review of widget fonts</string>
+    <string name="typography_preview_entry_details">19:30 – 20:30</string>
+    <string name="typography_preview_entry_title_second">Weekly sync with the team</string>
+    <string name="typography_preview_entry_details_second">All day</string>
+    <string name="font_family_desc">Font of all texts of this widget, including the header. The list shows the fonts installed on the device</string>
     <string name="scrollable_layout_title">Scrollable layout</string>
     <string name="scrollable_layout_off_desc">The list of events is non-scrollable</string>
     <string name="scrollable_layout_on_desc">Allow scrolling through the list of events</string>

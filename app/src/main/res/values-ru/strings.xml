@@ -55,9 +55,22 @@
     <string name="app_description_4000_chars_max_part17">Резервное копирование и восстановление настроек, клонирование виджетов на том же или на других устройствах.</string>
     <string name="app_description_4000_chars_max_part14">Поддержка Android версий 7+. Поддержка планшетов.</string>
     <!-- Preference frame: Layout -->
-    <string name="compact_layout_title">Компактный макет</string>
-    <string name="compact_layout_off_desc">Обычные промежутки между частями виджета</string>
-    <string name="compact_layout_on_desc">Минимальные промежутки между частями виджета, тонкие границы</string>
+    <string name="entry_spacing_title">Вертикальный интервал между событиями</string>
+    <string name="entry_spacing_desc">Интервал между событиями. "Компактный" также убирает горизонтальные отступы</string>
+    <string name="entry_spacing_compact">Компактный</string>
+    <string name="entry_spacing_normal">Обычный</string>
+    <string name="entry_spacing_relaxed">Свободный</string>
+    <string name="entry_spacing_loose">Широкий</string>
+    <string name="font_category_title">Шрифт</string>
+    <string name="text_category_title">Текст</string>
+    <string name="font_family_title">Шрифт</string>
+    <string name="device_default_font">Как на устройстве</string>
+    <string name="typography_preview_title">Предпросмотр</string>
+    <string name="typography_preview_entry_title">Обзор шрифтов виджета</string>
+    <string name="typography_preview_entry_details">19:30 – 20:30</string>
+    <string name="typography_preview_entry_title_second">Еженедельная встреча с командой</string>
+    <string name="typography_preview_entry_details_second">Весь день</string>
+    <string name="font_family_desc">Шрифт всех текстов виджета, включая заголовок. В списке — шрифты, установленные на устройстве</string>
     <string name="scrollable_layout_title">Макет с прокруткой</string>
     <string name="scrollable_layout_off_desc">Список событий не прокручивается</string>
     <string name="scrollable_layout_on_desc">Разрешить прокрутку списка событий</string>

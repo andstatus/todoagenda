@@ -30,6 +30,19 @@
         <item>ONE_LINE</item>
     </string-array>
 
+    <string-array name="pref_entry_spacing_entries">
+        <item>@string/entry_spacing_compact</item>
+        <item>@string/entry_spacing_normal</item>
+        <item>@string/entry_spacing_relaxed</item>
+        <item>@string/entry_spacing_loose</item>
+    </string-array>
+    <string-array name="pref_entry_spacing_values" tools:ignore="MissingTranslation">
+        <item>compact</item>
+        <item>normal</item>
+        <item>relaxed</item>
+        <item>loose</item>
+    </string-array>
+
     <string-array name="pref_last_entry_entries">
         <item>@string/last_entry_with_message</item>
         <item>@string/last_entry_empty</item>
