@@ -5,6 +5,9 @@ import android.content.res.Resources.NotFoundException
 import android.graphics.Color
 import android.graphics.Paint
 import android.os.Build
+import android.text.Spannable
+import android.text.SpannableString
+import android.text.style.TypefaceSpan
 import android.util.Log
 import android.util.TypedValue
 import android.widget.RemoteViews
@@ -29,31 +32,63 @@ object RemoteViewsUtil {
     private const val METHOD_SET_HEIGHT = "setHeight"
     private const val METHOD_SET_PAINT_FLAGS = "setPaintFlags"
 
-    fun setCompact(
+    /**
+     * Horizontal padding of an entry is defined by the "Compact layout" option, the vertical one
+     * by the "Vertical space between entries" setting: they are independent, see issue #192.
+     */
+    fun setEntrySpacing(
         settings: InstanceSettings,
         rv: RemoteViews,
     ) {
-        if (settings.isCompactLayout) {
-            setPadding(
-                settings = settings,
-                rv = rv,
-                viewId = R.id.event_entry,
-                leftDimenId = R.dimen.zero,
-                topDimenId = R.dimen.zero,
-                rightDimenId = R.dimen.zero,
-                bottomDimenId = R.dimen.zero,
-            )
-        } else {
-            setPadding(
-                settings = settings,
-                rv = rv,
-                viewId = R.id.event_entry,
-                leftDimenId = R.dimen.calender_padding,
-                topDimenId = R.dimen.entry_top_bottom_padding,
-                rightDimenId = R.dimen.calender_padding,
-                bottomDimenId = R.dimen.entry_top_bottom_padding,
-            )
-        }
+        val horizontalPadding =
+            if (settings.isCompactLayout) {
+                0
+            } else {
+                getScaledValueInPixels(settings, R.dimen.calender_padding)
+            }
+        val verticalPadding = dpToPixels(settings, settings.entrySpacing.verticalPaddingDp)
+        rv.setViewPadding(
+            R.id.event_entry,
+            horizontalPadding,
+            verticalPadding,
+            horizontalPadding,
+            verticalPadding,
+        )
+    }
+
+    /**
+     * Sets a text of a widget's view, applying the font family from the Widget's settings.
+     *
+     * The family is applied with [TypefaceSpan], because [RemoteViews] has no method to set a
+     * typeface. The span is parceled to the launcher, so only fonts, installed on the device, work.
+     */
+    fun setText(
+        settings: InstanceSettings,
+        rv: RemoteViews,
+        viewId: Int,
+        text: CharSequence,
+    ) {
+        rv.setTextViewText(viewId, withFontFamily(settings.fontFamily, text))
+    }
+
+    fun withFontFamily(fontFamily: String, text: CharSequence): CharSequence {
+        if (fontFamily.isBlank()) return text
+        val spannable = SpannableString(text)
+        spannable.setSpan(
+            TypefaceSpan(fontFamily),
+            0,
+            spannable.length,
+            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE,
+        )
+        return spannable
+    }
+
+    private fun dpToPixels(
+        settings: InstanceSettings,
+        dp: Int,
+    ): Int {
+        val density = settings.context.resources.displayMetrics.density
+        return Math.round(dp * density * settings.textSizeScale.scaleValue)
     }
 
     fun setPadding(

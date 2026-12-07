@@ -12,6 +12,7 @@ import org.andstatus.todoagenda.calendar.CalendarEvent
 import org.andstatus.todoagenda.prefs.AllSettings
 import org.andstatus.todoagenda.prefs.ApplicationPreferences
 import org.andstatus.todoagenda.prefs.EventSource
+import org.andstatus.todoagenda.prefs.EntrySpacing
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.OrderedEventSource
 import org.andstatus.todoagenda.prefs.SettingsStorage
@@ -57,6 +58,10 @@ class FakeCalendarContentProvider private constructor(
                 widgetId = widgetId,
                 proposedInstanceName = "ToDo Agenda " + widgetId + " " + InstanceSettings.TEST_REPLAY_SUFFIX,
                 lockedTimeZoneIdIn = timeZoneId,
+                // Typography is not the default one, so that the tests exercise the settings too
+                entrySpacing = EntrySpacing.entries[widgetId % EntrySpacing.entries.size],
+                compactLayout = widgetId % 2 == 0,
+                fontFamily = if (widgetId % 3 == 0) "sans-serif-condensed" else "",
             )
     }
 

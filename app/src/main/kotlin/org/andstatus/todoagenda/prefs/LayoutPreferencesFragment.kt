@@ -4,6 +4,7 @@ import android.content.SharedPreferences
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import android.os.Bundle
 import androidx.fragment.app.DialogFragment
+import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import org.andstatus.todoagenda.R
@@ -19,6 +20,7 @@ class LayoutPreferencesFragment :
         rootKey: String?,
     ) {
         addPreferencesFromResource(R.xml.preferences_layout)
+        showSelectedEntry(InstanceSettings.PREF_ENTRY_SPACING)
     }
 
     override fun onResume() {
@@ -30,6 +32,11 @@ class LayoutPreferencesFragment :
         showLastEntryAppearance()
         preferenceManager.sharedPreferences!!.registerOnSharedPreferenceChangeListener(this)
     }
+
+    private fun showSelectedEntry(key: String) =
+        findPreference<ListPreference>(key)?.apply {
+            summaryProvider = ListPreference.SimpleSummaryProvider.getInstance()
+        }
 
     private fun showEventEntryLayout() =
         findPreference<Preference>(InstanceSettings.PREF_EVENT_ENTRY_LAYOUT)?.apply {
