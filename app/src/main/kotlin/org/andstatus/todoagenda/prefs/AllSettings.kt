@@ -62,10 +62,9 @@ object AllSettings {
             instances.clear()
             EventProviderType.initialize(appContext, reInitialize)
             for (widgetId in AppWidgetProvider.getWidgetIds(appContext)) {
-                var settings: InstanceSettings
                 try {
                     val json = SettingsStorage.loadJsonFromFile(appContext, getStorageKey(widgetId))
-                    settings = InstanceSettings.fromJson(
+                    val settings = InstanceSettings.fromJson(
                         appContext,
                         instances[widgetId],
                         widgetId,

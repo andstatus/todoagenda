@@ -521,7 +521,7 @@ data class InstanceSettings(
         ): InstanceSettings {
             val widgetId = json.optInt(PREF_WIDGET_ID)
                 .takeIf { it > 0 } ?: targetWidgetId
-            return if (widgetId == 0 || context == null) {
+            return if (widgetId == 0 || context == null || json.isEmpty()) {
                 EMPTY
             } else {
                 fromJsonInner(context, storedSettings, json, widgetId)
