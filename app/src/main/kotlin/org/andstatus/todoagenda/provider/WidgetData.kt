@@ -29,17 +29,20 @@ class WidgetData private constructor(private val jsonData: JsonObject) {
     fun getSettingsForWidget(
         context: Context,
         storedSettings: InstanceSettings?,
-        targetWidgetId: Int
+        targetWidgetId: Int,
     ): InstanceSettings {
         val jsonSettings = jsonData[KEY_SETTINGS] as? JsonObject
             ?: return InstanceSettings.EMPTY
+
         val originalSettings: InstanceSettings =
-            InstanceSettings.fromJson(context, storedSettings, jsonSettings)
+            InstanceSettings.fromJson(context, storedSettings, targetWidgetId, jsonSettings)
+        if (originalSettings.isEmpty) return InstanceSettings.EMPTY
+
         val results: QueryResultsStorage = QueryResultsStorage.fromJson(targetWidgetId, jsonData)
         return originalSettings.copy(
             widgetId = targetWidgetId,
             proposedInstanceName = originalSettings.widgetInstanceName,
-            resultsStorage = results.takeIf { results.results.isNotEmpty() }
+            resultsStorage = results.takeIf { results.results.isNotEmpty() },
         )
     }
 

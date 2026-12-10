@@ -149,9 +149,7 @@ class FakeCalendarContentProvider private constructor(
             )
             val settingsKey = QueryResultsStorage.KEY_SETTINGS
             val widgetSettings = json.getValue(settingsKey).jsonObject
-            val settingsForWidget = JsonObject(
-                widgetSettings + (InstanceSettings.PREF_WIDGET_ID to JsonPrimitive(widgetId))
-            )
+            val settingsForWidget = JsonObject(widgetSettings)
             val widgetData = WidgetData.fromJson(JsonObject(json + (settingsKey to settingsForWidget)))
             settings =
                 widgetData.getSettingsForWidget(

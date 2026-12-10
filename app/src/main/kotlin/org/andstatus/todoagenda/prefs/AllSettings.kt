@@ -65,7 +65,12 @@ object AllSettings {
                 var settings: InstanceSettings
                 try {
                     val json = SettingsStorage.loadJsonFromFile(appContext, getStorageKey(widgetId))
-                    settings = InstanceSettings.fromJson(appContext, instances[widgetId], json)
+                    settings = InstanceSettings.fromJson(
+                        appContext,
+                        instances[widgetId],
+                        widgetId,
+                        json,
+                    )
                     if (settings.widgetId == 0) {
                         newInstance(appContext, widgetId)
                     } else {

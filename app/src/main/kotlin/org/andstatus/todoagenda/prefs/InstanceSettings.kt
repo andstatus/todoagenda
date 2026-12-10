@@ -516,9 +516,11 @@ data class InstanceSettings(
         fun fromJson(
             context: Context?,
             storedSettings: InstanceSettings?,
+            targetWidgetId: Int,
             json: JsonObject,
         ): InstanceSettings {
             val widgetId = json.optInt(PREF_WIDGET_ID)
+                .takeIf { it > 0 } ?: targetWidgetId
             return if (widgetId == 0 || context == null) {
                 EMPTY
             } else {
