@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Clean entry: a thin full-height colour bar, the title, the time, then a pin and the location. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/event_entry"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingLeft="@dimen/calender_padding"
+    android:paddingTop="@dimen/entry_top_bottom_padding"
+    android:paddingRight="@dimen/calender_padding"
+    android:paddingBottom="@dimen/entry_top_bottom_padding">
+
+    <TextView
+        android:id="@+id/event_entry_color"
+        android:layout_width="@dimen/clean_color_bar_width"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="@dimen/clean_color_bar_gap"
+        android:background="@android:color/holo_green_dark"
+        tools:ignore="SelectableText" />
+
+    <TextView
+        android:id="@+id/event_entry_icon"
+        style="@style/EventEntryIcon"
+        android:layout_width="12dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:text="@string/task_icon"
+        android:visibility="gone"
+        tools:ignore="SelectableText" />
+
+    <!-- match_parent, not 0dp + weight: with a weighted sibling the full-height colour bar
+         measures at zero height inside the widget's list. Same pattern as event_entry.xml. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/time_until"
+                style="@style/TimeUntil"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/time_until_horizontal_margin"
+                android:paddingStart="@dimen/time_until_horizontal_padding"
+                android:paddingEnd="@dimen/time_until_horizontal_padding"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/event_entry_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/event_entry_title_dark"
+                android:textSize="@dimen/clean_title"
+                tools:ignore="SelectableText"
+                tools:text="Morning walk" />
+
+            <include
+                layout="@layout/event_entry_indicator"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/event_entry_details"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/event_entry_details_black"
+            android:textSize="@dimen/clean_time"
+            tools:ignore="SelectableText"
+            tools:text="12:30 p.m. – 1:30 p.m." />
+
+        <LinearLayout
+            android:id="@+id/event_entry_location_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/event_entry_location_icon"
+                android:layout_width="@dimen/clean_pin_size"
+                android:layout_height="@dimen/clean_pin_size"
+                android:layout_marginTop="@dimen/clean_pin_top"
+                android:layout_marginEnd="2dp"
+                android:contentDescription="@string/event_details_show_location_title"
+                android:src="@drawable/ic_location_pin" />
+
+            <!-- One line with an ellipsis, unless multiline details are turned on. -->
+            <TextView
+                android:id="@+id/event_entry_location"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textColor="@color/event_entry_details_black"
+                android:textSize="@dimen/clean_location"
+                tools:ignore="SelectableText"
+                tools:text="Riverside Park, 1200 Park Avenue" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
