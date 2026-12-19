@@ -1,13 +1,19 @@
 package org.andstatus.todoagenda.provider
 
+import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.util.Log
 import androidx.annotation.RawRes
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.runner.lifecycle.ActivityLifecycleCallback
+import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
+import androidx.test.runner.lifecycle.Stage
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonObject
+import org.andstatus.todoagenda.AppWidgetProvider
+import org.andstatus.todoagenda.WidgetConfigurationActivity
 import org.andstatus.todoagenda.calendar.CalendarEvent
 import org.andstatus.todoagenda.prefs.AllSettings
 import org.andstatus.todoagenda.prefs.ApplicationPreferences
@@ -18,6 +24,7 @@ import org.andstatus.todoagenda.prefs.SettingsStorage
 import org.andstatus.todoagenda.prefs.SnapshotMode
 import org.andstatus.todoagenda.util.RawResourceUtils
 import org.joda.time.DateTime
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
 
@@ -40,14 +47,10 @@ class FakeCalendarContentProvider private constructor(
         }
 
     init {
-        val instanceToReuse =
-            AllSettings
-                .getInstances(context)
-                .values
-                .stream()
-                .filter { obj: InstanceSettings -> obj.isForTestsReplaying }
-                .findFirst()
-                .orElse(null)
+        val instances = AllSettings.getInstances(context)
+        val instanceToReuse = AppWidgetProvider.getWidgetIds(context).asSequence()
+            .mapNotNull(instances::get)
+            .firstOrNull { it.isForTestsReplaying }
         usesActualWidget = instanceToReuse != null
         widgetId = if (usesActualWidget) instanceToReuse.widgetId else lastWidgetId.incrementAndGet()
         val timeZoneId = ZONE_IDS[(System.currentTimeMillis() % ZONE_IDS.size).toInt()]
@@ -58,6 +61,12 @@ class FakeCalendarContentProvider private constructor(
                 proposedInstanceName = "ToDo Agenda " + widgetId + " " + InstanceSettings.TEST_REPLAY_SUFFIX,
                 lockedTimeZoneIdIn = timeZoneId,
             )
+        if (!usesActualWidget) {
+            if (virtualWidgetIds.isEmpty()) {
+                ActivityLifecycleMonitorRegistry.getInstance().addLifecycleCallback(restoreVirtualWidget)
+            }
+            virtualWidgetIds.add(widgetId)
+        }
     }
 
     fun updateAppSettings(tag: String) {
@@ -176,6 +185,22 @@ class FakeCalendarContentProvider private constructor(
         private const val TEST_WIDGET_ID_MIN = 434892
         private val ZONE_IDS = arrayOf("America/Los_Angeles", "Europe/Moscow", "Asia/Kuala_Lumpur", "UTC")
         private val lastWidgetId = AtomicInteger(TEST_WIDGET_ID_MIN)
+        private val virtualWidgetIds = ConcurrentHashMap.newKeySet<Int>()
+
+        private val restoreVirtualWidget = ActivityLifecycleCallback { activity, stage ->
+            if (stage == Stage.PRE_ON_CREATE && activity is WidgetConfigurationActivity) {
+                val widgetId = activity.intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0)
+                if (widgetId in virtualWidgetIds && !AllSettings.loadedInstances.containsKey(widgetId)) {
+                    // MainActivity only reloads widgets registered with AppWidgetManager.
+                    val context = activity.applicationContext
+                    val json = SettingsStorage.loadJsonFromFile(context, AllSettings.getStorageKey(widgetId))
+                    val settings = InstanceSettings.fromJson(context, null, widgetId, json)
+                    check(settings.widgetId == widgetId) { "Missing saved test widget settings for $widgetId" }
+                    AllSettings.loadedInstances[widgetId] = settings
+                }
+            }
+        }
+
         val contentProvider: FakeCalendarContentProvider
             get() {
                 val targetContext =
@@ -184,18 +209,13 @@ class FakeCalendarContentProvider private constructor(
             }
 
         fun tearDown() {
-            val toDelete: MutableList<Int> = ArrayList()
-            val instances = AllSettings.loadedInstances
-            for (settings in instances.values) {
-                if (settings.widgetId >= TEST_WIDGET_ID_MIN) {
-                    toDelete.add(settings.widgetId)
-                }
-            }
+            ActivityLifecycleMonitorRegistry.getInstance().removeLifecycleCallback(restoreVirtualWidget)
             val context = InstrumentationRegistry.getInstrumentation().targetContext
-            for (widgetId in toDelete) {
-                instances.remove(widgetId)
+            for (widgetId in virtualWidgetIds) {
+                AllSettings.loadedInstances.remove(widgetId)
                 SettingsStorage.delete(context, AllSettings.getStorageKey(widgetId))
             }
+            virtualWidgetIds.clear()
             ApplicationPreferences.setWidgetId(context, TEST_WIDGET_ID_MIN)
         }
     }

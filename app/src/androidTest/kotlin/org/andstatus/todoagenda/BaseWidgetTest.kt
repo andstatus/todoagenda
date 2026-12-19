@@ -24,9 +24,7 @@ import kotlin.math.abs
 abstract class BaseWidgetTest : AnnotationSpec() {
     protected lateinit var provider: FakeCalendarContentProvider
 
-    protected val factory1: RemoteViewsFactory by lazy {
-        RemoteViewsFactory(provider.context, provider.widgetId, false)
-    }
+    protected lateinit var factory1: RemoteViewsFactory
     val factory: RemoteViewsFactory
         get() {
             val existingFactory = RemoteViewsFactory.factories[provider.widgetId]
@@ -37,6 +35,7 @@ abstract class BaseWidgetTest : AnnotationSpec() {
     @Throws(Exception::class)
     open fun setUp() {
         provider = FakeCalendarContentProvider.contentProvider
+        factory1 = RemoteViewsFactory(provider.context, provider.widgetId, false)
     }
 
     @After

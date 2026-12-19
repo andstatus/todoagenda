@@ -1,13 +1,14 @@
 package org.andstatus.todoagenda.prefs
 
 import android.content.Context
-import android.content.ContextWrapper
+import android.content.res.Configuration
 import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
 import io.kotest.core.spec.style.AnnotationSpec
 import io.kotest.runner.junit4.KotestTestRunner
 import org.andstatus.todoagenda.R
 import org.junit.runner.RunWith
+import java.util.Locale
 
 /**
  * @author yvolk@yurivolkov.com
@@ -16,15 +17,22 @@ import org.junit.runner.RunWith
 class GenerateLocalizedDescriptions : AnnotationSpec() {
     @Test
     fun localizedDescriptions() {
-        val context1 = InstrumentationRegistry.getInstrumentation().targetContext
-        val languages = context1.resources.getStringArray(R.array.custom_locale_entries)
-        val locales = context1.resources.getStringArray(R.array.custom_locale_values)
+        val baseContext = InstrumentationRegistry.getInstrumentation().targetContext
+        val languages = baseContext.resources.getStringArray(R.array.custom_locale_entries)
+        val locales = baseContext.resources.getStringArray(R.array.custom_locale_values)
         val errors: MutableList<String> = mutableListOf()
         for (ind in locales.indices) {
             val language = languages[ind]
             val locale = locales[ind]
-            val context = context1.applicationContext as ContextWrapper
-            TestLocale.setLocale(context, locale)
+            val context =
+                if (locale == "default") {
+                    baseContext
+                } else {
+                    val configuration = Configuration().apply {
+                        setLocale(Locale.forLanguageTag(locale.replace("-r", "-")))
+                    }
+                    baseContext.createConfigurationContext(configuration)
+                }
             val builder80 = StringBuilder()
             builder80.append(context.getText(R.string.app_description_80_chars_max))
             val builder4000 = StringBuilder()
