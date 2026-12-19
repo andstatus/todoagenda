@@ -99,6 +99,8 @@ data class InstanceSettings(
     // Event filters
     val eventsEnded: EndedSomeTimeAgo = EndedSomeTimeAgo.defaultValue,
     val showPastEventsWithDefaultColor: Boolean = false,
+    /** Calendars synced through several accounts: show only the owner's copy */
+    val showSharedCalendarsOnce: Boolean = false,
     val eventRange: Int = PREF_EVENT_RANGE_DEFAULT.toInt(),
     val hideBasedOnKeywords: String? = "",
     val showBasedOnKeywords: String? = "",
@@ -264,6 +266,7 @@ data class InstanceSettings(
             // Event filters
             put(PREF_EVENTS_ENDED, eventsEnded.save())
             put(PREF_SHOW_PAST_EVENTS_WITH_DEFAULT_COLOR, showPastEventsWithDefaultColor)
+            put(PREF_SHOW_SHARED_CALENDARS_ONCE, showSharedCalendarsOnce)
             put(PREF_EVENT_RANGE, eventRange)
             put(PREF_HIDE_BASED_ON_KEYWORDS, hideBasedOnKeywords)
             put(PREF_SHOW_BASED_ON_KEYWORDS, showBasedOnKeywords)
@@ -491,6 +494,7 @@ data class InstanceSettings(
         // Event filters
         const val PREF_EVENTS_ENDED = "eventsEnded"
         const val PREF_SHOW_PAST_EVENTS_WITH_DEFAULT_COLOR = "showPastEventsWithDefaultColor"
+        const val PREF_SHOW_SHARED_CALENDARS_ONCE = "showSharedCalendarsOnce"
         const val PREF_EVENT_RANGE = "eventRange"
         const val PREF_EVENT_RANGE_DEFAULT = "30"
         const val EVENT_RANGE_TODAY = 0
@@ -811,6 +815,12 @@ data class InstanceSettings(
                         } else {
                             EMPTY.showPastEventsWithDefaultColor
                         },
+                    showSharedCalendarsOnce =
+                        if (json.has(PREF_SHOW_SHARED_CALENDARS_ONCE)) {
+                            json.getBoolean(PREF_SHOW_SHARED_CALENDARS_ONCE)
+                        } else {
+                            EMPTY.showSharedCalendarsOnce
+                        },
                     eventRange =
                         if (json.has(PREF_EVENT_RANGE)) {
                             json.getInt(PREF_EVENT_RANGE)
@@ -1039,6 +1049,8 @@ data class InstanceSettings(
                         ApplicationPreferences.getShowPastEventsWithDefaultColor(
                             context,
                         ),
+                    showSharedCalendarsOnce =
+                        ApplicationPreferences.getBoolean(context, PREF_SHOW_SHARED_CALENDARS_ONCE, false),
                     eventRange = ApplicationPreferences.getEventRange(context),
                     hideBasedOnKeywords = ApplicationPreferences.getHideBasedOnKeywords(context),
                     showBasedOnKeywords = ApplicationPreferences.getShowBasedOnKeywords(context),

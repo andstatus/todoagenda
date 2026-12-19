@@ -2,6 +2,8 @@
 <resources>
     <string name="app_name">Todo Agenda</string>
     <string name="widget_name">Todo Agenda</string>
+    <string name="show_shared_calendars_once_title">Show shared calendars once</string>
+    <string name="show_shared_calendars_once_desc">If the same calendar is synced through several accounts, show only the copy from the account that owns it.</string>
     <string name="widget_instance_name">Widget name</string>
     <string name="yesterday">Yesterday</string>
     <string name="today">Today</string>
