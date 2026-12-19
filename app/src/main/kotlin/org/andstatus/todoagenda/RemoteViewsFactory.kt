@@ -6,6 +6,8 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.os.Parcel
+import android.os.TransactionTooLargeException
 import android.util.Log
 import android.view.View
 import android.widget.RemoteViews
@@ -48,15 +50,28 @@ class RemoteViewsFactory(
 ) : android.widget.RemoteViewsService.RemoteViewsFactory {
     val instanceId = InstanceId.next()
 
+    internal data class CollectionWindow(val start: Int, val endExclusive: Int, val total: Int) {
+        val size: Int get() = endExclusive - start
+        val truncatedAtStart: Boolean get() = start > 0
+        val truncatedAtEnd: Boolean get() = endExclusive < total
+    }
+
     @Volatile
-    var widgetEntries: List<WidgetEntry> = ArrayList()
+    var widgetEntries: List<WidgetEntry> = emptyList()
+
+    @Volatile
+    internal var truncatedAtStart = false
+        private set
+
+    @Volatile
+    internal var truncatedAtEnd = false
+        private set
 
     @Volatile
     private var visualizers: MutableList<WidgetEntryVisualizer> = ArrayList()
 
     init {
         visualizers.add(LastEntryVisualizer(context, widgetId))
-        widgetEntries = emptyList()
         logEvent("Init" + if (createdByLauncher) " by Launcher" else "")
     }
 
@@ -331,6 +346,9 @@ class RemoteViewsFactory(
             )
         val factories = ConcurrentHashMap<Int, RemoteViewsFactory>()
         private const val MAX_NUMBER_OF_WIDGETS = 100
+        // The system forwards the update to the launcher in a one-way Binder transaction.
+        // Leave room within the smaller shared buffer for asynchronous transactions.
+        internal const val COLLECTION_BYTE_BUDGET = 400 * 1024
         private const val REQUEST_CODE_ADD_EVENT = 2
         const val REQUEST_CODE_MIDNIGHT_ALARM = REQUEST_CODE_ADD_EVENT + MAX_NUMBER_OF_WIDGETS
         const val REQUEST_CODE_PERIODIC_ALARM = REQUEST_CODE_MIDNIGHT_ALARM + MAX_NUMBER_OF_WIDGETS
@@ -361,21 +379,24 @@ class RemoteViewsFactory(
                     Log.w(TAG, "$widgetId Unable to load settings in updateWidget", e)
                     return false
                 }
+            val usesDirectCollection =
+                settings.isScrollableLayout && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+            val publish: (RemoteViews) -> Unit = { appWidgetManager.updateAppWidget(widgetId, it) }
             return try {
-                val rv = buildWidgetRemoteViews(settings, settings.widgetHeaderLayout)
-                appWidgetManager.updateAppWidget(widgetId, rv)
+                sendWidgetUpdate(settings, settings.widgetHeaderLayout, publish)
                 true
             } catch (e: Exception) {
                 Log.w(TAG, "$widgetId Exception in updateWidget, context:$context", e)
-                if (settings.widgetHeaderLayout == WidgetHeaderLayout.HIDDEN) {
+                if (settings.widgetHeaderLayout == WidgetHeaderLayout.HIDDEN ||
+                    (usesDirectCollection && e.isTransactionTooLarge())
+                ) {
                     false
                 } else {
                     // A broken optional header must not prevent the rest of the widget from
                     // updating. Retry once with the header hidden; the next regular update will
                     // try the configured header again.
                     try {
-                        val fallback = buildWidgetRemoteViews(settings, WidgetHeaderLayout.HIDDEN)
-                        appWidgetManager.updateAppWidget(widgetId, fallback)
+                        sendWidgetUpdate(settings, WidgetHeaderLayout.HIDDEN, publish)
                         Log.w(TAG, "$widgetId Widget updated without a header after header failure")
                         true
                     } catch (fallbackException: Exception) {
@@ -385,6 +406,27 @@ class RemoteViewsFactory(
                 }
             }
         }
+
+        internal fun sendWidgetUpdate(
+            settings: InstanceSettings,
+            headerLayout: WidgetHeaderLayout,
+            publish: (RemoteViews) -> Unit,
+        ) {
+            val widgetId = settings.widgetId
+            val views = buildWidgetRemoteViews(settings, headerLayout)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && settings.isScrollableLayout) {
+                sendWidgetEntriesCollection(settings, views, publish)
+            } else {
+                publish(views)
+                factories[widgetId]?.let { factory ->
+                    factory.truncatedAtStart = false
+                    factory.truncatedAtEnd = false
+                }
+            }
+        }
+
+        private fun Throwable.isTransactionTooLarge(): Boolean =
+            generateSequence(this) { it.cause }.any { it is TransactionTooLargeException }
 
         private fun buildWidgetRemoteViews(
             settings: InstanceSettings,
@@ -403,14 +445,9 @@ class RemoteViewsFactory(
                 settings.colors().widgetBackgroundColor,
             )
             configureWidgetHeader(settings, rv, headerLayout)
-            if (settings.isScrollableLayout) {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                    configureWidgetEntriesCollection(settings, rv)
-                } else {
-                    configureWidgetEntriesList(settings, rv)
-                }
-            } else {
-                configureWidgetEntriesNonScrollable(settings, rv)
+            when {
+                !settings.isScrollableLayout -> configureWidgetEntriesNonScrollable(settings, rv)
+                Build.VERSION.SDK_INT < Build.VERSION_CODES.S -> configureWidgetEntriesList(settings, rv)
             }
             return rv
         }
@@ -590,36 +627,124 @@ class RemoteViewsFactory(
          * together with the list. Direct items keep the whole widget update synchronous.
          */
         @RequiresApi(Build.VERSION_CODES.S)
-        private fun configureWidgetEntriesCollection(
+        private fun sendWidgetEntriesCollection(
             settings: InstanceSettings,
-            rv: RemoteViews,
+            base: RemoteViews,
+            publish: (RemoteViews) -> Unit,
         ) {
             val factory =
                 factories.computeIfAbsent(settings.widgetId) { id ->
                     RemoteViewsFactory(settings.context, id, false)
                 }
             factory.onDataSetChanged()
-            val items =
-                RemoteCollectionItems
-                    .Builder()
-                    .setHasStableIds(false)
-                    .setViewTypeCount(factory.getViewTypeCount())
             val entries = factory.widgetEntries
-            entries.forEachIndexed { position, entry ->
-                factory.getRemoteViews(entry, position, entries.lastIndex)?.let { views ->
-                    // Collection children cannot have their own PendingIntent; the click is
-                    // resolved by the pending intent template on the ListView below.
+            factory.widgetEntries = emptyList()
+            val today = settings.clock.thisDay()
+            val todayIndex = entries.indexOfFirst { entry ->
+                entry.entryPosition != WidgetEntryPosition.PAST_AND_DUE && !entry.entryDay.isBefore(today)
+            }.let { if (it < 0) entries.size else it }
+            val viewTypeCount = factory.getViewTypeCount()
+            val clickTemplate = getActionPendingIntent(settings, ACTION_VIEW_ENTRY)
+            val rows = HashMap<Int, RemoteViews?>()
+
+            fun renderRow(index: Int, position: Int, lastPosition: Int): RemoteViews? {
+                val entry = entries[index]
+                return factory.getRemoteViews(entry, position, lastPosition)?.also { views ->
                     views.setOnClickFillInIntent(R.id.event_entry, entry.newOnClickFillInIntent())
-                    items.addItem(factory.getItemId(position), views)
                 }
             }
-            rv.setRemoteAdapter(R.id.event_list, items.build())
-            rv.setPendingIntentTemplate(
-                R.id.event_list,
-                getActionPendingIntent(settings, ACTION_VIEW_ENTRY),
-            )
+
+            fun send(byteBudget: Int): CollectionWindow {
+                val (window, views) = fitCollectionToParcel(entries.size, todayIndex, byteBudget) { window ->
+                    val items = RemoteCollectionItems.Builder().setViewTypeCount(viewTypeCount)
+                    val lastPosition = window.size - 1
+                    for (index in window.start until window.endExclusive) {
+                        val position = index - window.start
+                        val row = if (position == 0 || position == lastPosition) {
+                            renderRow(index, position, lastPosition)
+                        } else {
+                            // Each candidate owns its rows. Android attaches them to its root caches.
+                            rows.getOrPut(index) { renderRow(index, position, lastPosition) }?.let { RemoteViews(it) }
+                        }
+                        row?.let { items.addItem((index + 1).toLong(), it) }
+                    }
+                    RemoteViews(base).apply {
+                        setRemoteAdapter(R.id.event_list, items.build())
+                        setPendingIntentTemplate(R.id.event_list, clickTemplate)
+                    }
+                }
+                publish(views)
+                return window
+            }
+
+            val window = try {
+                send(COLLECTION_BYTE_BUDGET)
+            } catch (e: Exception) {
+                if (!e.isTransactionTooLarge()) throw e
+                Log.w(TAG, "${settings.widgetId} Retrying the collection with a smaller Binder payload", e)
+                send(COLLECTION_BYTE_BUDGET / 2)
+            }
+            factory.truncatedAtStart = window.truncatedAtStart
+            factory.truncatedAtEnd = window.truncatedAtEnd
+            factory.widgetEntries = entries.subList(window.start, window.endExclusive).toList()
             InstanceState.listRedrawn(settings.widgetId)
-            Log.d(TAG, "${settings.widgetId} configureWidgetEntriesCollection, items:${factory.widgetEntries.size}")
+            Log.d(TAG, "${settings.widgetId} displayed collection: $window")
+        }
+
+        internal fun fitCollectionToParcel(
+            entryCount: Int,
+            todayIndex: Int,
+            byteBudget: Int,
+            build: (CollectionWindow) -> RemoteViews,
+        ): Pair<CollectionWindow, RemoteViews> {
+            fun window(count: Int): CollectionWindow {
+                // Keep Today in the middle when both sides have rows. Shift toward the
+                // populated side when the other side runs out.
+                val start = (todayIndex - count / 2).coerceIn(0, entryCount - count)
+                return CollectionWindow(start, start + count, entryCount)
+            }
+
+            var fitting = 0
+            var best: RemoteViews? = null
+            var tooLarge = entryCount
+            val parcel = Parcel.obtain()
+            try {
+                fun fits(views: RemoteViews): Boolean {
+                    parcel.setDataSize(0)
+                    parcel.setDataPosition(0)
+                    views.writeToParcel(parcel, 0)
+                    return parcel.dataSize() <= byteBudget
+                }
+
+                // Find an upper bound without rendering the entire list up front.
+                var count = minOf(32, entryCount)
+                while (count > fitting) {
+                    val candidate = build(window(count))
+                    if (!fits(candidate)) {
+                        tooLarge = count
+                        break
+                    }
+                    fitting = count
+                    best = candidate
+                    count += minOf(count, entryCount - count)
+                }
+
+                // Measure the whole update, including the header, row IDs and click payloads.
+                while (tooLarge - fitting > 1) {
+                    val middle = fitting + (tooLarge - fitting) / 2
+                    val candidate = build(window(middle))
+                    if (fits(candidate)) {
+                        fitting = middle
+                        best = candidate
+                    } else {
+                        tooLarge = middle
+                    }
+                }
+                val window = window(fitting)
+                return window to (best ?: build(window))
+            } finally {
+                parcel.recycle()
+            }
         }
 
         private fun configureWidgetEntriesList(

@@ -17,6 +17,7 @@ import org.andstatus.todoagenda.prefs.dateformat.DateFormatType
 import org.andstatus.todoagenda.prefs.dateformat.DateFormatValue
 import org.andstatus.todoagenda.prefs.dateformat.DateFormatter
 import org.andstatus.todoagenda.provider.EventProviderType
+import org.andstatus.todoagenda.provider.LargeTestCalendarSource
 import org.andstatus.todoagenda.provider.QueryResultsStorage
 import org.andstatus.todoagenda.provider.hasResults
 import org.andstatus.todoagenda.util.DateUtil
@@ -168,11 +169,17 @@ data class InstanceSettings(
 
     val snapshotActiveEventSources: MutableList<OrderedEventSource> = CopyOnWriteArrayList()
     val activeEventSources: List<OrderedEventSource>
-        get() =
-            (
-                activeEventSourcesIn.takeIf { it.isNotEmpty() }
-                    ?: EventProviderType.availableSources
-            ) + snapshotActiveEventSources
+        get() = activeEventSourcesIn.ifEmpty { availableEventSources } + snapshotActiveEventSources
+
+    internal val availableEventSources: List<OrderedEventSource>
+        get() {
+            val sources = EventProviderType.availableSources
+            return if (isForTestsReplaying) {
+                sources + OrderedEventSource(LargeTestCalendarSource.source(context), sources.size + 1)
+            } else {
+                sources
+            }
+        }
 
     val refreshPeriodMinutes: Int = refreshPeriodMinutesIn.takeIf { it > 0 } ?: 10
 

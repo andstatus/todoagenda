@@ -43,6 +43,12 @@ fun gotoToday(
     if (!settings.isScrollableLayout) return
 
     val factory: RemoteViewsFactory? = RemoteViewsFactory.factories[widgetId]
+    if (!delayed && factory?.widgetEntries.isNullOrEmpty()) {
+        ApplicationPreferences.clearBootCompleted(context, widgetId)
+        updateWidget(context, widgetId)
+        return
+    }
+
     val tomorrowsPosition = factory?.tomorrowsOrLastPosition ?: -1
     val todaysPosition = factory?.todaysOrPastPosition ?: -1
     Log.d(

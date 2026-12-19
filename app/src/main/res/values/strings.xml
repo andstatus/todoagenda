@@ -332,4 +332,6 @@
     <string name="backup_settings_desc">The same as \"Share events for debugging\", but doesn\'t contain events</string>
     <string name="restore_settings_title">Restore settings from a backup</string>
     <string name="restore_settings_desc">Settings of each ToDo Agenda widget should be restored separately</string>
+    <string name="large_test_calendar">Large test calendar</string>
+    <string name="large_test_calendar_summary">Generated sample events</string>
 </resources>

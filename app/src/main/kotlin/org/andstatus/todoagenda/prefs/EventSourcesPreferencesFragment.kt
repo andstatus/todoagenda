@@ -9,7 +9,6 @@ import androidx.preference.CheckBoxPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceScreen
 import org.andstatus.todoagenda.R
-import org.andstatus.todoagenda.provider.EventProviderType
 
 class EventSourcesPreferencesFragment : MyPreferenceFragment() {
     var savedActiveSources: List<OrderedEventSource>? = emptyList<OrderedEventSource>()
@@ -45,9 +44,11 @@ class EventSourcesPreferencesFragment : MyPreferenceFragment() {
     private fun showAllSources(activeSources: List<OrderedEventSource>?) {
         preferenceScreen.removeAll()
         val added: MutableList<EventSource> = ArrayList()
+        val availableSources = settings.availableEventSources
         for (saved in activeSources!!) {
-            added.add(saved.source)
-            addAsPreference(saved.source, true)
+            val source = availableSources.firstOrNull { it.source == saved.source }?.source ?: saved.source
+            added.add(source)
+            addAsPreference(source, true)
         }
         for (clicked in clickedSources) {
             if (!added.contains(clicked)) {
@@ -56,7 +57,7 @@ class EventSourcesPreferencesFragment : MyPreferenceFragment() {
             }
         }
         if (settings.isLiveMode) {
-            for (available in EventProviderType.availableSources) {
+            for (available in availableSources) {
                 if (!added.contains(available.source)) {
                     added.add(available.source)
                     addAsPreference(available.source, false)
@@ -138,12 +139,7 @@ class EventSourcesPreferencesFragment : MyPreferenceFragment() {
             if (preference is CheckBoxPreference) {
                 val checkBox = preference
                 if (checkBox.isChecked) {
-                    val eventSource: EventSource =
-                        EventSource.fromStoredString(
-                            checkBox.extras.getString(
-                                SOURCE_ID,
-                            ),
-                        )
+                    val eventSource = sourceFromPreference(checkBox)
                     if (eventSource !== EventSource.EMPTY) {
                         checkedSources.add(eventSource)
                     }
@@ -164,10 +160,15 @@ class EventSourcesPreferencesFragment : MyPreferenceFragment() {
         }
     }
 
+    private fun sourceFromPreference(preference: Preference): EventSource {
+        val key = preference.extras.getString(SOURCE_ID)
+        return settings.availableEventSources.firstOrNull { it.source.toStoredString() == key }?.source
+            ?: EventSource.fromStoredString(key)
+    }
+
     override fun onPreferenceTreeClick(preference: Preference): Boolean {
         if (preference is CheckBoxPreference) {
-            val source: EventSource =
-                EventSource.fromStoredString(preference.getExtras().getString(SOURCE_ID))
+            val source = sourceFromPreference(preference)
             clickedSources.remove(source)
             clickedSources.add(source) // last clicked is the last in the list
             showAllSources(selectedSources)

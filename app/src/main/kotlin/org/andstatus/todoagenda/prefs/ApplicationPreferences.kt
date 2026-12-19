@@ -28,6 +28,9 @@ object ApplicationPreferences {
     const val PREF_DIFFERENT_COLORS_FOR_DARK = "differentColorsForDark"
     private const val PREF_COLOR_THEME_TYPE = "colorThemeType"
     private const val PREF_ASK_FOR_PERMISSIONS = "askForPermissions"
+
+    /** A list of widgetIds that already did what is needed to do
+     *  on Boot completed event or similar case... */
     private const val PREF_BOOT_COMPLETED = "bootCompleted"
 
     /** @param colorSettingsSource a Color settings source, selected for editing. It is written
@@ -818,6 +821,14 @@ object ApplicationPreferences {
     fun Int.limitToString(): String = if (this < 1) "" else toString()
 
     fun clearBootCompleted(context: Context) = setString(context, PREF_BOOT_COMPLETED, "")
+
+    fun clearBootCompleted(context: Context, widgetId: Int) {
+        val completed = getBootCompleted(context)
+        val remaining = completed - widgetId.toString()
+        if (remaining.size != completed.size) {
+            setString(context, PREF_BOOT_COMPLETED, remaining.joinToString(","))
+        }
+    }
 
     fun hasBootCompleted(
         context: Context,

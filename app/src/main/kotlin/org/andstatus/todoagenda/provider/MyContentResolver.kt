@@ -115,11 +115,14 @@ class MyContentResolver(val type: EventProviderType, val context: Context, val w
         uri: Uri, projection: Array<String>?, selection: String?,
         selectionArgs: Array<String>?, sortOrder: String?
     ): Cursor? {
-        return if (widgetId != 0 && settings.isSnapshotMode) settings.resultsStorage!!.getResult(
-            type,
-            requestsCounter.incrementAndGet() - 1
-        )
-            .map { r: QueryResult? -> r!!.query(projection) }
-            .orElse(null) else context.contentResolver.query(uri, projection, selection, selectionArgs, sortOrder)
+        return if (widgetId != 0 && settings.isSnapshotMode) {
+            settings.resultsStorage!!.getResult(type, requestsCounter.incrementAndGet() - 1)
+                .map { it.query(projection) }
+                .orElse(null)
+        } else if (type == EventProviderType.LARGE_TEST_CALENDAR) {
+            LargeTestCalendarSource.query(settings, uri, requireNotNull(projection), selection)
+        } else {
+            context.contentResolver.query(uri, projection, selection, selectionArgs, sortOrder)
+        }
     }
 }

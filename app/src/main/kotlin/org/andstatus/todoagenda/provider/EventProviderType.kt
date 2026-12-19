@@ -74,6 +74,10 @@ enum class EventProviderType(
     DAY_HEADER(6, true, "", ""),
     LAST_ENTRY(7, true, "", ""),
     CURRENT_TIME(8, true, "", ""),
+    LARGE_TEST_CALENDAR(9, true, "", "") {
+        override fun getEventProvider(context: Context, widgetId: Int): EventProvider =
+            CalendarEventProvider(this, context, widgetId)
+    },
     ;
 
     val isPermissionNeeded: Boolean get() = neededPermissions.contains(permission)
@@ -113,6 +117,8 @@ enum class EventProviderType(
             if (initialized && !reInitialize) return
             forget()
             for (type in entries) {
+                if (type == LARGE_TEST_CALENDAR) continue
+
                 val provider = type.getEventProvider(context, 0)
                 provider
                     .fetchAvailableSources()
