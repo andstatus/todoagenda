@@ -28,10 +28,13 @@ import androidx.preference.PreferenceDialogFragmentCompat
  * based on this answer: https://stackoverflow.com/a/53290775/297710
  * and on the code of https://github.com/koji-1009/ChronoDialogPreference
  */
-class ColorPreferenceDialog(private val preference: ColorPreference) : PreferenceDialogFragmentCompat() {
+class ColorPreferenceDialog() : PreferenceDialogFragmentCompat() {
+    private val colorPreference: ColorPreference
+        get() = getPreference() as ColorPreference
     private var mPicker: ColorPickerView? = null
+    private var restoredColor: Int? = null
 
-    init {
+    constructor(preference: ColorPreference) : this() {
         val b = Bundle()
         b.putString(ARG_KEY, preference.key)
         arguments = b
@@ -39,6 +42,9 @@ class ColorPreferenceDialog(private val preference: ColorPreference) : Preferenc
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState?.containsKey(STATE_COLOR) == true) {
+            restoredColor = savedInstanceState.getInt(STATE_COLOR)
+        }
 
         // Nexus 7 needs the keyboard hiding explicitly.
         // A flag on the activity in the manifest doesn't
@@ -47,9 +53,16 @@ class ColorPreferenceDialog(private val preference: ColorPreference) : Preferenc
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN)
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        mPicker?.let { outState.putInt(STATE_COLOR, it.color) }
+    }
+
     override fun onCreateDialogView(context: Context): View? {
-        val picker = ColorPickerView(getContext())
+        val preference = colorPreference
+        val picker = ColorPickerView(context)
         picker.color = preference.color ?: Color.GRAY
+        restoredColor?.let(picker::setCurrentColor)
         picker.showAlpha(preference.showAlpha)
         picker.showHex(preference.showHex)
         picker.showPreview(preference.showPreview)
@@ -59,6 +72,7 @@ class ColorPreferenceDialog(private val preference: ColorPreference) : Preferenc
 
     override fun onStart() {
         super.onStart()
+        val preference = colorPreference
         val dialog = dialog as AlertDialog?
         if (preference.selectNoneButtonText != null && preference.defaultColor != null && mPicker != null && dialog != null) {
             // In order to prevent dialog from closing we setup its onLickListener this late
@@ -68,19 +82,21 @@ class ColorPreferenceDialog(private val preference: ColorPreference) : Preferenc
     }
 
     override fun onPrepareDialogBuilder(builder: AlertDialog.Builder) {
-        if (preference.selectNoneButtonText != null) {
-            builder.setNeutralButton(preference.selectNoneButtonText, null)
-        }
+        colorPreference.selectNoneButtonText?.let { builder.setNeutralButton(it, null) }
     }
 
     override fun onDialogClosed(positiveResult: Boolean) {
         if (positiveResult) {
             mPicker?.let { picker ->
                 val color = picker.color
-                if (preference.callChangeListener(color)) {
-                    preference.color = color
+                if (colorPreference.callChangeListener(color)) {
+                    colorPreference.color = color
                 }
             }
         }
+    }
+
+    private companion object {
+        const val STATE_COLOR = "color"
     }
 }

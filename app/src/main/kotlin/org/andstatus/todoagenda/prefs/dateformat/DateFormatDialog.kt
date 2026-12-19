@@ -39,12 +39,13 @@ import org.joda.time.DateTime
 import java.text.ParseException
 import java.text.SimpleDateFormat
 
-class DateFormatDialog(
-    private val preference: DateFormatPreference,
-) : PreferenceDialogFragmentCompat(),
+class DateFormatDialog() :
+    PreferenceDialogFragmentCompat(),
     OnItemSelectedListener,
     View.OnKeyListener,
     TextWatcher {
+    private val dateFormatPreference: DateFormatPreference
+        get() = getPreference() as DateFormatPreference
     private var typeSpinner: Spinner? = null
     private var customPatternText: EditText? = null
     private var sampleDateText: EditText? = null
@@ -52,13 +53,14 @@ class DateFormatDialog(
     private val sampleDateFormatValue: DateFormatValue =
         DateFormatValue.of(DateFormatType.CUSTOM, "yyyy-MM-dd")
 
-    init {
+    constructor(preference: DateFormatPreference) : this() {
         val b = Bundle()
         b.putString(ARG_KEY, preference.key)
         arguments = b
     }
 
     override fun onCreateDialogView(context: Context): View {
+        val preference = dateFormatPreference
         val dialogView = LayoutInflater.from(context).inflate(R.layout.dateformat_preference, null) as LinearLayout
         typeSpinner =
             checkNotNull(dialogView.findViewById<Spinner>(R.id.date_format_type)).also {
@@ -99,7 +101,7 @@ class DateFormatDialog(
     // Two methods to listen for the Spinner changes
     override fun onItemSelected(
         parent: AdapterView<*>?,
-        view: View,
+        view: View?,
         position: Int,
         id: Long,
     ) {
@@ -143,8 +145,8 @@ class DateFormatDialog(
     override fun onDialogClosed(positiveResult: Boolean) {
         if (positiveResult) {
             val value = value.toSave()
-            if (preference.callChangeListener(value)) {
-                preference.value = value
+            if (dateFormatPreference.callChangeListener(value)) {
+                dateFormatPreference.value = value
             }
         }
     }
