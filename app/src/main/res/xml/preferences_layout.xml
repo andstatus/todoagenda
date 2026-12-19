@@ -10,6 +10,13 @@
         android:summaryOff="@string/compact_layout_off_desc"
         android:title="@string/compact_layout_title" />
 
+    <org.andstatus.todoagenda.prefs.MultilineListPreference
+        android:key="entrySpacing"
+        android:entries="@array/pref_entry_spacing_entries"
+        android:entryValues="@array/pref_entry_spacing_values"
+        android:title="@string/entry_spacing_title"
+        app:useSimpleSummaryProvider="true" />
+
     <org.andstatus.todoagenda.prefs.MultilineCheckBoxPreference
         android:key="scrollableLayout"
         android:layout_width="wrap_content"

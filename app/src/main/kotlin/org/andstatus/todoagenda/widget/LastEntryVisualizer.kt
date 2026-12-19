@@ -24,11 +24,13 @@ class LastEntryVisualizer(
         Log.d(TAG, "lastEntry: ${entry.type}, position: $position")
         val rv = RemoteViews(context.packageName, entry.type.widgetLayout.shadowed(settings.colors().textShadow))
         val viewId = R.id.event_entry
-        if (entry.appearance == LastEntryAppearance.WITH_MESSAGE) {
-            rv.setTextViewText(viewId, context.getText(entry.type.valueResId))
-        } else {
-            rv.setTextViewText(viewId, context.getText(R.string.one_space))
-        }
+        val text =
+            if (entry.appearance == LastEntryAppearance.WITH_MESSAGE) {
+                context.getText(entry.type.valueResId)
+            } else {
+                context.getText(R.string.one_space)
+            }
+        RemoteViewsUtil.setText(settings, rv, viewId, text)
         RemoteViewsUtil.setTextSize(settings, rv, viewId, R.dimen.event_entry_title)
         RemoteViewsUtil.setTextColor(settings, TextColorPref.forTitle(entry), rv, viewId, R.attr.eventEntryTitle)
         RemoteViewsUtil.setBackgroundColor(rv, viewId, settings.colors().getEntryBackgroundColor(entry))

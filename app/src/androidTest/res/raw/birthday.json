@@ -65,6 +65,8 @@
     "versionName": "1.10.0"
   },
   "settings": {
+    "entrySpacing": "compact",
+    "fontFamily": "sans-serif-condensed",
     "widgetInstanceName": "Birthday test",
     "activeSources": [
       {

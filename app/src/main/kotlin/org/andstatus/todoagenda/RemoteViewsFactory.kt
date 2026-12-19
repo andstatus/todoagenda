@@ -87,7 +87,7 @@ class RemoteViewsFactory(
             logEvent("no view at:$position, size:${entries.size}")
             return null
         }
-        val views = getRemoteViews(entry, position) ?: return null
+        val views = getRemoteViews(entry, position, entries.lastIndex) ?: return null
         views.setOnClickFillInIntent(R.id.event_entry, entry.newOnClickFillInIntent())
         if (position == entries.lastIndex) {
             InstanceState.listRedrawn(widgetId)
@@ -95,13 +95,15 @@ class RemoteViewsFactory(
         return views
     }
 
-    private fun getRemoteViews(entry: WidgetEntry, position: Int): RemoteViews? {
+    private fun getRemoteViews(entry: WidgetEntry, position: Int, lastPosition: Int): RemoteViews? {
         val visualizer = visualizers.firstOrNull { it.isFor(entry) }
         if (visualizer == null) {
             logEvent("no visualizer at:$position for $entry")
             return null
         }
-        return visualizer.getRemoteViews(entry, position)
+        return visualizer.getRemoteViews(entry, position).also { views ->
+            RemoteViewsUtil.setEntryPadding(entry.settings, views, isFirst = position == 0, isLast = position == lastPosition)
+        }
     }
 
     private val settings: InstanceSettings
@@ -461,7 +463,9 @@ class RemoteViewsFactory(
                     .formatDate(settings.clock.now())
                     .toString()
                     .uppercase(MyLocale.locale)
-            rv.setTextViewText(
+            RemoteViewsUtil.setText(
+                settings,
+                rv,
                 viewId,
                 if (StringUtil.isEmpty(formattedDate)) "                    " else formattedDate,
             )
@@ -600,8 +604,9 @@ class RemoteViewsFactory(
                     .Builder()
                     .setHasStableIds(false)
                     .setViewTypeCount(factory.getViewTypeCount())
-            factory.widgetEntries.forEachIndexed { position, entry ->
-                factory.getRemoteViews(entry, position)?.let { views ->
+            val entries = factory.widgetEntries
+            entries.forEachIndexed { position, entry ->
+                factory.getRemoteViews(entry, position, entries.lastIndex)?.let { views ->
                     // Collection children cannot have their own PendingIntent; the click is
                     // resolved by the pending intent template on the ListView below.
                     views.setOnClickFillInIntent(R.id.event_entry, entry.newOnClickFillInIntent())
@@ -641,8 +646,9 @@ class RemoteViewsFactory(
                 }
             factory.onDataSetChanged()
             rv.removeAllViews(R.id.event_list)
-            factory.widgetEntries.forEachIndexed { position, entry ->
-                factory.getRemoteViews(entry, position)?.let { views ->
+            val entries = factory.widgetEntries
+            entries.forEachIndexed { position, entry ->
+                factory.getRemoteViews(entry, position, entries.lastIndex)?.let { views ->
                     views.setOnClickPendingIntent(
                         R.id.event_entry,
                         getActionPendingIntent(settings, ACTION_VIEW_ENTRY, entry),

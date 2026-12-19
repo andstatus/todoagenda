@@ -48,6 +48,7 @@ object ApplicationPreferences {
             // ----------------------------------------------------------------------------------
             // Layout
             setBoolean(context, InstanceSettings.PREF_COMPACT_LAYOUT, settings.isCompactLayout)
+            setString(context, InstanceSettings.PREF_ENTRY_SPACING, settings.entrySpacing.preferenceValue)
             setBoolean(
                 context,
                 InstanceSettings.PREF_SCROLLABLE_LAYOUT,
@@ -118,6 +119,15 @@ object ApplicationPreferences {
                 context,
                 InstanceSettings.PREF_LAST_ENTRY_APPEARANCE,
                 settings.lastEntryAppearance.value,
+            )
+            //
+            // ----------------------------------------------------------------------------------
+            // Font
+            setString(context, InstanceSettings.PREF_FONT_FAMILY, settings.fontFamily)
+            setString(
+                context,
+                InstanceSettings.PREF_TEXT_SIZE_SCALE,
+                settings.textSizeScale.preferenceValue,
             )
             //
             // ----------------------------------------------------------------------------------
@@ -208,11 +218,6 @@ object ApplicationPreferences {
                 context,
                 InstanceSettings.PREF_WIDGET_HEADER_BUTTONS_SCALE,
                 settings.widgetHeaderButtonsScale.preferenceValue,
-            )
-            setString(
-                context,
-                InstanceSettings.PREF_TEXT_SIZE_SCALE,
-                settings.textSizeScale.preferenceValue,
             )
             setString(context, InstanceSettings.PREF_TIME_FORMAT, settings.timeFormat)
             setLockedTimeZoneId(context, settings.lockedTimeZoneId)
@@ -775,12 +780,23 @@ object ApplicationPreferences {
 
     fun isCompactLayout(context: Context?): Boolean = getBoolean(context, InstanceSettings.PREF_COMPACT_LAYOUT, false)
 
+    fun getEntrySpacing(context: Context): EntrySpacing =
+        EntrySpacing.fromPreferenceValue(
+            getString(context, InstanceSettings.PREF_ENTRY_SPACING),
+            isCompactLayout(context),
+        )
+
     fun isScrollableLayout(context: Context?): Boolean = getBoolean(context, InstanceSettings.PREF_SCROLLABLE_LAYOUT, true)
 
     fun getWidgetHeaderLayout(context: Context): WidgetHeaderLayout =
         WidgetHeaderLayout.fromValue(
             getString(context, InstanceSettings.PREF_WIDGET_HEADER_LAYOUT, ""),
         )
+
+    fun getFontFamily(context: Context): String = getString(context, InstanceSettings.PREF_FONT_FAMILY)
+
+    fun getTextSizeScale(context: Context): TextSizeScale =
+        TextSizeScale.fromPreferenceValue(getString(context, InstanceSettings.PREF_TEXT_SIZE_SCALE))
 
     fun noPastEvents(context: Context?): Boolean =
         context != null &&

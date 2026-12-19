@@ -5,6 +5,9 @@ import android.content.res.Resources.NotFoundException
 import android.graphics.Color
 import android.graphics.Paint
 import android.os.Build
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.TypefaceSpan
 import android.util.Log
 import android.util.TypedValue
 import android.widget.RemoteViews
@@ -29,30 +32,34 @@ object RemoteViewsUtil {
     private const val METHOD_SET_HEIGHT = "setHeight"
     private const val METHOD_SET_PAINT_FLAGS = "setPaintFlags"
 
-    fun setCompact(
-        settings: InstanceSettings,
-        rv: RemoteViews,
-    ) {
-        if (settings.isCompactLayout) {
-            setPadding(
-                settings = settings,
-                rv = rv,
-                viewId = R.id.event_entry,
-                leftDimenId = R.dimen.zero,
-                topDimenId = R.dimen.zero,
-                rightDimenId = R.dimen.zero,
-                bottomDimenId = R.dimen.zero,
-            )
-        } else {
-            setPadding(
-                settings = settings,
-                rv = rv,
-                viewId = R.id.event_entry,
-                leftDimenId = R.dimen.calender_padding,
-                topDimenId = R.dimen.entry_top_bottom_padding,
-                rightDimenId = R.dimen.calender_padding,
-                bottomDimenId = R.dimen.entry_top_bottom_padding,
-            )
+    fun setEntryPadding(settings: InstanceSettings, rv: RemoteViews, isFirst: Boolean, isLast: Boolean) {
+        val horizontal = if (settings.isCompactLayout) R.dimen.zero else R.dimen.calender_padding
+        val betweenEntries = settings.entrySpacing.padding
+        val outer = entryEdgePadding(settings.isCompactLayout)
+        setPadding(
+            settings,
+            rv,
+            R.id.event_entry,
+            horizontal,
+            if (isFirst) outer else betweenEntries,
+            horizontal,
+            if (isLast) outer else betweenEntries,
+        )
+    }
+
+    @DimenRes
+    fun entryEdgePadding(isCompactLayout: Boolean): Int =
+        if (isCompactLayout) R.dimen.zero else R.dimen.entry_top_bottom_padding
+
+    fun setText(settings: InstanceSettings, rv: RemoteViews, @IdRes viewId: Int, text: CharSequence) {
+        rv.setTextViewText(viewId, withFontFamily(settings.fontFamily, text))
+    }
+
+    // The launcher resolves the named family when it draws the widget.
+    fun withFontFamily(fontFamily: String, text: CharSequence): CharSequence {
+        if (fontFamily.isBlank() || text.isEmpty()) return text
+        return SpannableString(text).apply {
+            setSpan(TypefaceSpan(fontFamily), 0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         }
     }
 

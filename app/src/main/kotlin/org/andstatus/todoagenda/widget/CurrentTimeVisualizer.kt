@@ -30,7 +30,6 @@ class CurrentTimeVisualizer(
             )
         }
         RemoteViewsUtil.setBackgroundColor(rv, R.id.event_entry, settings.colors().getEntryBackgroundColor(entry))
-        RemoteViewsUtil.setCompact(settings, rv)
         return rv
     }
 }

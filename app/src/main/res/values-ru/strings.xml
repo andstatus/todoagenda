@@ -58,6 +58,11 @@
     <string name="compact_layout_title">Компактный макет</string>
     <string name="compact_layout_off_desc">Обычные промежутки между частями виджета</string>
     <string name="compact_layout_on_desc">Минимальные промежутки между частями виджета, тонкие границы</string>
+    <string name="entry_spacing_title">Вертикальный интервал между событиями</string>
+    <string name="entry_spacing_compact">Компактный</string>
+    <string name="entry_spacing_normal">Обычный</string>
+    <string name="entry_spacing_relaxed">Свободный</string>
+    <string name="entry_spacing_loose">Широкий</string>
     <string name="scrollable_layout_title">Макет с прокруткой</string>
     <string name="scrollable_layout_off_desc">Список событий не прокручивается</string>
     <string name="scrollable_layout_on_desc">Разрешить прокрутку списка событий</string>
@@ -121,6 +126,24 @@
     <string name="N_days_ago">%d дн. назад</string>
     <string name="in_N_days">через %d дн.</string>
     <string name="in_HH_mm">через %02d:%02d</string>
+    <!-- Preference frame: Font -->
+    <string name="font_prefs_title">Шрифт</string>
+    <string name="font_prefs_desc">Шрифт, размер текста и предпросмотр</string>
+    <string name="font_family_title">Семейство шрифтов</string>
+    <string name="device_default_font">Как на устройстве</string>
+    <string name="appearance_text_size_title">Размер текста</string>
+    <string name="appearance_text_size_desc">Изменить размер текста</string>
+    <string name="appearance_text_size_very_large">Очень большой</string>
+    <string name="appearance_text_size_large">Большой</string>
+    <string name="appearance_text_size_medium">Средний</string>
+    <string name="appearance_text_size_small">Малый</string>
+    <string name="appearance_text_size_very_small">Очень маленький</string>
+    <string name="typography_preview_title">Предпросмотр</string>
+    <string name="typography_preview_entry_title">Встреча с командой</string>
+    <string name="typography_preview_entry_details">19:30 – 20:30</string>
+    <string name="typography_preview_entry_title_second">Настройка Wi-Fi</string>
+    <string name="typography_preview_entry_details_second">Весь день</string>
+
     <!-- Preference frame: Colors -->
     <string name="color_settings_source">Источник настроек цвета</string>
     <string name="color_settings_source_single_manual">Один набор ручных настроек</string>
@@ -257,13 +280,6 @@
     <string name="appearance_prefs_desc">Изменить отображение виджета</string>
     <string name="buttons_size_title">Размер кнопок</string>
     <string name="buttons_size_desc">Изменить размер кнопок</string>
-    <string name="appearance_text_size_title">Размер текста</string>
-    <string name="appearance_text_size_desc">Изменить размер текста</string>
-    <string name="appearance_text_size_very_small">Очень маленький</string>
-    <string name="appearance_text_size_small">Малый</string>
-    <string name="appearance_text_size_medium">Средний</string>
-    <string name="appearance_text_size_large">Большой</string>
-    <string name="appearance_text_size_very_large">Очень большой</string>
     <string name="appearance_date_format_desc">Показывать время в формате am/pm или 24 часа</string>
     <string name="appearance_time_format_title">Формат времени</string>
     <string name="appearance_date_format_auto">Автоматический</string>

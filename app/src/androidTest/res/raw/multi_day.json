@@ -64,6 +64,9 @@
     "versionName": "1.10.0"
   },
   "settings": {
+    "compactLayout": true,
+    "entrySpacing": "relaxed",
+    "fontFamily": "serif",
     "widgetInstanceName": "Multiple days events",
     "activeSources": [
       {

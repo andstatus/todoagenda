@@ -4,6 +4,10 @@
         android:summary="@string/layout_prefs_desc"
         android:title="@string/layout_prefs_title" />
     <Preference
+        android:fragment="org.andstatus.todoagenda.prefs.FontPreferencesFragment"
+        android:summary="@string/font_prefs_desc"
+        android:title="@string/font_prefs_title" />
+    <Preference
         android:fragment="org.andstatus.todoagenda.prefs.colors.ManualColorsPreferencesFragment"
         android:key="ManualColorsPreferencesFragment"
         android:persistent="false"

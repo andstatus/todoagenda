@@ -53,6 +53,7 @@ data class InstanceSettings(
     // ----------------------------------------------------------------------------------
     // Layout
     val isCompactLayout: Boolean = false,
+    val entrySpacing: EntrySpacing = EntrySpacing.NORMAL,
     val isScrollableLayout: Boolean = true,
     val widgetHeaderLayout: WidgetHeaderLayout = WidgetHeaderLayout.defaultValue,
     val widgetHeaderDateFormat: DateFormatValue = PREF_WIDGET_HEADER_DATE_FORMAT_DEFAULT,
@@ -72,6 +73,11 @@ data class InstanceSettings(
     val showCurrentTimeLine: Boolean = true,
     val showTimeUntilTag: Boolean = true,
     val lastEntryAppearance: LastEntryAppearance = LastEntryAppearance.defaultValue,
+    //
+    // ----------------------------------------------------------------------------------
+    // Font
+    val fontFamily: String = "",
+    val textSizeScale: TextSizeScale = TextSizeScale.MEDIUM,
     //
     // ----------------------------------------------------------------------------------
     // Colors
@@ -112,7 +118,6 @@ data class InstanceSettings(
     // Other
     private val proposedInstanceName: String? = null,
     val widgetHeaderButtonsScale: TextSizeScale = TextSizeScale.MEDIUM,
-    val textSizeScale: TextSizeScale = TextSizeScale.MEDIUM,
     val timeFormat: String = PREF_TIME_FORMAT_DEFAULT,
     private val lockedTimeZoneIdIn: String = "",
     private val startHourOfDayIn: Int = 0,
@@ -213,6 +218,7 @@ data class InstanceSettings(
             // ----------------------------------------------------------------------------------
             // Layout
             put(PREF_COMPACT_LAYOUT, isCompactLayout)
+            put(PREF_ENTRY_SPACING, entrySpacing.preferenceValue)
             put(PREF_SCROLLABLE_LAYOUT, isScrollableLayout)
             put(PREF_WIDGET_HEADER_LAYOUT, widgetHeaderLayout.value)
             put(PREF_WIDGET_HEADER_DATE_FORMAT, widgetHeaderDateFormat.save())
@@ -232,6 +238,11 @@ data class InstanceSettings(
             put(PREF_SHOW_CURRENT_TIME_LINE, showCurrentTimeLine)
             put(PREF_SHOW_TIME_UNTIL_TAG, showTimeUntilTag)
             put(PREF_LAST_ENTRY_APPEARANCE, lastEntryAppearance.value)
+            //
+            // ----------------------------------------------------------------------------------
+            // Font
+            put(PREF_FONT_FAMILY, fontFamily)
+            put(PREF_TEXT_SIZE_SCALE, textSizeScale.preferenceValue)
             //
             // ----------------------------------------------------------------------------------
             // Colors
@@ -275,7 +286,6 @@ data class InstanceSettings(
             // Other
             put(PREF_WIDGET_INSTANCE_NAME, widgetInstanceName)
             put(PREF_WIDGET_HEADER_BUTTONS_SCALE, widgetHeaderButtonsScale.preferenceValue)
-            put(PREF_TEXT_SIZE_SCALE, textSizeScale.preferenceValue)
             put(PREF_TIME_FORMAT, timeFormat)
             put(PREF_LOCKED_TIME_ZONE_ID, lockedTimeZoneId)
             put(PREF_START_HOUR_OF_DAY, startHourOfDay)
@@ -414,6 +424,7 @@ data class InstanceSettings(
         // ----------------------------------------------------------------------------------
         // Layout
         const val PREF_COMPACT_LAYOUT = "compactLayout"
+        const val PREF_ENTRY_SPACING = "entrySpacing"
         const val PREF_SCROLLABLE_LAYOUT = "scrollableLayout"
         const val PREF_WIDGET_HEADER_LAYOUT = "widgetHeaderLayout"
         private const val PREF_SHOW_DATE_ON_WIDGET_HEADER = "showDateOnWidgetHeader" // till v 4.0
@@ -444,6 +455,11 @@ data class InstanceSettings(
         const val PREF_SHOW_TIME_UNTIL_TAG = "showTimeUntilTag"
         const val PREF_LAST_ENTRY_APPEARANCE = "lastEntryAppearance"
 
+        //
+        // ----------------------------------------------------------------------------------
+        // Font
+        const val PREF_FONT_FAMILY = "fontFamily"
+        const val PREF_TEXT_SIZE_SCALE = "textSizeScale"
         //
         // ----------------------------------------------------------------------------------
         // Color
@@ -501,7 +517,6 @@ data class InstanceSettings(
         const val PREF_WIDGET_INSTANCE_NAME = "widgetInstanceName"
         const val TEST_REPLAY_SUFFIX = "Test replay"
         const val PREF_WIDGET_HEADER_BUTTONS_SCALE = "widgetHeaderButtonsScale"
-        const val PREF_TEXT_SIZE_SCALE = "textSizeScale"
         const val PREF_TIME_FORMAT = "dateFormat" // Legacy value...
         const val PREF_TIME_FORMAT_DEFAULT = "auto"
         const val PREF_LOCK_TIME_ZONE = "lockTimeZone"
@@ -546,6 +561,12 @@ data class InstanceSettings(
                             prevName
                         }
                     }
+                val isCompactLayout =
+                    if (json.has(PREF_COMPACT_LAYOUT)) {
+                        json.getBoolean(PREF_COMPACT_LAYOUT)
+                    } else {
+                        EMPTY.isCompactLayout
+                    }
                 val eventEntryLayout =
                     if (json.has(PREF_EVENT_ENTRY_LAYOUT)) {
                         EventEntryLayout.fromValue(json.getString(PREF_EVENT_ENTRY_LAYOUT))
@@ -570,12 +591,8 @@ data class InstanceSettings(
                     //
                     // ----------------------------------------------------------------------------------
                     // Layout
-                    isCompactLayout =
-                        if (json.has(PREF_COMPACT_LAYOUT)) {
-                            json.getBoolean(PREF_COMPACT_LAYOUT)
-                        } else {
-                            EMPTY.isCompactLayout
-                        },
+                    isCompactLayout = isCompactLayout,
+                    entrySpacing = EntrySpacing.fromPreferenceValue(json.optString(PREF_ENTRY_SPACING), isCompactLayout),
                     isScrollableLayout =
                         if (json.has(PREF_SCROLLABLE_LAYOUT)) {
                             json.getBoolean(PREF_SCROLLABLE_LAYOUT)
@@ -705,6 +722,16 @@ data class InstanceSettings(
                             LastEntryAppearance.fromValue(json.getString(PREF_LAST_ENTRY_APPEARANCE))
                         } else {
                             EMPTY.lastEntryAppearance
+                        },
+                    //
+                    // ----------------------------------------------------------------------------------
+                    // Font
+                    fontFamily = json.optString(PREF_FONT_FAMILY, EMPTY.fontFamily),
+                    textSizeScale =
+                        if (json.has(PREF_TEXT_SIZE_SCALE)) {
+                            TextSizeScale.fromPreferenceValue(json.getString(PREF_TEXT_SIZE_SCALE))
+                        } else {
+                            EMPTY.textSizeScale
                         },
                     //
                     // ----------------------------------------------------------------------------------
@@ -879,15 +906,6 @@ data class InstanceSettings(
                         } else {
                             EMPTY.widgetHeaderButtonsScale
                         },
-                    textSizeScale =
-                        if (json.has(
-                                PREF_TEXT_SIZE_SCALE,
-                            )
-                        ) {
-                            TextSizeScale.fromPreferenceValue(json.getString(PREF_TEXT_SIZE_SCALE))
-                        } else {
-                            EMPTY.textSizeScale
-                        },
                     timeFormat =
                         if (json.has(PREF_TIME_FORMAT)) {
                             json.getString(PREF_TIME_FORMAT)
@@ -940,6 +958,7 @@ data class InstanceSettings(
                     // ----------------------------------------------------------------------------------
                     // Layout
                     isCompactLayout = ApplicationPreferences.isCompactLayout(context),
+                    entrySpacing = ApplicationPreferences.getEntrySpacing(context),
                     isScrollableLayout = ApplicationPreferences.isScrollableLayout(context),
                     widgetHeaderLayout = ApplicationPreferences.getWidgetHeaderLayout(context),
                     widgetHeaderDateFormat =
@@ -983,6 +1002,11 @@ data class InstanceSettings(
                             EMPTY.showTimeUntilTag,
                         ),
                     lastEntryAppearance = ApplicationPreferences.getLastEntryAppearance(context),
+                    //
+                    // ----------------------------------------------------------------------------------
+                    // Font
+                    fontFamily = ApplicationPreferences.getFontFamily(context),
+                    textSizeScale = ApplicationPreferences.getTextSizeScale(context),
                     //
                     // ----------------------------------------------------------------------------------
                     // Colors
@@ -1052,10 +1076,6 @@ data class InstanceSettings(
                                 PREF_WIDGET_HEADER_BUTTONS_SCALE,
                                 "",
                             ),
-                        ),
-                    textSizeScale =
-                        TextSizeScale.fromPreferenceValue(
-                            ApplicationPreferences.getString(context, PREF_TEXT_SIZE_SCALE, ""),
                         ),
                     timeFormat = ApplicationPreferences.getTimeFormat(context),
                     lockedTimeZoneIdIn = ApplicationPreferences.getLockedTimeZoneId(context),
