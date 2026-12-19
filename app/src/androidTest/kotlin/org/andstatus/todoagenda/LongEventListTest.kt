@@ -2,7 +2,6 @@ package org.andstatus.todoagenda
 
 import android.appwidget.AppWidgetManager
 import android.os.Build
-import android.os.Parcel
 import android.os.TransactionTooLargeException
 import android.provider.CalendarContract
 import androidx.test.platform.app.InstrumentationRegistry
@@ -149,15 +148,11 @@ class LongEventListTest : BaseWidgetTest() {
         val manager = AppWidgetManager.getInstance(provider.context)
         val parcelSizes = mutableListOf<Int>()
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
+            val previousEntries = factory.widgetEntries
             val reloadsBefore = InstanceState[widgetId].listReloaded
             RemoteViewsFactory.sendWidgetUpdate(widgetSettings, widgetSettings.widgetHeaderLayout) { views ->
-                val parcel = Parcel.obtain()
-                try {
-                    views.writeToParcel(parcel, 0)
-                    parcelSizes.add(parcel.dataSize())
-                } finally {
-                    parcel.recycle()
-                }
+                parcelSizes.add(parcelSize(views))
+                (factory.widgetEntries === previousEntries) shouldBe true
                 (InstanceState[widgetId].listReloaded - reloadsBefore) shouldBe 1L
                 if (parcelSizes.size == 1) throw TransactionTooLargeException("Simulated first widget update failure")
                 if (provider.usesActualWidget) manager.updateAppWidget(widgetId, views)
@@ -168,6 +163,10 @@ class LongEventListTest : BaseWidgetTest() {
             (parcelSizes[1] in 1..(200 * 1024)) shouldBe true
             factory.truncatedAtStart shouldBe true
             factory.truncatedAtEnd shouldBe true
+            val displayed = factory.widgetEntries
+            displayed.indexOfFirst { !it.entryDay.isBefore(settings.clock.thisDay()) } shouldBe displayed.size / 2
+            requireNotNull(QueryResultsStorage.getNewResults(provider.context, widgetId))
+            (factory.widgetEntries === displayed) shouldBe true
         }
     }
 

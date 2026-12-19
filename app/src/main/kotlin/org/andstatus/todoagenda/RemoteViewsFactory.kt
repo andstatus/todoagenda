@@ -15,7 +15,6 @@ import android.widget.RemoteViews.RemoteCollectionItems
 import androidx.annotation.RequiresApi
 import androidx.core.net.toUri
 import org.andstatus.todoagenda.layout.TextShadow
-import org.andstatus.todoagenda.layout.TimeSection
 import org.andstatus.todoagenda.layout.WidgetHeaderLayout
 import org.andstatus.todoagenda.layout.WidgetRootLayout
 import org.andstatus.todoagenda.prefs.AllSettings
@@ -41,12 +40,12 @@ import org.andstatus.todoagenda.widget.WidgetEntryPosition
 import org.andstatus.todoagenda.widget.WidgetEntryVisualizer
 import org.joda.time.DateTime
 import java.util.concurrent.ConcurrentHashMap
-import kotlin.concurrent.Volatile
+import java.util.concurrent.atomic.AtomicReference
 
 class RemoteViewsFactory(
     val context: Context,
     private val widgetId: Int,
-    createdByLauncher: Boolean,
+    private val createdByLauncher: Boolean,
 ) : android.widget.RemoteViewsService.RemoteViewsFactory {
     val instanceId = InstanceId.next()
 
@@ -56,22 +55,40 @@ class RemoteViewsFactory(
         val truncatedAtEnd: Boolean get() = endExclusive < total
     }
 
-    @Volatile
-    var widgetEntries: List<WidgetEntry> = emptyList()
+    private data class Snapshot(
+        val entries: List<WidgetEntry>,
+        val visualizers: List<WidgetEntryVisualizer>,
+        val window: CollectionWindow? = null,
+    ) {
+        fun collectionRow(index: Int, candidate: CollectionWindow? = null): RemoteViews? =
+            getRemoteViews(index, candidate)?.apply {
+                setOnClickFillInIntent(R.id.event_entry, entries[index].newOnClickFillInIntent())
+            }
 
-    @Volatile
-    internal var truncatedAtStart = false
-        private set
+        fun getRemoteViews(index: Int, candidate: CollectionWindow? = null): RemoteViews? {
+            val entry = entries[index]
+            val visualizer = visualizers.firstOrNull { it.isFor(entry) }
+            if (visualizer == null) {
+                Log.w(TAG, "No visualizer at $index for $entry")
+                return null
+            }
+            val position = index - (candidate?.start ?: 0)
+            val lastIndex = (candidate?.size ?: entries.size) - 1
+            return visualizer.getRemoteViews(entry, position).also { views ->
+                RemoteViewsUtil.setEntryPadding(entry.settings, views, isFirst = position == 0, isLast = position == lastIndex)
+            }
+        }
+    }
 
-    @Volatile
-    internal var truncatedAtEnd = false
-        private set
+    // Launcher callbacks and navigation must see entries and their visualizers from the same reload.
+    private val snapshot = AtomicReference(Snapshot(emptyList(), emptyList()))
 
-    @Volatile
-    private var visualizers: MutableList<WidgetEntryVisualizer> = ArrayList()
+    val widgetEntries: List<WidgetEntry> get() = snapshot.get().entries
+
+    internal val truncatedAtStart get() = snapshot.get().window?.truncatedAtStart == true
+    internal val truncatedAtEnd get() = snapshot.get().window?.truncatedAtEnd == true
 
     init {
-        visualizers.add(LastEntryVisualizer(context, widgetId))
         logEvent("Init" + if (createdByLauncher) " by Launcher" else "")
     }
 
@@ -88,37 +105,26 @@ class RemoteViewsFactory(
     }
 
     override fun getCount(): Int {
-        logEvent("getCount:" + widgetEntries.size + " " + InstanceState[widgetId].listRedrawn)
-        if (widgetEntries.isEmpty()) {
+        val count = widgetEntries.size
+        logEvent("getCount:" + count + " " + InstanceState[widgetId].listRedrawn)
+        if (count == 0) {
             InstanceState.listRedrawn(widgetId)
         }
-        return widgetEntries.size
+        return count
     }
 
     override fun getViewAt(position: Int): RemoteViews? {
-        val entries = widgetEntries
-        val entry = entries.getOrNull(position)
-        if (entry == null) {
+        val current = snapshot.get()
+        val entries = current.entries
+        if (position !in entries.indices) {
             logEvent("no view at:$position, size:${entries.size}")
             return null
         }
-        val views = getRemoteViews(entry, position, entries.lastIndex) ?: return null
-        views.setOnClickFillInIntent(R.id.event_entry, entry.newOnClickFillInIntent())
+        val views = current.collectionRow(position) ?: return null
         if (position == entries.lastIndex) {
             InstanceState.listRedrawn(widgetId)
         }
         return views
-    }
-
-    private fun getRemoteViews(entry: WidgetEntry, position: Int, lastPosition: Int): RemoteViews? {
-        val visualizer = visualizers.firstOrNull { it.isFor(entry) }
-        if (visualizer == null) {
-            logEvent("no visualizer at:$position for $entry")
-            return null
-        }
-        return visualizer.getRemoteViews(entry, position).also { views ->
-            RemoteViewsUtil.setEntryPadding(entry.settings, views, isFirst = position == 0, isLast = position == lastPosition)
-        }
     }
 
     private val settings: InstanceSettings
@@ -126,50 +132,26 @@ class RemoteViewsFactory(
 
     override fun onDataSetChanged() {
         logEvent("onDataSetChanged")
-        reload()
-    }
-
-    private fun reload() {
-        visualizers = getVisualizers()
-        widgetEntries = queryWidgetEntries(settings)
+        val settings = this.settings
+        val visualizers = buildList {
+            add(DayHeaderVisualizer(settings.context, widgetId))
+            for (type in settings.typesOfActiveEventProviders) {
+                add(type.getVisualizer(settings.context, widgetId))
+            }
+            add(CurrentTimeVisualizer(context, widgetId))
+            add(LastEntryVisualizer(context, widgetId))
+        }
+        val entries = queryWidgetEntries(settings, visualizers)
+        snapshot.set(Snapshot(entries, visualizers))
         InstanceState.listReloaded(widgetId)
-        logEvent("reload, visualizers:" + visualizers.size + ", entries:" + widgetEntries.size)
+        logEvent("reload, visualizers:" + visualizers.size + ", entries:" + entries.size)
+        if (createdByLauncher) gotoTodayOnBootCompleted(settings)
     }
 
-    private fun getVisualizers(): MutableList<WidgetEntryVisualizer> {
-        val visualizers: MutableList<WidgetEntryVisualizer> = ArrayList()
-        visualizers.add(DayHeaderVisualizer(settings.context, widgetId))
-        for (type in settings.typesOfActiveEventProviders) {
-            visualizers.add(type.getVisualizer(settings.context, widgetId))
-        }
-        visualizers.add(CurrentTimeVisualizer(context, widgetId))
-        visualizers.add(LastEntryVisualizer(context, widgetId))
-        return visualizers
-    }
-
-    val todaysOrPastPosition: Int
-        get() {
-            if (widgetEntries.isEmpty()) return -1
-
-            var pastPosition = 0
-            for (ind in 0 until widgetEntries.size - 1) {
-                when (widgetEntries[ind].timeSection) {
-                    TimeSection.PAST -> pastPosition = ind
-                    else -> return ind
-                }
-            }
-            return pastPosition
-        }
-
-    val tomorrowsOrLastPosition: Int
-        get() {
-            for (ind in 0 until widgetEntries.size - 1) {
-                if (widgetEntries[ind].timeSection == TimeSection.FUTURE) return ind
-            }
-            return widgetEntries.size - 1
-        }
-
-    private fun queryWidgetEntries(settings: InstanceSettings): List<WidgetEntry> {
+    private fun queryWidgetEntries(
+        settings: InstanceSettings,
+        visualizers: List<WidgetEntryVisualizer>,
+    ): List<WidgetEntry> {
         val eventEntries: MutableList<WidgetEntry> = ArrayList()
         for (visualizer in visualizers) {
             visualizer.queryEventEntries().let {
@@ -294,11 +276,9 @@ class RemoteViewsFactory(
     }
 
     fun logWidgetEntries(tag: String?) {
-        Log.v(tag, "Widget entries: " + widgetEntries.size)
-        for (ind in widgetEntries.indices) {
-            val widgetEntry = widgetEntries[ind]
-            Log.v(tag, String.format("%02d ", ind) + widgetEntry.toString())
-        }
+        val entries = widgetEntries
+        Log.v(tag, "Widget entries: " + entries.size)
+        entries.forEachIndexed { index, entry -> Log.v(tag, String.format("%02d ", index) + entry) }
     }
 
     private fun addEmptyDayHeadersBetweenTwoDays(
@@ -407,31 +387,14 @@ class RemoteViewsFactory(
             }
         }
 
+        private fun Throwable.isTransactionTooLarge(): Boolean =
+            generateSequence(this) { it.cause }.any { it is TransactionTooLargeException }
+
         internal fun sendWidgetUpdate(
             settings: InstanceSettings,
             headerLayout: WidgetHeaderLayout,
             publish: (RemoteViews) -> Unit,
         ) {
-            val widgetId = settings.widgetId
-            val views = buildWidgetRemoteViews(settings, headerLayout)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && settings.isScrollableLayout) {
-                sendWidgetEntriesCollection(settings, views, publish)
-            } else {
-                publish(views)
-                factories[widgetId]?.let { factory ->
-                    factory.truncatedAtStart = false
-                    factory.truncatedAtEnd = false
-                }
-            }
-        }
-
-        private fun Throwable.isTransactionTooLarge(): Boolean =
-            generateSequence(this) { it.cause }.any { it is TransactionTooLargeException }
-
-        private fun buildWidgetRemoteViews(
-            settings: InstanceSettings,
-            headerLayout: WidgetHeaderLayout,
-        ): RemoteViews {
             val layout =
                 WidgetRootLayout.forWidget(
                     settings.isScrollableLayout,
@@ -448,8 +411,9 @@ class RemoteViewsFactory(
             when {
                 !settings.isScrollableLayout -> configureWidgetEntriesNonScrollable(settings, rv)
                 Build.VERSION.SDK_INT < Build.VERSION_CODES.S -> configureWidgetEntriesList(settings, rv)
+                else -> return sendWidgetEntriesCollection(settings, rv, publish)
             }
-            return rv
+            publish(rv)
         }
 
         private fun configureWidgetHeader(
@@ -632,13 +596,11 @@ class RemoteViewsFactory(
             base: RemoteViews,
             publish: (RemoteViews) -> Unit,
         ) {
-            val factory =
-                factories.computeIfAbsent(settings.widgetId) { id ->
-                    RemoteViewsFactory(settings.context, id, false)
-                }
+            // Keep navigation on the last published list until the new update succeeds.
+            val factory = RemoteViewsFactory(settings.context, settings.widgetId, false)
             factory.onDataSetChanged()
-            val entries = factory.widgetEntries
-            factory.widgetEntries = emptyList()
+            val current = factory.snapshot.get()
+            val entries = current.entries
             val today = settings.clock.thisDay()
             val todayIndex = entries.indexOfFirst { entry ->
                 entry.entryPosition != WidgetEntryPosition.PAST_AND_DUE && !entry.entryDay.isBefore(today)
@@ -647,13 +609,6 @@ class RemoteViewsFactory(
             val clickTemplate = getActionPendingIntent(settings, ACTION_VIEW_ENTRY)
             val rows = HashMap<Int, RemoteViews?>()
 
-            fun renderRow(index: Int, position: Int, lastPosition: Int): RemoteViews? {
-                val entry = entries[index]
-                return factory.getRemoteViews(entry, position, lastPosition)?.also { views ->
-                    views.setOnClickFillInIntent(R.id.event_entry, entry.newOnClickFillInIntent())
-                }
-            }
-
             fun send(byteBudget: Int): CollectionWindow {
                 val (window, views) = fitCollectionToParcel(entries.size, todayIndex, byteBudget) { window ->
                     val items = RemoteCollectionItems.Builder().setViewTypeCount(viewTypeCount)
@@ -661,10 +616,12 @@ class RemoteViewsFactory(
                     for (index in window.start until window.endExclusive) {
                         val position = index - window.start
                         val row = if (position == 0 || position == lastPosition) {
-                            renderRow(index, position, lastPosition)
+                            current.collectionRow(index, window)
                         } else {
                             // Each candidate owns its rows. Android attaches them to its root caches.
-                            rows.getOrPut(index) { renderRow(index, position, lastPosition) }?.let { RemoteViews(it) }
+                            rows.getOrPut(index) {
+                                current.collectionRow(index, window)
+                            }?.let { RemoteViews(it) }
                         }
                         row?.let { items.addItem((index + 1).toLong(), it) }
                     }
@@ -684,9 +641,10 @@ class RemoteViewsFactory(
                 Log.w(TAG, "${settings.widgetId} Retrying the collection with a smaller Binder payload", e)
                 send(COLLECTION_BYTE_BUDGET / 2)
             }
-            factory.truncatedAtStart = window.truncatedAtStart
-            factory.truncatedAtEnd = window.truncatedAtEnd
-            factory.widgetEntries = entries.subList(window.start, window.endExclusive).toList()
+            val displayed = if (window.size == entries.size) entries
+                else entries.subList(window.start, window.endExclusive).toList()
+            factory.snapshot.set(current.copy(entries = displayed, window = window))
+            factories[settings.widgetId] = factory
             InstanceState.listRedrawn(settings.widgetId)
             Log.d(TAG, "${settings.widgetId} displayed collection: $window")
         }
@@ -704,44 +662,33 @@ class RemoteViewsFactory(
                 return CollectionWindow(start, start + count, entryCount)
             }
 
-            var fitting = 0
+            var fitting = -1
             var best: RemoteViews? = null
-            var tooLarge = entryCount
+            var tooLarge: Int? = null
+            var count = minOf(32, entryCount)
             val parcel = Parcel.obtain()
             try {
-                fun fits(views: RemoteViews): Boolean {
-                    parcel.setDataSize(0)
-                    parcel.setDataPosition(0)
-                    views.writeToParcel(parcel, 0)
-                    return parcel.dataSize() <= byteBudget
-                }
-
-                // Find an upper bound without rendering the entire list up front.
-                var count = minOf(32, entryCount)
+                // Double until the whole update exceeds the budget, then bisect the remaining range.
                 while (count > fitting) {
                     val candidate = build(window(count))
-                    if (!fits(candidate)) {
-                        tooLarge = count
-                        break
-                    }
-                    fitting = count
-                    best = candidate
-                    count += minOf(count, entryCount - count)
-                }
-
-                // Measure the whole update, including the header, row IDs and click payloads.
-                while (tooLarge - fitting > 1) {
-                    val middle = fitting + (tooLarge - fitting) / 2
-                    val candidate = build(window(middle))
-                    if (fits(candidate)) {
-                        fitting = middle
+                    parcel.setDataSize(0)
+                    parcel.setDataPosition(0)
+                    candidate.writeToParcel(parcel, 0)
+                    if (parcel.dataSize() <= byteBudget) {
+                        fitting = count
                         best = candidate
+                        if (count == entryCount) return window(count) to candidate
                     } else {
-                        tooLarge = middle
+                        check(count > 0) { "Widget exceeds the byte budget even without rows" }
+                        tooLarge = count
+                    }
+                    count = if (tooLarge == null) {
+                        minOf(count * 2, entryCount)
+                    } else {
+                        (fitting + tooLarge) / 2
                     }
                 }
-                val window = window(fitting)
-                return window to (best ?: build(window))
+                return window(fitting) to checkNotNull(best)
             } finally {
                 parcel.recycle()
             }
@@ -771,9 +718,10 @@ class RemoteViewsFactory(
                 }
             factory.onDataSetChanged()
             rv.removeAllViews(R.id.event_list)
-            val entries = factory.widgetEntries
+            val current = factory.snapshot.get()
+            val entries = current.entries
             entries.forEachIndexed { position, entry ->
-                factory.getRemoteViews(entry, position, entries.lastIndex)?.let { views ->
+                current.getRemoteViews(position)?.let { views ->
                     views.setOnClickPendingIntent(
                         R.id.event_entry,
                         getActionPendingIntent(settings, ACTION_VIEW_ENTRY, entry),

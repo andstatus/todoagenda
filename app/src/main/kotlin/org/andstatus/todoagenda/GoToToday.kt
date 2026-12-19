@@ -6,10 +6,12 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import android.widget.RemoteViews
+import org.andstatus.todoagenda.layout.TimeSection
 import org.andstatus.todoagenda.layout.WidgetRootLayout
 import org.andstatus.todoagenda.prefs.AllSettings
 import org.andstatus.todoagenda.prefs.ApplicationPreferences
 import org.andstatus.todoagenda.prefs.InstanceSettings
+import org.andstatus.todoagenda.widget.LastEntry
 
 private const val TAG = "GoToToday"
 private const val SCROLL_MILLIS_PER_ENTRY = 17L
@@ -42,24 +44,27 @@ fun gotoToday(
     val settings = AllSettings.instanceFromId(context, widgetId)
     if (!settings.isScrollableLayout) return
 
-    val factory: RemoteViewsFactory? = RemoteViewsFactory.factories[widgetId]
-    if (!delayed && factory?.widgetEntries.isNullOrEmpty()) {
-        ApplicationPreferences.clearBootCompleted(context, widgetId)
-        updateWidget(context, widgetId)
+    val entries = RemoteViewsFactory.factories[widgetId]?.widgetEntries.orEmpty()
+    if (entries.isEmpty()) {
+        if (!delayed) {
+            ApplicationPreferences.clearBootCompleted(context, widgetId)
+            updateWidget(context, widgetId)
+        }
         return
     }
 
-    val tomorrowsPosition = factory?.tomorrowsOrLastPosition ?: -1
-    val todaysPosition = factory?.todaysOrPastPosition ?: -1
+    val lastPosition = entries.lastIndex
+    val tomorrowsPosition = entries.indexOfFirst { it.timeSection == TimeSection.FUTURE }
+        .let { if (it < 0) lastPosition else it }
+    val todaysPosition = entries.indexOfFirst { it !is LastEntry && it.timeSection != TimeSection.PAST }
+        .let { if (it < 0) entries.indexOfLast { it !is LastEntry }.coerceAtLeast(0) else it }
     Log.d(
         TAG,
         "gotoToday" +
             (if (delayed) " delayed" else "") +
             " for widgetId:$widgetId. today:$todaysPosition, tomorrow:$tomorrowsPosition",
     )
-    if (tomorrowsPosition < 0) return
 
-    val lastPosition = factory?.widgetEntries?.lastIndex ?: tomorrowsPosition
     // RemoteViews does not report the first visible row or when the scroll finishes.
     val maxScrollDistance = maxOf(tomorrowsPosition, lastPosition - tomorrowsPosition)
     // Allow roughly one frame per row at 60 Hz, with extra time for the launcher to apply RemoteViews.
@@ -71,7 +76,7 @@ fun gotoToday(
     handler.postDelayed(
         {
             gotoPosition(settings, widgetId, tomorrowsPosition)
-            if (todaysPosition >= 0 && todaysPosition != tomorrowsPosition) {
+            if (todaysPosition != tomorrowsPosition) {
                 // Give the launcher time to scroll before sending the second position.
                 handler.postDelayed(
                     { gotoPosition(settings, widgetId, todaysPosition) },

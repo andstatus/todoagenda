@@ -69,6 +69,16 @@ class WidgetCollectionSizeTest {
         assertFalse(past.truncatedAtEnd)
     }
 
+    @Test
+    fun keepsAnEmptyListWhenNoRowFits() {
+        val budget = parcelSize(buildWidget(CollectionWindow(0, 0, 0), ""))
+        for (count in 0..1) {
+            val (window, views) = fitCollectionToParcel(count, 0, budget) { buildWidget(it, "Event") }
+            assertEquals(CollectionWindow(0, 0, count), window)
+            assertEquals(budget, parcelSize(views))
+        }
+    }
+
     private fun buildWidget(window: CollectionWindow, title: String): RemoteViews {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val items = RemoteViews.RemoteCollectionItems.Builder()
@@ -81,14 +91,14 @@ class WidgetCollectionSizeTest {
             setRemoteAdapter(R.id.event_list, items.build())
         }
     }
+}
 
-    private fun parcelSize(views: RemoteViews): Int {
-        val parcel = Parcel.obtain()
-        try {
-            views.writeToParcel(parcel, 0)
-            return parcel.dataSize()
-        } finally {
-            parcel.recycle()
-        }
+internal fun parcelSize(views: RemoteViews): Int {
+    val parcel = Parcel.obtain()
+    try {
+        views.writeToParcel(parcel, 0)
+        return parcel.dataSize()
+    } finally {
+        parcel.recycle()
     }
 }

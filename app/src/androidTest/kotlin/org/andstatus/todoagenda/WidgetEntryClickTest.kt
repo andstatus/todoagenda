@@ -91,19 +91,15 @@ class WidgetEntryClickTest {
                 return Instrumentation.ActivityResult(Activity.RESULT_CANCELED, null)
             }
         }
-        val factory = RemoteViewsFactory(context, settings.widgetId, false)
         AllSettings.loadedInstances[settings.widgetId] = settings
-        RemoteViewsFactory.factories[settings.widgetId] = factory
         instrumentation.addMonitor(monitor)
         lifecycleMonitor.addLifecycleCallback(lifecycleCallback)
         try {
-            factory.widgetEntries = entries
             val directClicks = entries.map { RemoteViewsFactory.getActionPendingIntent(settings, ACTION_VIEW_ENTRY, it) }
             val template = RemoteViewsFactory.getActionPendingIntent(settings, ACTION_VIEW_ENTRY)
             val fillIns = entries.map(WidgetEntry::newOnClickFillInIntent)
 
             val replacement = DayHeader(settings, WidgetEntryPosition.DAY_HEADER, day.plusDays(2))
-            factory.widgetEntries = listOf(replacement)
             RemoteViewsFactory.getActionPendingIntent(settings, ACTION_VIEW_ENTRY, replacement)
 
             val options = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
@@ -114,7 +110,6 @@ class WidgetEntryClickTest {
                 null
             }
             fun assertClick(entry: WidgetEntry, pendingIntent: PendingIntent, fillIn: Intent? = null) {
-                RemoteViewsFactory.factories.remove(settings.widgetId)
                 pendingIntent.send(context, 0, fillIn, null, null, null, options)
                 val target = checkNotNull(outgoing.poll(5, TimeUnit.SECONDS)) { "No click for $entry" }
                 // Wait for the transparent activity to leave the task before sending the next click.
@@ -129,7 +124,6 @@ class WidgetEntryClickTest {
             instrumentation.waitForIdleSync()
             lifecycleMonitor.removeLifecycleCallback(lifecycleCallback)
             instrumentation.removeMonitor(monitor)
-            RemoteViewsFactory.factories.remove(settings.widgetId)
             AllSettings.loadedInstances.remove(settings.widgetId)
             InstanceState.clear(settings.widgetId)
         }

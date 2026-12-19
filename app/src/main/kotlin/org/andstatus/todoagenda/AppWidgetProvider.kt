@@ -103,8 +103,9 @@ class AppWidgetProvider : android.appwidget.AppWidgetProvider() {
                     )
                 } else if (!updated) {
                     Log.w(TAG, "$widgetId update failed; not notifying its collection")
+                } else if (settings.isScrollableLayout) {
+                    gotoTodayOnBootCompleted(settings)
                 }
-                gotoTodayOnBootCompleted(settings)
             }
         }
     }

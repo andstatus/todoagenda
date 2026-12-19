@@ -188,9 +188,8 @@ class QueryResultsStorage {
             val resultsStorage: QueryResultsStorage?
             resultsStorage = try {
                 setNeedToStoreResults(true, widgetId)
-                val factory: RemoteViewsFactory = RemoteViewsFactory.factories.computeIfAbsent(widgetId,
-                    { id: Int -> RemoteViewsFactory(context, id, false) })
-                factory.onDataSetChanged()
+                // Capturing all events must not replace the displayed widget window.
+                RemoteViewsFactory(context, widgetId, false).onDataSetChanged()
                 storage
             } finally {
                 setNeedToStoreResults(false, widgetId)

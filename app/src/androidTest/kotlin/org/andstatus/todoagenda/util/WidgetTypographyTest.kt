@@ -46,13 +46,14 @@ class WidgetTypographyTest {
         try {
             provider.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.start_hour_of_day)
             val factory = RemoteViewsFactory(context, provider.widgetId, false)
+            val originalSettings = provider.settings
             val cases = listOf(
                 EntrySpacing.COMPACT to false,
                 EntrySpacing.LOOSE to false,
                 EntrySpacing.LOOSE to true,
             )
             for ((spacing, compactLayout) in cases) {
-                provider.settings = provider.settings.copy(
+                provider.settings = originalSettings.copy(
                     entrySpacing = spacing,
                     isCompactLayout = compactLayout,
                     showDayHeaders = true,
@@ -75,7 +76,14 @@ class WidgetTypographyTest {
                     assertEquals(entry.javaClass.simpleName, if (position == entries.lastIndex) outside else inside, row.paddingBottom)
                 }
 
-                factory.widgetEntries = listOf(entries.last())
+                provider.settings = provider.settings.copy(
+                    maxNumberOfEventsIn = 1,
+                    showDayHeaders = false,
+                    showCurrentTimeLine = false,
+                    lastEntryAppearance = LastEntryAppearance.HIDDEN,
+                )
+                factory.onDataSetChanged()
+                assertTrue(factory.widgetEntries.single() is CalendarEntry)
                 val onlyRow = checkNotNull(factory.getViewAt(0)).apply(context, null)
                 assertEquals(outside, onlyRow.paddingTop)
                 assertEquals(outside, onlyRow.paddingBottom)
