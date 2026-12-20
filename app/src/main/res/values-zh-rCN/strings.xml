@@ -7,7 +7,7 @@
     <string name="today">今日</string>
     <string name="tomorrow">明日</string>
     <string name="not_initialized_yet">尚未初始化...</string>
-    <string name="no_events_to_show">没有要展示的项目</string>
+    <string name="no_events_to_show">无要展示的日程</string>
     <string name="no_upcoming_events">暂无事项</string>
     <string name="open_prefs_desc">打开日历小部件设置选项</string>
     <string name="go_to_today">转到今天</string>
@@ -17,8 +17,9 @@
     <string name="indicator_recurring">日程重复提示</string>
     <string name="no_title">（无标题）</string>
     <string name="grant_permissions">授权</string>
-    <string name="grant_permissions_verbose">小部件需要访问日历的许可，\n点此授权。</string>
-    <string name="past_header">过去和应用</string>
+    <string name="grant_permissions_verbose">小部件需要访问日历的权限，\n点此授权。</string>
+    <string name="dont_ask_for_permissions">不再要求权限</string>
+    <string name="past_header">过期日程</string>
     <string name="end_of_list_header">其他事件</string>
     <string name="permissions_justification">欢迎使用Todo日程，通往您的日程和计划的简便方式。\n\n 为了能够更好地体验组件的功能，需要您开放日历访问权限。</string>
     <string name="no_widgets_found">请先从您设备的主界面添加“日历组件” 的组件</string>
@@ -27,6 +28,7 @@
     <string name="go_to_home_screen">返回主界面</string>
     <string name="loading_with_dots">加载中...</string>
     <string name="widget_header">小部件标题</string>
+    <string name="day_header">日期页眉</string>
     <string name="event_entry">事件条目</string>
     <string name="todays_events">今日事件</string>
     <string name="future_events">所有待办事项</string>
@@ -39,11 +41,12 @@
     <string name="app_description_4000_chars_max_part03">显示来自您日历和任务列表中的事件在过去和今后选定的时期。</string>
     <string name="app_description_4000_chars_max_part04">当您添加/删除/修改事件时自动更新。
         或者您可以立即更新列表。</string>
-    <string name="app_description_4000_chars_max_part05">仅选择小部件中您想看到的日历和任务列表</string>
+    <string name="app_description_4000_chars_max_part05">仅选择小部件中您想看到的日历和任务列表
+</string>
     <string name="app_description_4000_chars_max_part06">如果您需要创建几个小部件。每个小部件都有自己的设置，
         包括布局、颜色、过滤器、选定的日历和任务列表。</string>
-    <string name="app_description_4000_chars_max_part07">自定义背景颜色和透明度
-        不同部件，黑色和白色阴影文本。</string>
+    <string name="app_description_4000_chars_max_part07">自定义不同小部件部分的颜色和透明度，
+        其文本和背景。</string>
     <string name="app_description_4000_chars_max_part08">通过事件列表滚动。
         使用“转到今天”按钮立即返回今天。</string>
     <string name="app_description_4000_chars_max_part09">自定义小部件的文本大小。</string>
@@ -81,6 +84,7 @@
     <string name="appearance_show_days_without_events_desc">为无安排日期显示日期标题</string>
     <string name="appearance_show_day_headers_title">显示标题</string>
     <string name="appearance_show_day_headers_desc">全部显示日标题</string>
+    <string name="day_header_date_format">日期页眉格式</string>
     <string name="show_past_events_under_one_header_title">过去/到期事件的页眉</string>
     <string name="show_past_events_under_one_header_desc">在“过去和到期”标题下显示所有过去/到期事件</string>
     <string name="show_event_icon_title">显示事件图标</string>
@@ -114,6 +118,13 @@
     <string name="appearance_group_color_title">颜色</string>
     <string name="colors_light">浅色主题颜色</string>
     <string name="colors_dark">深色主题颜色</string>
+    <string name="text_color_source">如何定义文本颜色</string>
+    <string name="text_color_source_auto">自动文字着色</string>
+    <string name="text_color_source_auto_desc">文字着色 (白色、亮色、暗色或黑色) 基于背景颜色自动设定</string>
+    <string name="text_color_source_shading">手动文字着色</string>
+    <string name="text_color_source_shading_desc">应为小部件的每一部分设置文本着色</string>
+    <string name="text_color_source_color">自定义文本颜色</string>
+    <string name="text_color_source_color_desc">应为小部件的每个部分设置文本颜色</string>
     <string name="appearance_background_color_title">背景色</string>
     <string name="appearance_background_color_desc">调整背景色</string>
     <string name="appearance_past_events_background_color_title">已过期日程的背景颜色</string>
@@ -121,12 +132,15 @@
     <string name="todays_events_background_color_title">今日事件背景颜色</string>
     <string name="todays_events_background_color_desc">调整今日事件的背景</string>
     <string name="appearance_header_theme_title">小部件顶栏阴影效果</string>
+    <string name="widget_header_text_color">小部件标题文本颜色</string>
     <string name="appearance_header_theme_desc">小部件顶栏深色或浅色阴影</string>
     <string name="widget_header_background_color_desc">调整小部件标题的颜色。默认透明</string>
     <string name="widget_header_background_color_title">小部件背景色</string>
     <string name="day_header_theme_title">日标题文本阴影</string>
     <string name="day_header_theme_desc">深色或浅色阴影下显示日程内容</string>
+    <string name="day_header_text_color">日期页眉颜色</string>
     <string name="appearance_entries_theme_title">日程阴影</string>
+    <string name="event_text_color">事件文本颜色</string>
     <string name="appearance_entries_theme_desc">深色或浅色阴影下显示日程内容</string>
     <string name="appearance_theme_black">白色</string>
     <string name="appearance_theme_dark">浅色</string>
@@ -223,6 +237,7 @@
     <string name="lock_time_zone_title">锁定时区</string>
     <string name="snapshot_mode">锁定事件列表 (快照模式)</string>
     <string name="snapshot_mode_live_data">来自真实来源的实时数据</string>
+    <string name="snapshot_mode_time">%s 时的快照</string>
     <string name="snapshot_mode_now">当前显示的已存储快照（保存于%s）</string>
     <string name="refresh_period_minutes">自动刷新时间，分钟</string>
     <string name="refresh_period_minutes_desc">每隔 %d 分钟自动刷新小部件</string>

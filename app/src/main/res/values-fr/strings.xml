@@ -62,12 +62,12 @@
     <string name="app_description_4000_chars_max_part16">Masquer les événements en doublon.</string>
     <string name="app_description_4000_chars_max_part17">Sauvegardez et restaurez les paramètres,
         clonez des widgets sur des appareils différents ou identiques .</string>
-    <string name="app_description_4000_chars_max_part14">Compatible avec Android 4+. Compatible avec les tablettes Android.</string>
+    <string name="app_description_4000_chars_max_part14">Compatible avec Android 7+. Compatible avec les tablettes Android.</string>
     <!-- Preference frame: Layout -->
     <string name="compact_layout_title">Affichage compact</string>
     <string name="compact_layout_off_desc">Espacement normal des différents éléments du widget</string>
     <string name="compact_layout_on_desc">Espacement réduit des différents éléments du widget, bordures minces</string>
-    <string name="layout_prefs_desc">Positionnez,, affichez et masquez les éléments du widget</string>
+    <string name="layout_prefs_desc">Positionnez, affichez et masquez les éléments du widget</string>
     <string name="layout_prefs_title">Disposition</string>
     <string name="widget_header_layout">Mise en page de l\'en-tête du widget</string>
     <string name="pref_event_entry_layout_title">Disposition des événements</string>
@@ -289,7 +289,7 @@
     <string name="share_events_for_debugging_desc">Créer un rapport pour aider les développeurs à analyser les problèmes.
         Attention, avant de partager veillez à filtrer les événements pour protéger votre vie privée, tout en conservant les éléments qui mettent le problème en évidence</string>
     <string name="share_events_for_debugging_title">Partager les événements et les paramètres pour aider au débogage</string>
-    <string name="backup_settings_title">Savegarder les paramètres</string>
+    <string name="backup_settings_title">Sauvegarder les paramètres</string>
     <string name="backup_settings_desc">Idem « Partager les événements et les paramètres pour aider au débogage », mais ne contient pas les événements</string>
     <string name="restore_settings_title">Restaurer les paramètres à partir d\'une sauvegarde</string>
     <string name="restore_settings_desc">Les paramètres de chaque widget ToDo Agenda doivent être restaurés séparément</string>

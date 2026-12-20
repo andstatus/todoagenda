@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Todo Agenda</string>
+    <string name="widget_name">Todo Agenda</string>
+    <string name="widget_instance_name">ୱିଜେଟ୍ ନାମ</string>
+    <string name="yesterday">ଗତକାଲି</string>
+    <string name="today">ଆଜି</string>
+    <string name="tomorrow">ଆସନ୍ତାକାଲି</string>
+    <string name="no_title">(ଆଖ୍ୟା ନାହିଁ)</string>
+    <string name="close">ବନ୍ଦ କରନ୍ତୁ</string>
+    <string name="go_to_home_screen">ହୋମ୍‌ ସ୍କ୍ରିନକୁ ଯାଆନ୍ତୁ</string>
+    <string name="loading_with_dots">ଲୋଡ୍ ହେଉଛି...</string>
+    <string name="widget_header">ୱିଜେଟ୍ ଶୀର୍ଷଲେଖ</string>
+    <string name="day_header">ଦିନ ଶୀର୍ଷଲେଖ</string>
+    <string name="not_found">ମିଳିଲା ନାହି</string>
+    <!-- Descriptions for app markets -->
+    <string name="app_description_4000_chars_max_part02">ବୈଶିଷ୍ଟ୍ୟଗୁଡ଼ିକ</string>
+    <string name="app_description_4000_chars_max_part14">ଆଣ୍ଡ୍ରଏଡ୍ 7+ ସମର୍ଥିତ। ଆଣ୍ଡ୍ରଏଡ୍ ଟ୍ୟାବଲେଟଗୁଡ଼ିକୁ ସମର୍ଥନ କରେ।</string>
+    <!-- Preference frame: Layout -->
+    <string name="layout_prefs_title">ଲେଆଉଟ୍‌</string>
+    <string name="widget_header_layout">ୱିଜେଟ୍ ଶୀର୍ଷଲେଖ ଲେଆଉଟ୍</string>
+    <string name="widget_header_date_format">ୱିଜେଟ୍ ଶୀର୍ଷଲେଖ ତାରିଖ ସଜାଣି</string>
+    <string name="default_value">ଡିଫଲ୍ଟ</string>
+    <string name="hidden">ଲୁକ୍କାୟିତ</string>
+    <string name="appearance_day_header_alignment_desc">ଦିନ ଶୀର୍ଷଲେଖ ର ଶ୍ରେଣୀବଦ୍ଧତା ସେଟ୍ କରନ୍ତୁ</string>
+    <string name="appearance_day_header_alignment_title">ଦିନ ଶୀର୍ଷଲେଖ ଶ୍ରେଣୀବଦ୍ଧତା</string>
+    <string name="appearance_day_header_alignment_left">ବାମ</string>
+    <string name="appearance_day_header_alignment_center">କେନ୍ଦ୍ର</string>
+    <string name="appearance_day_header_alignment_right">ଡାହାଣ</string>
+    <string name="horizontalLineBelowDayHeader">ଦିନ ଶୀର୍ଷଲେଖ ତଳେ ଭୂସମାନ୍ତର ରେଖା</string>
+    <string name="appearance_show_day_headers_title">ଦିନ ଶୀର୍ଷଲେଖ ଦେଖାନ୍ତୁ</string>
+    <string name="day_header_date_format">ଦିନ ଶୀର୍ଷଲେଖ ତାରିଖ ସଜାଣି</string>
+    <string name="show_past_events_under_one_header_title">ଅତୀତ/ଧାର୍ଯ୍ୟ ଇଭେଣ୍ଟଗୁଡ଼ିକ ପାଇଁ ଶୀର୍ଷଲେଖ</string>
+    <string name="show_past_events_under_one_header_desc">ଗୋଟିଏ \"ଅତୀତ ଏବଂ ଦେୟ\" ଶୀର୍ଷଲେଖ ଅନ୍ତର୍ଗତ ସମସ୍ତ ଅତୀତ/ଧାର୍ଯ୍ୟ ଇଭେଣ୍ଟଗୁଡ଼ିକ ଦେଖାନ୍ତୁ</string>
+    <string name="entry_date_format">ଏଣ୍ଟ୍ରି ତାରିଖ ସଜାଣି</string>
+    <!-- Date format preference -->
+    <string name="simple_options">ସରଳ ବିକଳ୍ପଗୁଡ଼ିକ</string>
+    <string name="date_format_day_in_month">ମାସରେ ଦିନ</string>
+    <string name="date_format_month_day">ମାସ-ଦିନ</string>
+    <string name="date_format_week_in_year">ଵର୍ଷରେ ସପ୍ତାହ</string>
+    <string name="sample_date">ନମୁନା ତାରିଖ (yyyy-MM-dd ସଜାଣିରେ)</string>
+    <string name="N_days_ago">%d ଦିନ ପୂର୍ଵେ</string>
+    <string name="in_N_days">%d ଦିନରେ</string>
+    <!-- Preference frame: Font -->
+    <string name="appearance_text_size_title">ପାଠ୍ୟ ଆକାର</string>
+    <!-- Preference frame: Colors -->
+    <string name="appearance_group_color_title">ରଙ୍ଗ</string>
+    <string name="colors_light">ହାଲୁକା ଥିମ୍ ପାଇଁ ରଙ୍ଗ</string>
+    <string name="colors_dark">ଗାଢ଼ ଥିମ୍ ପାଇଁ ରଙ୍ଗ</string>
+    <string name="text_color_source_auto_desc">ପାଠ୍ୟ ଛାୟା (ଧଳା, ହାଲୁକା, ଗାଢ଼ କିମ୍ୱା କଳା) ପୃଷ୍ଠପଟ ରଙ୍ଗ ଉପରେ ଆଧାର କରି ସ୍ୱତଃସ୍ପୃତ ଭାବେ ସେଟ୍ ହୋଇଥାଏ</string>
+    <string name="appearance_background_color_title">ପୃଷ୍ଠପଟ ରଙ୍ଗ</string>
+    <string name="appearance_header_theme_title">ୱିଜେଟ୍ ଶୀର୍ଷଲେଖ ପାଠ୍ୟ ଛାୟା</string>
+    <string name="widget_header_text_color">ୱିଜେଟ୍ ଶୀର୍ଷଲେଖ ପାଠ୍ୟ ରଙ୍ଗ</string>
+    <string name="appearance_header_theme_desc">ଗାଢ଼ କିମ୍ୱା ହାଲୁକା ଛାଇରେ ୱିଜେଟ୍ ର ଶୀର୍ଷଲେଖ ଦେଖାନ୍ତୁ</string>
+    <string name="appearance_theme_black">ଧଳା</string>
+    <string name="appearance_theme_dark">ହାଲୁକା</string>
+    <string name="appearance_theme_light">ଗାଢ଼</string>
+    <string name="appearance_theme_white">କଳା</string>
+    <!-- Preference frame: Event details -->
+    <string name="event_details_show_end_time_title">ସମାପ୍ତି ସମୟ</string>
+    <!-- Preference frame: Event filters -->
+    <string name="event_range_today">ଆଜି</string>
+    <string name="event_range_one_week">ଏକ ସପ୍ତାହ</string>
+    <string name="event_range_two_weeks">ଦୁଇ ସପ୍ତାହ</string>
+    <string name="event_range_one_month">ଏକ ମାସ</string>
+    <string name="event_range_two_months">ଦୁଇ ମାସ</string>
+    <string name="event_range_three_months">ତିନି ମାସ</string>
+    <string name="event_range_six_months">ଛଅ ମାସ</string>
+    <string name="event_range_one_year">ଏକ ଵର୍ଷ</string>
+    <string name="this_option_is_turned_off">(ଅକ୍ଷମ)</string>
+    <string name="ended_one_hour_ago">ଘଣ୍ଟାଏ ଆଗରୁ ସରିଲା</string>
+    <string name="ended_two_hours_ago">ଦୁଇ ଘଣ୍ଟା ଆଗରୁ ସରିଲା</string>
+    <string name="ended_four_hours_ago">ଚାରି ଘଣ୍ଟା ଆଗରୁ ସରିଲା</string>
+    <string name="ended_today">ଆଜି ସରିଲା</string>
+    <string name="ended_yesterday">ଗତକାଲି ସରିଲା</string>
+    <string name="ended_one_week_ago">ସପ୍ତାହେ ଆଗରୁ ସରିଲା</string>
+    <string name="ended_two_weeks_ago">ଦୁଇ ସପ୍ତାହ ଆଗରୁ ସରିଲା</string>
+    <string name="ended_one_month_ago">ମାସେ ଆଗରୁ ସରିଲା</string>
+    <string name="ended_two_months_ago">ଦୁଇ ମାସ ଆଗରୁ ସରିଲା</string>
+    <string name="ended_three_months_ago">ତିନି ମାସ ଆଗରୁ ସରିଲା</string>
+    <string name="ended_six_months_ago">ଛଅ ମାସ ଆଗରୁ ସରିଲା</string>
+    <string name="ended_one_year_ago">ଵର୍ଷେ ଆଗରୁ ସରିଲା</string>
+    <string name="tasks_wo_dates_hide">ଲୁଚାଅ</string>
+    <!-- Preference frame: Calendars and Task Lists -->
+    <string name="task_source_opentasks">OpenTasks (dmfs GmbH ଦ୍ୱାରା)</string>
+    <string name="task_source_samsung">Samsung Calendar</string>
+    <!-- Preference frame: Other -->
+    <string name="device_default">ଡିଭାଇସ୍ ଡିଫଲ୍ଟ</string>
+    <string name="other_prefs_title">ଅନ୍ୟ ସେଟିଂ</string>
+    <string name="appearance_prefs">ରୂପ</string>
+    <string name="appearance_time_format_title">ସମୟ ଫର୍ମାଟ୍</string>
+    <string name="appearance_date_format_auto">ସ୍ୱୟଂଚାଳିତ</string>
+    <string name="appearance_date_format_24">17:00</string>
+    <string name="appearance_date_format_12">5:00 pm</string>
+    <!-- Preference frame: Feedback and Backup -->
+    <string name="feedback_prefs">ମତାମତ ଏବଂ ବ୍ୟାକଅପ୍</string>
+    <string name="feedback_github_title">GitHubରେ ୱିଜେଟ୍ ପରିଦର୍ଶନ କରନ୍ତୁ</string>
+    <string name="feedback_play_store_title">Google Play Storeରେ ୱିଜେଟ୍ ପରିଦର୍ଶନ କରନ୍ତୁ</string>
+</resources>

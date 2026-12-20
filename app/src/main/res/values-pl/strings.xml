@@ -42,7 +42,8 @@
     <string name="app_description_4000_chars_max_part05">Wybieraj tylko te kalendarze i listy zadań, które chcesz widzieć na pulpicie.</string>
     <string name="app_description_4000_chars_max_part06">Tworzenie wielu widżetów. Każdy z nich ma własne ustawienia,
         w tym układy, kolory, filtry, wybrane kalendarze i listy zadań.</string>
-    <string name="app_description_4000_chars_max_part07">Dostosuj kolory tła i przezroczystości dla różnych części widżetu.</string>
+    <string name="app_description_4000_chars_max_part07">Dostosuj kolory i przezroczystość różnych części widżetu,
+        ich tekstów i tła.</string>
     <string name="app_description_4000_chars_max_part08">Przewijaj wydarzenia na liście. Użyj przycisku \"Dzisiaj\", aby powrócić do wydarzeń bieżących.</string>
     <string name="app_description_4000_chars_max_part09">Dostosuj rozmiar tekstu widżetu.</string>
     <string name="app_description_4000_chars_max_part10">W pełni skalowalny widżet z alternatywnymi układami.</string>
@@ -86,6 +87,7 @@
     <string name="entry_date_format">Format daty</string>
     <string name="multiline_details_title">Szczegóły w kilku wierszach</string>
     <string name="multiline_details_desc">Rozdziel czas i miejsce wydarzenia na kilka wierszy</string>
+    <string name="last_entry_title">Koniec listy wpisów po liście wydarzeń</string>
     <!-- Date format preference -->
     <string name="simple_options">Przykładowe opcje</string>
     <string name="date_format_default_weekday">Domyślny, z dniem tygodnia</string>
@@ -106,6 +108,15 @@
     <!-- Preference frame: Colors -->
     <string name="colors_prefs_desc">Kolory i przezroczystości tekstów i tła</string>
     <string name="appearance_group_color_title">Kolory</string>
+    <string name="colors_light">Kolory dla jasnego motywu</string>
+    <string name="colors_dark">Kolory dla ciemnego motywu</string>
+    <string name="text_color_source">Jak zdefiniowano kolor tekstu</string>
+    <string name="text_color_source_auto">Automatyczne cieniowanie tekstu</string>
+    <string name="text_color_source_auto_desc">Cieniowanie tekstu (białe, jasne, ciemne lub czarne) jest ustawiane automatycznie na podstawie koloru tła</string>
+    <string name="text_color_source_shading">Ręczne cieniowanie tekstu</string>
+    <string name="text_color_source_shading_desc">Cieniowanie tekstu powinno być ustawione dla każdej części widżetu</string>
+    <string name="text_color_source_color">Niestandardowe kolory tekstu</string>
+    <string name="text_color_source_color_desc">Kolor tekstu powinien być ustawiony dla każdej części widżetu</string>
     <string name="appearance_background_color_title">Kolor tła</string>
     <string name="appearance_background_color_desc">Dostosuj kolor tła</string>
     <string name="appearance_past_events_background_color_title">Kolor tła zakończonych wydarzeń</string>
@@ -113,12 +124,15 @@
     <string name="todays_events_background_color_title">Kolor tła</string>
     <string name="todays_events_background_color_desc">Zmień kolor tła dzisiejszych wydarzeń</string>
     <string name="appearance_header_theme_title">Kolor nagłówka</string>
+    <string name="widget_header_text_color">Kolor tekstu nagłówka</string>
     <string name="appearance_header_theme_desc">Wyświetlaj nagłówek widżetu w ciemnym lub jasnym odcieniu</string>
     <string name="widget_header_background_color_desc">Zmień kolor nagłówka (domyślny: przezroczysty)</string>
     <string name="widget_header_background_color_title">Kolor tła nagłówka</string>
     <string name="day_header_theme_title">Kolor tytułu nagłówka dnia</string>
     <string name="day_header_theme_desc">Pokaż tytuł nagłówka dnia w odcieniu ciemnym lub jasnym</string>
+    <string name="day_header_text_color">Kolor tekstu nagłówka dni</string>
     <string name="appearance_entries_theme_title">Kolor wydarzenia</string>
+    <string name="event_text_color">Kolor tekstu wydarzenia</string>
     <string name="appearance_entries_theme_desc">Wyświetlaj tekst wydarzenia w ciemnym lub jasnym odcieniu</string>
     <string name="appearance_theme_black">Biały</string>
     <string name="appearance_theme_dark">Jasny</string>
@@ -173,6 +187,9 @@
     <string name="pref_hide_based_on_keywords_title">Ukryj gdy zawiera określone słowa kluczowe w tytule</string>
     <string name="show_only_closest_instance_of_recurring_event">Wyświetl tylko najbliższe wystąpienia wydarzenia cyklicznego</string>
     <string name="hide_duplicates">Ukryj powtarzające się wydarzenia</string>
+    <string name="all_day_events_placement_title">Umiejscowienie wydarzeń całodniowych</string>
+    <string name="all_day_events_placement_top_of_the_days_events">Na górze wydarzeń</string>
+    <string name="all_day_events_placement_bottom_of_the_days_events">Na dole wydarzeń</string>
     <string name="task_scheduling_title">Harmonogram zadań</string>
     <string name="task_scheduling_date_due">Wyświetl zadania pod datą zakończenia</string>
     <string name="task_scheduling_date_started">Wyświetl zadania pod datą rozpoczęcia</string>
@@ -198,6 +215,10 @@
     <string name="appearance_text_size_title">Rozmiar tekstu</string>
     <string name="appearance_text_size_desc">Dostosuj rozmiar tekstu</string>
     <string name="appearance_text_size_very_small">Bardzo mały</string>
+    <string name="different_colors_for_dark_title">Różne kolory dla ciemnego motywu systemu Android</string>
+    <string name="different_colors_for_dark_off_desc">Kolory są takie same</string>
+    <string name="different_colors_for_dark_on_desc">Włącz/wyłącz ciemny motyw Android, aby ustawić kolory
+        odpowiednio dla motywu Ciemny/Jasny.</string>
     <string name="appearance_text_size_small">Mały</string>
     <string name="appearance_text_size_medium">Średni</string>
     <string name="appearance_text_size_large">Duży</string>

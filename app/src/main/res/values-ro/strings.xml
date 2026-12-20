@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Agenda de sarcini</string>
+    <string name="widget_name">Agendă de activități</string>
     <string name="widget_instance_name">Nume widget</string>
     <string name="yesterday">Ieri</string>
     <string name="today">Astazi</string>
@@ -18,9 +19,15 @@
     <string name="grant_permissions">Acordă permisiuni</string>
     <string name="grant_permissions_verbose">Widgetul necesită permisiunea de a accesa calendare și sarcini.\n
         Apasă aici pentru a acorda permisiuni.</string>
+    <string name="dont_ask_for_permissions">Nu mai cere permisiuni</string>
     <string name="past_header">Evenimente trecute și scadente</string>
     <string name="end_of_list_header">Alte evenimente</string>
+    <string name="permissions_justification">Bine ați venit la Agenda Todo, acces ușor la calendarele și sarcinile dvs.\n\n
+        Pentru a beneficia la maximum de acest widget, trebuie să îi acordați drepturi de acces la calendare și sarcini.</string>
+    <string name="no_widgets_found">Vă rugăm mai întâi să adăugaţi widget-ul \"Todo Agenda\" de pe ecranul de pornire </string>
+    <string name="select_a_widget_to_configure">Selectați un widget pentru configurare</string>
     <string name="close">Închide</string>
+    <string name="go_to_home_screen">Reveniți la Ecranul principal</string>
     <string name="loading_with_dots">Se încarcă ...</string>
     <string name="widget_header">Antet widget</string>
     <string name="day_header">Antet zi</string>
@@ -28,10 +35,43 @@
     <string name="todays_events">Evenimentele zilei</string>
     <string name="future_events">Evenimente viitoare</string>
     <string name="not_found">Nu a fost găsit</string>
+    <string name="app_description_80_chars_max">Widget-uri pe ecranul principal care afișează evenimente din calendarele selectate și listele de sarcini</string>
+    <string name="app_description_4000_chars_max_part01">Todo Agenda sunt widget-urile de pe ecranul de pornire pentru dispozitivul dvs. Android.
+        Fiecare widget are propriile setări şi afişează lista configurată a evenimentelor din calendar şi a sarcinilor
+        astfel încât să puteţi avea cu uşurinţă o privire de ansamblu asupra programărilor curente și viitoare.</string>
     <!-- Descriptions for app markets -->
     <string name="app_description_4000_chars_max_part02">Funcții</string>
     <string name="app_description_4000_chars_max_part15">Fără publicitate. Gratuit și Open Source.</string>
+    <string name="app_description_4000_chars_max_part03">Afişează evenimente din calendarele şi listele de activităţi
+        pentru perioadele selectate în trecut şi în viitor.</string>
+    <string name="app_description_4000_chars_max_part04">Se actualizează automat când adăugați/ștergeți/modificați un eveniment.
+        Sau puteți actualiza lista instant.</string>
+    <string name="app_description_4000_chars_max_part05">Selectaţi numai calendarele şi listele de activităţi
+        pe care doriţi să le vedeți în widget.</string>
+    <string name="app_description_4000_chars_max_part07">Personalizați culorile și transparența diferitelor componente ale widgetului,
+        ale textelor și fundalurilor lor.</string>
+    <string name="app_description_4000_chars_max_part08">Derulați prin lista de evenimente.
+        Utilizați butonul \"Mergeți astăzi\" pentru a reveni instantaneu la ziua de azi.</string>
+    <string name="app_description_4000_chars_max_part10">Widget complet redimensionabil cu aspecte alternative.</string>
+    <string name="app_description_4000_chars_max_part11">Indicatori pentru alerte și evenimente recurente.</string>
+    <string name="app_description_4000_chars_max_part12">Blochează fusul orar atunci când călătorești în zone de timp diferite.</string>
+    <string name="app_description_4000_chars_max_part13">Oprește antetul widget-ului, antetul zilei, pictogramele evenimentului, Zilele
+        etc. și vezi doar ce ai nevoie.</string>
     <string name="app_description_4000_chars_max_part16">Ascunde evenimentele duplicate.</string>
+    <string name="app_description_4000_chars_max_part17">Copie de rezervă și restaurare setări,
+        clonare widget-uri pe dispozitive identice sau diferite.</string>
+    <string name="app_description_4000_chars_max_part14">Android 7+ suportat. Suportă tabletele Android.</string>
+    <string name="compact_layout_title">Aspect compact</string>
+    <string name="compact_layout_off_desc">Spaţiu normal între piesele widget-ului</string>
+    <string name="compact_layout_on_desc">Spațiu minim între părți widget, margini subțiri</string>
+    <string name="layout_prefs_desc">Plasează, afișează și ascunde componentele widget-ului</string>
+    <string name="layout_prefs_title">Aspect</string>
+    <string name="widget_header_layout">Aspect antet widget</string>
+    <string name="pref_event_entry_layout_title">Aspect intrare eveniment</string>
+    <string name="default_multiline_layout">Afișează timpul sub titlu</string>
+    <string name="widget_header_date_format">Formatul datei din antetului widget-ului</string>
+    <string name="default_value">Implicit</string>
+    <string name="single_line_layout">Totul pe un rând</string>
     <!-- Preference frame: Layout -->
     <string name="two_rows_layout">Aspect pe două rânduri</string>
     <string name="hidden">Ascuns</string>
@@ -40,30 +80,85 @@
     <string name="appearance_day_header_alignment_left">Stanga</string>
     <string name="appearance_day_header_alignment_center">Centrat</string>
     <string name="appearance_day_header_alignment_right">Dreapta</string>
+    <string name="horizontalLineBelowDayHeader">Linie orizontală sub antetul zilei</string>
     <string name="appearance_multiline_title_title">Titlu multiline</string>
     <string name="appearance_multiline_title_desc">Titlu eveniment pe mai multe linii</string>
     <string name="appearance_show_days_without_events_title">Arată zile fără evenimente</string>
     <string name="appearance_show_days_without_events_desc">Arată anteturile zilelor, fără evenimente</string>
+    <string name="appearance_show_day_headers_title">Arată antetele zilei</string>
+    <string name="appearance_show_day_headers_desc">Nu afișa antetul zilelor</string>
+    <string name="day_header_date_format">Formatul datei din antetului widget-ului</string>
+    <string name="show_past_events_under_one_header_title">Antet pentru evenimente depășit/de rezolvat</string>
+    <string name="show_past_events_under_one_header_desc">Arată toate evenimentele trecute/de realizat sub un antet \"trecut şi de realizat\"</string>
+    <string name="show_event_icon_title">Arată pictograma evenimentului</string>
+    <string name="show_event_icon_desc">Arată bara de culori pentru Calendar / Sarcini pentru eveniment</string>
+    <string name="entry_date_format">Formatul datei intrării</string>
+    <string name="maxlines_title_title">Numărul maxim de linii dintr-un titlu</string>
+    <string name="maxlines_details_title">Numărul maxim de linii în detalii</string>
+    <string name="multiline_details_title">Detalii pe mai multe linii</string>
+    <string name="multiline_details_desc">Afișează timpul și locația evenimentului pe mai multe linii</string>
+    <string name="simple_options">Opțiuni simple</string>
+    <string name="date_format_default_weekday">Implicit cu zilele săptămânii</string>
+    <string name="date_format_default_ytt">Implicit cu Ieri, Astăzi și mâine</string>
+    <string name="date_format_default_days">Implicit cu numărul de zile până la eveniment</string>
+    <string name="appearance_abbreviate_dates_title">Abreviați datele cu zilele săptămânii</string>
+    <string name="appearance_abbreviate_dates_desc">Utilizați formatul de trei litere pentru date</string>
+    <string name="date_format_number_of_days_to_event">Numărul de zile până la eveniment</string>
+    <string name="date_format_day_in_month">Zi în lună</string>
+    <string name="date_format_month_day">Zi Lună</string>
+    <string name="date_format_week_in_year">Săptămâna în an</string>
+    <string name="pattern_example">Exemplu model</string>
+    <string name="custom_pattern">Model personalizat</string>
+    <string name="sample_date">Data eșantionării (în format yyy-MM-dd)</string>
+    <string name="result_formatted_date">Rezultat, dată formatată</string>
+    <string name="N_days_ago">%d zile în urmă</string>
+    <string name="in_N_days">în %d zile</string>
     <!-- Date format preference -->
     <!-- Preference frame: Colors -->
     <string name="appearance_group_color_title">Culori</string>
+    <string name="colors_light">Culori pentru tema luminoasă</string>
+    <string name="colors_dark">Culori pentru tema întunecată</string>
+    <string name="text_color_source">Cum este definită culoarea textului</string>
+    <string name="text_color_source_auto">Umbrare automată a textului</string>
+    <string name="text_color_source_auto_desc">Umbra textului (Alb, Luminos, Întunecat sau Negru) este setată automat pe baza culorii de fundal</string>
+    <string name="text_color_source_shading">Umbrare manuală a textului</string>
+    <string name="text_color_source_shading_desc">Umbrarea textului trebuie setată pentru fiecare parte a widget-ului</string>
+    <string name="text_color_source_color">Culori text personalizate</string>
+    <string name="text_color_source_color_desc">Culoarea textului trebuie setată pentru fiecare parte a widget-ului</string>
+    <string name="text_shadow_title">Umbra textului</string>
+    <string name="text_shadow_no_shadow">Fără umbră</string>
+    <string name="text_shadow_dark">Umbră întunecată</string>
+    <string name="text_shadow_light">Umbră luminoasă</string>
     <string name="appearance_background_color_title">Culoare fundal</string>
     <string name="appearance_background_color_desc">Ajustare culori fundal</string>
     <string name="appearance_past_events_background_color_title">Culoarea de fundal a evenimentelor trecute</string>
+    <string name="appearance_past_events_background_color_desc">Ajustează culoarea de fundal a evenimentelor trecute</string>
+    <string name="todays_events_background_color_title">Culoare fundal evenimente de astăzi</string>
+    <string name="todays_events_background_color_desc">Reglaţi culoarea de fundal a evenimentelor de azi</string>
     <string name="appearance_header_theme_title">Umbrire antet header</string>
+    <string name="widget_header_text_color">Culoarea textului antetului widget-ului</string>
     <string name="appearance_header_theme_desc">Afisare antet widget cu umbra sau luminos</string>
+    <string name="widget_header_background_color_desc">Reglaţi culoarea antetului widget-ului. Implicit transparent</string>
+    <string name="widget_header_background_color_title">Culoarea de fundal pentru antetul widget-ului</string>
+    <string name="day_header_theme_title">Umbrire text în antetul zilei</string>
+    <string name="day_header_theme_desc">Arată textul din antetul zilei în umbră deschisă sau întunecată</string>
+    <string name="day_header_text_color">Culoarea textului antetului zilei</string>
     <string name="appearance_entries_theme_title">Umbrire eveniment</string>
+    <string name="event_text_color">Culoarea textului evenimentului</string>
     <string name="appearance_entries_theme_desc">Afisare text eveniment cu umbra sau intunecat</string>
     <string name="appearance_theme_black">Alb</string>
     <string name="appearance_theme_dark">Luminos</string>
     <string name="appearance_theme_light">Intunecat</string>
     <string name="appearance_theme_white">Negru</string>
+    <string name="event_details_prefs">Detalii eveniment</string>
     <!-- Preference frame: Event details -->
     <string name="event_details_prefs_desc">Configurarea detalii pentru un eveniment</string>
     <string name="event_details_show_end_time_title">Sfarsit timp</string>
     <string name="event_details_show_end_time_desc">Afisare eveniment la terminarea duratei</string>
-    <string name="event_details_show_location_title">Arata locatia</string>
+    <string name="event_details_show_location_title">Locaţie</string>
     <string name="event_details_show_location_desc">Afisare sau ascundere locatie eveniment</string>
+    <string name="show_description_title">Descriere</string>
+    <string name="show_description_desc">Arată sau ascunde descrierea evenimentului</string>
     <string name="event_details_fill_all_day_events_title">Completati toate evenimentele de zi</string>
     <string name="event_details_fill_all_day_events_desc">Arată o intrare pentru fiecare zi a unui eveniment toata ziua</string>
     <string name="event_details_indicators">Indicatori</string>
@@ -71,10 +166,17 @@
     <string name="event_details_indicate_alert_title">Alarme</string>
     <string name="event_details_indicate_recurring_desc">Arata indicator pentru evenimente recurente</string>
     <string name="event_details_indicate_recurring_title">Evenimente recurente</string>
+    <string name="event_filters_prefs">Filtre eveniment</string>
+    <string name="event_filters_prefs_desc">Ce evenimente actuale, viitoare și anterioare să fie afișate</string>
+    <string name="all_events">Toate evenimentele</string>
+    <string name="current_and_future_events">Evenimente actuale și viitoare</string>
+    <string name="past_events">Evenimente trecute</string>
     <!-- Preference frame: Event filters -->
     <string name="event_details_event_range_title">Interval de zile</string>
     <string name="event_details_event_range_desc">Configurare numar de evenimente afisate</string>
-    <string name="event_range_one_day">Odata pe zi</string>
+    <string name="event_range_today">Astazi</string>
+    <string name="event_range_today_and_tomorrow">Astăzi și mâine</string>
+    <string name="event_range_one_day">24 ore</string>
     <string name="event_range_one_week">Odata pe saptamana</string>
     <string name="event_range_two_weeks">Doua saptamani</string>
     <string name="event_range_one_month">O luna</string>
@@ -82,19 +184,60 @@
     <string name="event_range_three_months">Trei luni</string>
     <string name="event_range_six_months">Sase luni</string>
     <string name="event_range_one_year">Un an</string>
+    <string name="show_past_events_with_default_color_title">Arată toate evenimentele trecute care au culoarea implicită</string>
+    <string name="this_option_is_turned_off">(dezactivat)</string>
+    <string name="pref_events_ended_title">Arată evenimentele trecute</string>
     <string name="ended_one_hour_ago">Încheiat acum o oră</string>
     <string name="ended_two_hours_ago">Încheiat acum două ore</string>
     <string name="ended_four_hours_ago">Încheiat acum patru ore</string>
     <string name="ended_today">Încheiat astăzi</string>
+    <string name="ended_yesterday">Terminat ieri</string>
+    <string name="ended_one_week_ago">S-a terminat acum o săptămână</string>
+    <string name="ended_two_weeks_ago">S-a terminat acum două săptămâni</string>
+    <string name="ended_one_month_ago">S-a încheiat cu o lună în urmă</string>
+    <string name="ended_two_months_ago">S-a terminat acum două luni</string>
+    <string name="ended_three_months_ago">Terminat acum trei luni</string>
+    <string name="ended_six_months_ago">Sfârșit acum șase luni</string>
+    <string name="ended_one_year_ago">Terminat acum un an</string>
+    <string name="pref_hide_based_on_keywords_title">Ascunde  în funcție de cuvintele cheie dintr-un titlu</string>
+    <string name="pref_show_based_on_keywords_title">Afișează în funcție de cuvintele-cheie dintr-un titlu</string>
+    <string name="show_only_closest_instance_of_recurring_event">Afișați doar cea mai apropiată apariție a unui eveniment recurent</string>
+    <string name="hide_duplicates">Ascunde duplicate</string>
+    <string name="all_day_events_placement_title">Poziționarea evenimentelor de o zi întreagă</string>
+    <string name="all_day_events_placement_top_of_the_days_events">La începutul evenimentului zilei</string>
+    <string name="all_day_events_placement_bottom_of_the_days_events">La sfârșitul evenimentului zilei</string>
+    <string name="task_scheduling_title">Programarea sarcinilor</string>
+    <string name="task_scheduling_date_due">Arată sarcinile în data scadentă</string>
+    <string name="task_scheduling_date_started">Arată sarcinile sub data începerii</string>
+    <string name="tasks_wo_dates_title">Sarcini fără începere și date scadente</string>
+    <string name="tasks_wo_dates_end_of_list">Arată la sfârşitul listei eveniment întreg</string>
+    <string name="tasks_wo_dates_end_of_today">Arată la sfârșitul zilei de azi</string>
+    <string name="tasks_wo_dates_hide">Ascunde</string>
+    <string name="filter_mode">Filtre depanator</string>
+    <string name="filter_mode_normal">Filtrare normală</string>
+    <string name="filter_mode_debug">Filtrare depanare</string>
+    <string name="filter_mode_no_filtering">Ignorați toate filtrele (dezactivați-le)</string>
     <!-- Preference frame: Calendars and Task Lists -->
     <string name="calendars_prefs">Calendare</string>
     <string name="calendars_prefs_desc">Selectati calendarele pentru a afisare</string>
+    <string name="task_source_opentasks">OpenTasks (prin dmfs GmbH)</string>
+    <string name="task_source_samsung">Calendar Samsung</string>
+    <string name="device_default">Dispozitiv implicit</string>
+    <string name="other_prefs_desc">Formatul datei, orei, mărimii etc.</string>
+    <string name="other_prefs_title">Alte setări</string>
     <!-- Preference frame: Other -->
     <string name="appearance_prefs">Aparitie</string>
     <string name="appearance_prefs_desc">Ajustare aspect de widget</string>
+    <string name="appearance_date_format_desc">Afisare data in format 24 ore sau am/pm</string>
+    <string name="appearance_time_format_title">Format oră</string>
     <string name="appearance_text_size_title">Dimensiune text</string>
     <string name="appearance_text_size_desc">Ajustare dimensiune text</string>
     <string name="appearance_text_size_very_small">Foarte mic</string>
+    <string name="different_colors_for_dark_title">Culori diferite pentru tema întunecată a sistemului Android</string>
+    <string name="different_colors_for_dark_off_desc">Culorile sunt aceleași</string>
+    <string name="different_colors_for_dark_on_desc">Porniți tematica întunecată a sistemului Android pornit/oprit pentru a seta culorile
+        pentru tema întunecat/lumină în mod corespunzător.</string>
+    <string name="colors_prefs_desc">Culori și opacitatea textelor și a fundalurilor</string>
     <string name="appearance_text_size_small">Mic</string>
     <string name="appearance_text_size_medium">Mediu</string>
     <string name="appearance_text_size_large">Mare</string>
@@ -102,10 +245,27 @@
     <string name="appearance_date_format_auto">Automat</string>
     <string name="appearance_date_format_24">17:00</string>
     <string name="appearance_date_format_12">5:00 pm</string>
+    <string name="lock_time_zone_off_desc">Deblocat, zona curentă: %s</string>
+    <string name="lock_time_zone_on_desc">Blocat la %s</string>
+    <string name="lock_time_zone_title">Blocare fus orar</string>
+    <string name="snapshot_mode">Listă de blocare a evenimentelor (mod Snapshot)</string>
+    <string name="snapshot_mode_live_data">Date live din surse reale</string>
+    <string name="snapshot_mode_time">Instantaneu așa cum a fost văzut la momentul respectiv, când a fost făcut: %s</string>
+    <string name="snapshot_mode_now">Instantaneu stocat afișat la ora curentă (luat la %s)</string>
+    <string name="refresh_period_minutes_desc">Împrospătează automat widget-ul la fiecare %d minute</string>
+    <string name="feedback_prefs">Feedback și backup</string>
+    <string name="feedback_prefs_desc">Ia legătura cu noi, salvează și restaurează setările</string>
     <!-- Preference frame: Feedback and Backup -->
     <string name="feedback_github_desc">Furnizarea de feedback-ul pe pagina proiectului</string>
     <string name="feedback_github_title">Vizitați widget pe Github</string>
     <string name="feedback_play_store_desc">Evaluare si comentariu pe Google Play Store</string>
     <string name="feedback_play_store_title">Vizitati widget pe Google Play Store</string>
     <string name="refresh_desc">Reîncarcă</string>
+    <string name="share_events_for_debugging_desc">Creați un raport pentru a ajuta dezvoltatorii să rezolve problemele legate de depanare.
+        Înainte de a partaja, vă rugăm filtrați evenimente pentru a vă proteja confidențialitatea, dar totuși să problema să fie demonstrată</string>
+    <string name="share_events_for_debugging_title">Distribuie evenimentele și setările pentru depanare</string>
+    <string name="backup_settings_title">Setări copiere de rezervă</string>
+    <string name="backup_settings_desc">La fel ca \"Distribuiți evenimentele pentru depanare\", dar nu conține evenimente</string>
+    <string name="restore_settings_title">Restaurează setările dintr-o copie de rezervă</string>
+    <string name="restore_settings_desc">Setările fiecărui widget ToDo Agenda trebuie restaurate separat</string>
 </resources>

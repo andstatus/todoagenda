@@ -69,6 +69,9 @@
     <string name="compact_layout_title">Compacte indeling</string>
     <string name="compact_layout_off_desc">Normale ruimte tussen widgetonderdelen</string>
     <string name="compact_layout_on_desc">Minimale ruimte tussen widgetonderdelen, dunne randen</string>
+    <string name="scrollable_layout_title">Schuifbare lay-out</string>
+    <string name="scrollable_layout_off_desc">De lijst met gebeurtenissen is niet schuifbaar</string>
+    <string name="scrollable_layout_on_desc">Schuiven door de lijst met gebeurtenissen toestaan</string>
     <string name="layout_prefs_desc">Plaatsen, weergeven en verbergen widget-elementen</string>
     <string name="layout_prefs_title">Indeling</string>
     <string name="widget_header_layout">Widget koptekst indeling</string>

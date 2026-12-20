@@ -18,6 +18,7 @@
     <string name="no_title">(Başlık yok)</string>
     <string name="grant_permissions">Verilen izinler</string>
     <string name="grant_permissions_verbose">Widget, takvimleri okumak için izin gerektirir.\nİzin vermek için buraya dokunun.</string>
+    <string name="dont_ask_for_permissions">Daha fazla izin istemeyiniz. </string>
     <string name="past_header">Geçmiş ve son olaylar</string>
     <string name="end_of_list_header">Diğer etkinlikler</string>
     <string name="permissions_justification">Takviminize ve işlerinize kolay erişim olan Todo Andaç\'ına hoş geldiniz.\n\nTuş\'tan en iyi şekilde yararlanmak için, takviminize ve işlerinize erişmesine izin vermeniz gerekir.</string>
@@ -30,20 +31,50 @@
     <string name="day_header">Gün başlığı</string>
     <string name="event_entry">Olay girişi</string>
     <string name="todays_events">Bugünün etkinlikleri</string>
+    <string name="ongoing_events">Devam eden etkinlikler
+</string>
     <string name="future_events">Gelecekteki etkinlikler.</string>
     <string name="not_found">Bulunamadı</string>
+    <string name="day">gün</string>
+    <string name="app_description_80_chars_max">Seçilen takvimler ve görev listelerinden etkinlikleri görüntüleyen ana ekran araç\'ları</string>
+    <string name="app_description_4000_chars_max_part01">Todo Agenda, Android cihazınız için ana ekran araç\'larıdır.
+         Her araç\'ın kendi ayarları vardır ve yapılandırılmış takvim etkinlikleri ve görevleri listesini görüntüler
+         böylece vadesi gelmiş, mevcut ve yaklaşan randevularınıza kolayca göz atabilirsiniz.</string>
     <!-- Descriptions for app markets -->
     <string name="app_description_4000_chars_max_part02">Özellikler</string>
+    <string name="app_description_4000_chars_max_part15">Reklam yok. Ücretsiz ve Açık Kaynak.</string>
+    <string name="app_description_4000_chars_max_part03">Takvimlerinizden ve görev listelerinizden etkinlikleri görüntüler
+         geçmişte ve gelecekte seçilen dönemler için.</string>
     <string name="app_description_4000_chars_max_part04">Bir etkinlik eklediğinizde /sildiğinizde/değiştirdiğinizde kendiliğinden güncellenir. Ya da listeyi anında güncelleyebilirsiniz.</string>
-    <string name="app_description_4000_chars_max_part09">Widget\'ın metin boyutunu özelleştirin.</string>
+    <string name="app_description_4000_chars_max_part05">Yalnızca takvimleri ve görev listelerini seçin
+       Araç\'ta görmek istediğiniz</string>
+    <string name="app_description_4000_chars_max_part06">Gerekirse, birkaç araç oluşturun. Her araç\'ın kendi ayarları vardır,
+         düzenler, renkler, filtreler, seçili takvimler ve görev listeleri dahil.</string>
+    <string name="app_description_4000_chars_max_part07">Farklı araç parçalarının renklerini ve şeffaflığını özelleştirin,
+          metinleri ve geçmişleri.</string>
+    <string name="app_description_4000_chars_max_part08">Etkinlikler listesinde gezinin.
+         Bugüne anında dönmek için \"Bugüne Git\" düğmesini kullanın.</string>
+    <string name="app_description_4000_chars_max_part09">Widget\'ın yazı boyutunu ve düğmelerini özelleştirin.
+</string>
+    <string name="app_description_4000_chars_max_part10">Alternatif düzenler ile tamamen yeniden boyutlandırılabilir tuş.</string>
     <string name="app_description_4000_chars_max_part11">Uyarılar ve yineleyen etkinlikler için göstergeler.</string>
     <string name="app_description_4000_chars_max_part12">Değişik zaman dilimlerine giderken saat dilimini kilitleyin.</string>
+    <string name="app_description_4000_chars_max_part13">Araç başlığını, Gün başlıklarını, etkinlik simgelerini, Bugünden itibaren günleri,
+         vb. ve yalnızca ihtiyacınız olanı görün.</string>
+    <string name="app_description_4000_chars_max_part16">Yinelenen etkinlikleri gizle.</string>
+    <string name="app_description_4000_chars_max_part17">Yedekleme ve geri yükleme ayarları,
+         aynı veya farklı cihazlarda araç\'ları klonlama.</string>
+    <string name="app_description_4000_chars_max_part14">Android 7+ sürüm üstü desteklenir. Android tabletleri destekler.</string>
+    <string name="compact_layout_title">Sıkışık düzen</string>
+    <string name="compact_layout_off_desc">Araç kısımları arasındaki normal boşluk</string>
+    <string name="compact_layout_on_desc">Araç parçaları arasında minimum boşluk, ince kenarlıklar</string>
     <!-- Preference frame: Layout -->
     <string name="layout_prefs_desc">Tuş öğelerini yerleştirin, gösterin ve gizleyin</string>
     <string name="layout_prefs_title">Katman</string>
     <string name="widget_header_layout">Tuş başlık katmanı</string>
     <string name="pref_event_entry_layout_title">Etkinlik giriş planı</string>
     <string name="default_multiline_layout">Zaman alt başlığı</string>
+    <string name="widget_header_date_format">Araç başlık tarih formatı</string>
     <string name="default_value">Varsayılan</string>
     <string name="single_line_layout">Tümü bir sırada</string>
     <string name="two_rows_layout">İki satır katmanı</string>
@@ -53,20 +84,51 @@
     <string name="appearance_day_header_alignment_left">Sol</string>
     <string name="appearance_day_header_alignment_center">Orta</string>
     <string name="appearance_day_header_alignment_right">Sağ</string>
+    <string name="horizontalLineBelowDayHeader">Gün başlığının altındaki yatay çizgi</string>
     <string name="appearance_multiline_title_title">Çok satırlı başlık</string>
     <string name="appearance_multiline_title_desc">Birden çok satıra yayılan etkinlik başlığı</string>
     <string name="appearance_show_days_without_events_title">Günleri etkinlik olmadan göster</string>
     <string name="appearance_show_days_without_events_desc">Etkinlik olmayan günler için gün başlıklarını göster</string>
     <string name="appearance_show_day_headers_title">Gün başlıklarını göster</string>
     <string name="appearance_show_day_headers_desc">Gün başlıklarını hiçbir şekilde gösterme</string>
+    <string name="day_header_date_format">Gün başlığı tarih formatı</string>
     <string name="show_past_events_under_one_header_title">Geçmiş/son olaylar için üstbilgi</string>
     <string name="show_past_events_under_one_header_desc">Tüm geçmiş/son olayları tek bir \"Geçmiş ve Son Olaylar\" başlığı altında göster</string>
     <string name="show_event_icon_title">Etkinlik simgesini göster</string>
     <string name="show_event_icon_desc">Etkinlik için Takvim renk çubuğunu/İş simgesini göster</string>
+    <string name="entry_date_format">Giriş tarihi formatı</string>
+    <string name="maxlines_title_title">Bir başlıktaki maksimum satır sayısı</string>
+    <string name="multiline_details_title">Çok satırlı detaylar</string>
+    <string name="multiline_details_desc">Etkinlik zamanını ve yerini birden çok satıra yayın</string>
+    <string name="simple_options">Basit seçenekler</string>
+    <string name="date_format_default_weekday">Hafta içi ile varsayılan</string>
+    <string name="date_format_default_ytt">Dün, Bugün ve Yarın ile Varsayılan</string>
+    <string name="date_format_default_days">Etkinliğe kalan gün sayısı ile varsayılan</string>
+    <string name="appearance_abbreviate_dates_title">Tarihleri Hafta içi ile kısaltın</string>
+    <string name="appearance_abbreviate_dates_desc">Tarihler için üç harfli biçimi kullanın</string>
+    <string name="date_format_number_of_days_to_event">Etkinliğe kalan gün sayısı</string>
+    <string name="date_format_day_in_month">Ay içinde gün</string>
+    <string name="date_format_month_day">Ay-Gün</string>
+    <string name="date_format_week_in_year">Yıl içinde hafta</string>
+    <string name="pattern_example">Düzen örneği</string>
+    <string name="custom_pattern">Özel düzen</string>
+    <string name="sample_date">Örnek tarih (yyyy-AA-gg biçiminde)</string>
+    <string name="result_formatted_date">Sonuç, biçimlendirilmiş tarih</string>
+    <string name="N_days_ago">%d gün önce</string>
+    <string name="in_N_days">%d gün içinde</string>
     <!-- Date format preference -->
     <!-- Preference frame: Colors -->
     <string name="colors_prefs_desc">Metinlerin ve arka planların renkleri ve opaklığı</string>
     <string name="appearance_group_color_title">Renkler</string>
+    <string name="colors_light">Aydınlık tema için renkler</string>
+    <string name="colors_dark">Koyu tema için renkler</string>
+    <string name="text_color_source">Metin rengi nasıl tanımlanır?</string>
+    <string name="text_color_source_auto">Otomatik metin gölgelendirme</string>
+    <string name="text_color_source_auto_desc">Metin gölgelendirme (Beyaz, Açık, Koyu veya Siyah), arka plan rengine göre otomatik olarak ayarlanır</string>
+    <string name="text_color_source_shading">Manuel metin gölgelendirme</string>
+    <string name="text_color_source_shading_desc">Araç\'ın her bölümü için metin gölgesi ayarlanmalıdır</string>
+    <string name="text_color_source_color">Özel metin renkleri</string>
+    <string name="text_color_source_color_desc">Araç\'ın her bölümü için metin rengi ayarlanmalıdır</string>
     <string name="appearance_background_color_title">Arkaplan Rengi</string>
     <string name="appearance_background_color_desc">Arkaplan rengini ayarla</string>
     <string name="appearance_past_events_background_color_title">Geçmiş etkinlikler arkaplan rengi</string>
@@ -74,12 +136,15 @@
     <string name="todays_events_background_color_title">Bugünün olayları arka plan rengi</string>
     <string name="todays_events_background_color_desc">Bugünün etkinliklerinin arka plan rengini ayarla</string>
     <string name="appearance_header_theme_title">Widget başlık gölgesi</string>
+    <string name="widget_header_text_color">Araç başlığı metin rengi</string>
     <string name="appearance_header_theme_desc">Widget başlığını koyu veya açık gölgede göster</string>
     <string name="widget_header_background_color_desc">Tuş başlığının rengini ayarla. Varsayılan olarak saydam</string>
     <string name="widget_header_background_color_title">Tuş başlığı arka plan rengi</string>
     <string name="day_header_theme_title">Gün başlığı gölgelendirme</string>
     <string name="day_header_theme_desc">Gün başlığı metnini koyu ya da açık gölgede göster</string>
+    <string name="day_header_text_color">Gün başlığı metin rengi</string>
     <string name="appearance_entries_theme_title">Etkinlik gölgelendirme</string>
+    <string name="event_text_color">Etkinlik metin rengi</string>
     <string name="appearance_entries_theme_desc">Etkinlik metnini koyu veya açık gölgede göster</string>
     <string name="appearance_theme_black">Beyaz</string>
     <string name="appearance_theme_dark">Açık</string>
@@ -124,13 +189,36 @@
     <string name="ended_four_hours_ago">Dört saat önce bitti</string>
     <string name="ended_today">Bugün bitti</string>
     <string name="ended_yesterday">Dün bitti</string>
+    <string name="ended_one_week_ago">Bir hafta önce bitti</string>
+    <string name="ended_two_weeks_ago">İki hafta önce bitti</string>
+    <string name="ended_one_month_ago">Bir ay önce bitti</string>
+    <string name="ended_two_months_ago">İki ay önce bitti</string>
+    <string name="ended_three_months_ago">Üç ay önce bitti</string>
+    <string name="ended_six_months_ago">Altı ay önce bitti</string>
+    <string name="ended_one_year_ago">Bir yıl önce bitti</string>
     <string name="pref_hide_based_on_keywords_title">Başlıkdaki anahtar kelimeleri gizle</string>
     <string name="show_only_closest_instance_of_recurring_event">Tekrarlanan bir etkinliğin sadece en yakın örneğini göster</string>
+    <string name="hide_duplicates">Kopyaları gizle</string>
+    <string name="all_day_events_placement_title">Tüm gün etkinlik yerleşimi</string>
+    <string name="all_day_events_placement_top_of_the_days_events">Günün olaylarının başında</string>
+    <string name="all_day_events_placement_bottom_of_the_days_events">Günün olaylarının sonunda</string>
+    <string name="task_scheduling_title">Görev planlaması</string>
+    <string name="task_scheduling_date_due">Son tarihin altındaki görevleri göster</string>
+    <string name="task_scheduling_date_started">Başlama tarihinin altındaki görevleri göster</string>
+    <string name="tasks_wo_dates_title">Başlangıç ve bitiş tarihleri olmayan görevler</string>
+    <string name="tasks_wo_dates_end_of_list">Tüm etkinlik listesinin sonunda göster</string>
+    <string name="tasks_wo_dates_end_of_today">Bugünün sonunda göster</string>
+    <string name="tasks_wo_dates_hide">Gizle</string>
+    <string name="filter_mode">Filtre sorun gidericisi</string>
+    <string name="filter_mode_normal">Normal filtreleme</string>
+    <string name="filter_mode_debug">Hata ayıklama filtreleme</string>
+    <string name="filter_mode_no_filtering">Tüm filtreleri yoksay (kapat)</string>
     <!-- Preference frame: Calendars and Task Lists -->
     <string name="calendars_prefs">Takvimler</string>
     <string name="calendars_prefs_desc">Görüntülenecek takvimleri seç</string>
     <string name="task_source_opentasks">OpenTasks (dmfs GmbH tarafından)</string>
     <string name="task_source_samsung">Samsung Takvim</string>
+    <string name="device_default">Cihaz varsayılanı</string>
     <!-- Preference frame: Other -->
     <string name="other_prefs_desc">Boyut, tarih ve saat şekli vb.</string>
     <string name="other_prefs_title">Diğer ayarlar</string>
@@ -139,21 +227,41 @@
     <string name="appearance_text_size_title">Metin boyutu</string>
     <string name="appearance_text_size_desc">Metin boyutunu düzenle</string>
     <string name="appearance_text_size_very_small">Çok küçük</string>
+    <string name="different_colors_for_dark_title">Android sistemi için farklı renkler Karanlık tema</string>
+    <string name="different_colors_for_dark_off_desc">Renkler aynıdır</string>
+    <string name="different_colors_for_dark_on_desc">Renkleri ayarlamak için Android sistemi Koyu temasını açın/kapatın
+         Koyu/Açık tema için uygun şekilde.</string>
     <string name="appearance_text_size_small">Küçük</string>
     <string name="appearance_text_size_medium">Orta</string>
     <string name="appearance_text_size_large">Büyük</string>
     <string name="appearance_text_size_very_large">Çok büyük</string>
     <string name="appearance_date_format_desc">Zamanı öö/ös veya 24 saatlik formatta göster</string>
+    <string name="appearance_time_format_title">Zaman Biçimi</string>
     <string name="appearance_date_format_auto">Otomatik</string>
     <string name="appearance_date_format_24">17:00</string>
     <string name="appearance_date_format_12">17:00 ös</string>
     <string name="lock_time_zone_off_desc">Kilit açıldı, geçerli bölge:%s</string>
     <string name="lock_time_zone_on_desc">%s\'de kitlendi</string>
     <string name="lock_time_zone_title">Saat dilimini kilitle</string>
+    <string name="snapshot_mode">Etkinliklerin listesini kilitle (Anlık görüntü modu)</string>
+    <string name="snapshot_mode_live_data">Gerçek kaynaklardan canlı veriler</string>
+    <string name="snapshot_mode_time">Anlık görüntü, çekildiği anda görüldüğü gibi: %s</string>
+    <string name="snapshot_mode_now">Şu anda gösterilen saklanan anlık görüntü (%s\'de alındı)</string>
+    <string name="refresh_period_minutes">Otomatik yenileme süresi, dakika</string>
+    <string name="refresh_period_minutes_desc">Araç\'ı her %d dakikada bir otomatik olarak yenileyin</string>
+    <string name="feedback_prefs">Geri Bildirim ve Yedekleme</string>
+    <string name="feedback_prefs_desc">Bizimle iletişime geçin, ayarları yedekleyin ve geri yükleyin</string>
     <!-- Preference frame: Feedback and Backup -->
     <string name="feedback_github_desc">Proje sayfasında geri bildirim sağlayın</string>
     <string name="feedback_github_title">Github\'da widget\'i ziyaret edin</string>
     <string name="feedback_play_store_desc">Google Play Store\'da yorum yapın ve oylayın</string>
     <string name="feedback_play_store_title">Google Play Store\'da widget\'i ziyaret edin</string>
     <string name="refresh_desc">Yenile</string>
+    <string name="share_events_for_debugging_desc">Geliştiricilerin sorunları gidermelerine yardımcı olacak bir rapor oluşturun.
+         Paylaşmadan önce lütfen gizliliğinizi korumak için olayları filtreleyin, ancak yine de bir sorun gösterimi yapın</string>
+    <string name="share_events_for_debugging_title">Hata ayıklama için etkinlikleri ve ayarları paylaşın</string>
+    <string name="backup_settings_title">Yedekleme ayarları</string>
+    <string name="backup_settings_desc">\"Hata ayıklama için etkinlikleri paylaş\" ile aynı, ancak etkinlik içermiyor</string>
+    <string name="restore_settings_title">Ayarları bir yedekten geri yükleyin</string>
+    <string name="restore_settings_desc">Her Yapılacaklar Gündemi araç\'ının ayarları ayrı ayrı geri yüklenmelidir</string>
 </resources>

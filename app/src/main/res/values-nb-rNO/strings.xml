@@ -12,6 +12,7 @@
     <string name="open_prefs_desc">Åpne innstillingene til Calendar Widget</string>
     <string name="go_to_today">Gå til \'I dag\'</string>
     <string name="add_event_desc">Legg til ny kalenderhendelse</string>
+    <string name="add_task_desc">Legg til ny oppgave</string>
     <string name="indicator_alarm">Indikator dersom handelsen har en påminnelse</string>
     <string name="indicator_recurring">Indikator dersom hendelsen er gjentakende</string>
     <string name="no_title">(Ingen tittel)</string>
@@ -33,6 +34,7 @@
     <string name="todays_events">Dagens hendelser</string>
     <string name="future_events">Kommende hendelser</string>
     <string name="not_found">Ikke funnet</string>
+    <string name="day">Dag</string>
     <!-- Descriptions for app markets -->
     <string name="app_description_80_chars_max">Hjemmeskjermmoduler som viser hendelser fra valgte kalendere og oppgavelister</string>
     <string name="app_description_4000_chars_max_part01">Todo Agenda er hjemmeskjermmoduler til din Android-enhet.
@@ -43,7 +45,8 @@
     <string name="app_description_4000_chars_max_part04">Oppdateres automatisk når du legger til / sletter / endrer på en hendelse. Du kan også oppdatere listen umiddelbart.</string>
     <string name="app_description_4000_chars_max_part05">Begrens det til de kalenderene og oppgavelistene som du vil se i modulen.</string>
     <string name="app_description_4000_chars_max_part06">Lag flere moduler hvis du trenger det. Hver modul har sine egne innstillinger, inkludert oppsett, farger, filtre, valgte kalendere og oppgavelister.</string>
-    <string name="app_description_4000_chars_max_part07">Tilpass bakgrunnsfargen, gjennomsiktigheten og tekstskyggen til forskjellige deler av modulene</string>
+    <string name="app_description_4000_chars_max_part07">Tilpass farger og gjennomsiktighet i forskjellige widget-deler,
+        av deres tekster og bakgrunner.</string>
     <string name="app_description_4000_chars_max_part08">Bla gjennom hendelseslisten, bruk «Gå til \'I dag\'» for å gå umiddelbart tilbake til i dag.</string>
     <string name="app_description_4000_chars_max_part09">Tilpass modulens tekststørrelse.</string>
     <string name="app_description_4000_chars_max_part10">Modulene støtter full størrelsesendring og alternative oppsett.</string>
@@ -53,6 +56,9 @@
     <string name="app_description_4000_chars_max_part16">Skjul duplikathendelser.</string>
     <string name="app_description_4000_chars_max_part17">Tilbakestill og gjenopprett innstillinger, så du kan klone moduler på den samme eller forskjellige enheter.</string>
     <string name="app_description_4000_chars_max_part14">Støtter Android ≥4.0. Støtter Android-nettbrett.</string>
+    <string name="compact_layout_title">Kompakt utforming</string>
+    <string name="compact_layout_off_desc">Vanlig mellomrom mellom widget-deler</string>
+    <string name="compact_layout_on_desc">Minste rom mellom widget deler, tynne kanter</string>
     <!-- Preference frame: Layout -->
     <string name="layout_prefs_desc">Plassér, vis og skjul modulelementer</string>
     <string name="layout_prefs_title">Oppsett</string>
@@ -101,9 +107,19 @@
     <string name="result_formatted_date">Resulterende formattert dato</string>
     <string name="N_days_ago">%d dager siden</string>
     <string name="in_N_days">om %d dager</string>
+    <string name="in_HH_mm">om %1$02dt%2$02dm</string>
     <!-- Preference frame: Colors -->
     <string name="colors_prefs_desc">Fargene og gjennomsiktigheten til tekst og bakgrunner</string>
     <string name="appearance_group_color_title">Farger</string>
+    <string name="colors_light">Farger for Lystema</string>
+    <string name="colors_dark">Farger for mørkt tema</string>
+    <string name="text_color_source">Hvordan tekstfarge er definert</string>
+    <string name="text_color_source_auto">Automatisk tekst-skyggelegging</string>
+    <string name="text_color_source_auto_desc">Tekst som skygges (Hvite, lys, mørk eller svart) vil automatisk bli satt basert på bakgrunnsfarge</string>
+    <string name="text_color_source_shading">Manuell tekstskyggelegging</string>
+    <string name="text_color_source_shading_desc">Tekst som skygges bør angis for hver del av widgetet</string>
+    <string name="text_color_source_color">Egendefinerte tekstfarger</string>
+    <string name="text_color_source_color_desc">Tekstfarge skal angis for hver del av widgetet</string>
     <string name="appearance_background_color_title">Bakgrunnsfarge</string>
     <string name="appearance_background_color_desc">Juster bakgrunnsfargen</string>
     <string name="appearance_past_events_background_color_title">Bakgrunnsfarge for tidligere hendelser</string>
@@ -111,24 +127,30 @@
     <string name="todays_events_background_color_title">Bakgrunnsfargen til dagens hendelser</string>
     <string name="todays_events_background_color_desc">Juster bakgrunnsfargen til dagens hendelser</string>
     <string name="appearance_header_theme_title">Topplinjefarge</string>
+    <string name="widget_header_text_color">Tekstfarge for widget</string>
     <string name="appearance_header_theme_desc">Vis topplinjen i mørk eller lys skygge</string>
     <string name="widget_header_background_color_desc">Juster fargen til moduloverskriften. Gjennomsiktig som standard</string>
     <string name="widget_header_background_color_title">Moduloverskriftens bakgrunnsfarge</string>
     <string name="day_header_theme_title">Dagslinjens tekstskyggelegging</string>
     <string name="day_header_theme_desc">Vis dagslinjens tekst med en mørk eller lys skygge</string>
+    <string name="day_header_text_color">Dag topptekstfarge</string>
     <string name="appearance_entries_theme_title">Hendelsesfarge</string>
+    <string name="event_text_color">Arrangement tekst farge</string>
     <string name="appearance_entries_theme_desc">Vis hendelser i mørk eller lys skygge</string>
     <string name="appearance_theme_black">Hvit</string>
     <string name="appearance_theme_dark">Lys</string>
     <string name="appearance_theme_light">Mørk</string>
     <string name="appearance_theme_white">Svart</string>
+    <string name="color_yellow">Gul</string>
+    <string name="background_color_title">Bakgrunnsfarge</string>
     <!-- Preference frame: Event details -->
     <string name="event_details_prefs">Hendelsesdetaljer</string>
     <string name="event_details_prefs_desc">Konfigurer hvilke detaljer som skal vises for en hendelse</string>
     <string name="event_details_show_end_time_title">Sluttid</string>
     <string name="event_details_show_end_time_desc">Vis hendelsens sluttid</string>
-    <string name="event_details_show_location_title">Vis plassering</string>
+    <string name="event_details_show_location_title">Sted</string>
     <string name="event_details_show_location_desc">Vis eller skjul hendelsens plassering</string>
+    <string name="show_description_title">Beskrivelse</string>
     <string name="event_details_fill_all_day_events_title">Fyll opp med haldagshendelser</string>
     <string name="event_details_fill_all_day_events_desc">Viser en hendelse for hver dag i en heldagshendelse</string>
     <string name="event_details_indicators">Indikatorer</string>
@@ -145,7 +167,8 @@
     <string name="event_details_event_range_title">Datospekter</string>
     <string name="event_details_event_range_desc">Konfigurer antall hendelser som skal vises</string>
     <string name="event_range_today">I dag</string>
-    <string name="event_range_one_day">En dag</string>
+    <string name="event_range_today_and_tomorrow">I dag og i morgen</string>
+    <string name="event_range_one_day">24 timer</string>
     <string name="event_range_one_week">En uke</string>
     <string name="event_range_two_weeks">To uker</string>
     <string name="event_range_one_month">En måned</string>
@@ -171,6 +194,9 @@
     <string name="pref_hide_based_on_keywords_title">Skjul basert på nøkkelord i en tittel</string>
     <string name="show_only_closest_instance_of_recurring_event">Vis kun det nærmeste tilfellet av en gjentakende hendelse</string>
     <string name="hide_duplicates">Skjul duplikater</string>
+    <string name="all_day_events_placement_title">Hendelser under hele døgnet</string>
+    <string name="all_day_events_placement_top_of_the_days_events">På toppen av dagens hendelser</string>
+    <string name="all_day_events_placement_bottom_of_the_days_events">På bunnen av dagens hendelser</string>
     <string name="task_scheduling_title">Oppgaveplanlegging</string>
     <string name="task_scheduling_date_due">Vis oppgaver under datoen de avsluttes</string>
     <string name="task_scheduling_date_started">Vis oppgaver under datoen de begynte</string>
@@ -196,6 +222,10 @@
     <string name="appearance_text_size_title">Tekststørrelse</string>
     <string name="appearance_text_size_desc">Juster tekststørrelsen</string>
     <string name="appearance_text_size_very_small">Ekstra liten</string>
+    <string name="different_colors_for_dark_title">Forskjellige farger for Android-systemet Mørkt tema</string>
+    <string name="different_colors_for_dark_off_desc">Farger er de samme</string>
+    <string name="different_colors_for_dark_on_desc">Slå Android-system Mørkt tema på/av for å angi farger
+        for mørk/Light-tema tilsvarende.</string>
     <string name="appearance_text_size_small">Liten</string>
     <string name="appearance_text_size_medium">Middels</string>
     <string name="appearance_text_size_large">Stor</string>

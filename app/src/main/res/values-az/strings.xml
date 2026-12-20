@@ -2,38 +2,39 @@
 <resources>
     <string name="app_name">Todo Gündəm</string>
     <string name="widget_name">Todo Gündəm</string>
-    <string name="widget_instance_name">Vidget adı</string>
+    <string name="widget_instance_name">Vicet adı</string>
     <string name="yesterday">Dünən</string>
     <string name="today">Bugün</string>
     <string name="tomorrow">Sabah</string>
     <string name="not_initialized_yet">Hələ başladılmayıb...</string>
     <string name="no_events_to_show">Göstəriləcək heç bir tədbir yoxdur</string>
     <string name="no_upcoming_events">Yaxınlaşan tədbir yoxdur</string>
-    <string name="open_prefs_desc">Təqvim vidget tənzimləmələrini aç</string>
+    <string name="open_prefs_desc">Təqvim vicet tənzimləmələrini aç</string>
     <string name="go_to_today">Bugünə get</string>
     <string name="add_event_desc">Yeni təqvim tədbiri əlavə et</string>
+    <string name="add_task_desc">Yeni tapşırıq əlavə et</string>
     <string name="indicator_alarm">Zəngli saat tənzimlənirsə göstərici yarat</string>
     <string name="indicator_recurring">Tədbir təkrarlanırsa göstərici yarat</string>
     <string name="no_title">(Başlıq yoxdur)</string>
     <string name="grant_permissions">Verilən icazələr</string>
-    <string name="grant_permissions_verbose">Vidgetə təqvimləri oxumaq üçün icazə vermək lazımdır.\nİcazə vermək üçün toxunun.</string>
+    <string name="grant_permissions_verbose">Vicet təqvimləri oxumaq üçün icazə vermək lazımdır.\nİcazə vermək üçün toxunun.</string>
     <string name="past_header">Keçmiş və son olanlar</string>
     <string name="end_of_list_header">Digər tədbirlər</string>
-    <string name="permissions_justification">Təqviminə asanca müraciət edə biləcəyin Todo Gündəm-ə Xoş Gəldiniz.\n\nBir çox vidgeti əldə etmək üçün təqvimə müraciətə icazə vermək lazımdır.</string>
+    <string name="permissions_justification">Təqviminə asanca müraciət edə biləcəyin Todo Gündəm-ə Xoş Gəldiniz.\n\nBir çox viceti əldə etmək üçün təqvimə müraciətə icazə vermək lazımdır.</string>
     <string name="no_widgets_found">Zəhmət olmasa əvvəlcə cihazınızın əsas ekranından \"Todo Gündəm\"i əlavə edin.</string>
-    <string name="select_a_widget_to_configure">Konfiqurasiya etmək üçün bir vidget seçin</string>
+    <string name="select_a_widget_to_configure">Konfiqurasiya etmək üçün bir vicet seçin</string>
     <string name="close">Bağla</string>
     <string name="go_to_home_screen">Əsas ekrana get</string>
     <string name="loading_with_dots">Yüklənir...</string>
-    <string name="widget_header">Vidget başlığı</string>
+    <string name="widget_header">Vicet başlığı</string>
     <string name="day_header">Gün başlığı</string>
     <string name="event_entry">Tədbir girişi</string>
     <string name="todays_events">Bugünün tədbirləri</string>
     <string name="future_events">Gələcək tədbirlər</string>
     <string name="not_found">Tapılmadı</string>
     <!-- Descriptions for app markets -->
-    <string name="app_description_80_chars_max">Seçilmiş təqvim və tapşırıq siyahılarından tədbirləri göstərən ekran vidgetləri</string>
-    <string name="app_description_4000_chars_max_part01">Todo Gündəm, Android cihazınız üçün əsas ekran vidgetləridir.
+    <string name="app_description_80_chars_max">Seçilmiş təqvim və tapşırıq siyahılarından tədbirləri göstərən ekran vicetləri</string>
+    <string name="app_description_4000_chars_max_part01">Todo Gündəm, Android cihazınız üçün əsas ekran vicetləridir.
         Hər vidgetin öz tənzimləmələri var və konfiqurasiya edilmiş təqvim tədbirləri və tapşırıqların siyahısını göstərər,
         beləcə, hazırki və gələn görüşlərə asanca baxa biləcəksiniz.</string>
     <string name="app_description_4000_chars_max_part02">Xüsusiyyətlər</string>
@@ -42,31 +43,34 @@
         təqvimlərinizdən və tapşırıq siyahınızdan tədbirləri göstərər.</string>
     <string name="app_description_4000_chars_max_part04">Bir tədbir əlavə edəndə/siləndə/dəyişdirəndə avtomatik olaraq yenilənəcək.
         Və ya siyahını dərhal yeniləyə bilərsiniz.</string>
-    <string name="app_description_4000_chars_max_part05">Yalnız vidgetdə görmək istədiyiniz
+    <string name="app_description_4000_chars_max_part05">Yalnız vicetdə görmək istədiyiniz
         təqvim və tapşırıq siyahısını seçin.</string>
-    <string name="app_description_4000_chars_max_part06">Əgər ehtiyac varsa, bir neçə vidget yaradın. Hər bir vidgetin düzüm, rəng,
+    <string name="app_description_4000_chars_max_part06">Əgər ehtiyac varsa, bir neçə vidget yaradın. Hər bir vicetin düzüm, rəng,
         filtr, seçimliş təqvim və tapşırıq siyahısı daxil olmaqla öz tənzimləmələri var.</string>
-    <string name="app_description_4000_chars_max_part07">Fərqli vidget hissələrinin, arxaplan rəngləri və şəffaflığını,
-        mətnlər üçün qara və ağ kölgələnməsini özəlləşdirin.</string>
+    <string name="app_description_4000_chars_max_part07">Fərqli vicet hissələrinin məntləri və arxaplanlarının,
+        rənglərini və şəffaflığını özəlləşdirin.</string>
     <string name="app_description_4000_chars_max_part08">Tədbirlər siyahısında irəliləyin.
         Dərhal bugünə qayıtmaq üçün \"Bugünə Get\" düyməsini istifadə edin.</string>
     <string name="app_description_4000_chars_max_part09">Vidgetin mətn ölçüsünü özəlləşdirin.</string>
-    <string name="app_description_4000_chars_max_part10">Alternativ düzümlər ilə tamamilə yenidən ölçüləndirilə bilən vidget.</string>
+    <string name="app_description_4000_chars_max_part10">Alternativ düzümlər ilə tamamilə yenidən ölçüləndirilə bilən vicet.</string>
     <string name="app_description_4000_chars_max_part11">Xəbərdarlıq və təkrarlanan tədbirlər üçün göstəricilər.</string>
     <string name="app_description_4000_chars_max_part12">Fərqli vaxt qurşaqlarına gedərkən vaxt qurşağını kilidləyin.</string>
-    <string name="app_description_4000_chars_max_part13">Vidget başlığını, Gün başlıqlarını, tədbir nişanlarını, bugündən Günləri
+    <string name="app_description_4000_chars_max_part13">Vicet başlığını, Gün başlıqlarını, tədbir nişanlarını, bugündən Günləri
         və s. bağlayın, yalnız ehtiyacınız olana baxın.</string>
     <string name="app_description_4000_chars_max_part16">Təkrarlanan tədbirləri gizlədin.</string>
     <string name="app_description_4000_chars_max_part17">Tənzimləmələri nüsxələmə və geri yükləmə,
-        eyni və ya fərqli cihazlarda vidgetləri klonlama.</string>
+        eyni və ya fərqli cihazlarda vicetləri klonlama.</string>
     <string name="app_description_4000_chars_max_part14">Android 7+ dəstəklənir. Android planşetlərində dəstəklənir.</string>
+    <string name="compact_layout_title">Yığcam düzüm</string>
+    <string name="compact_layout_off_desc">Vicet hissələri arasında normal boşluq</string>
+    <string name="compact_layout_on_desc">Vicet hissələri arasında minimum boşluq, kiçik kənarlar</string>
     <!-- Preference frame: Layout -->
-    <string name="layout_prefs_desc">Vidget elementlərini yerləşdirin, göstərin və gizlədin</string>
+    <string name="layout_prefs_desc">Vicet elementlərini yerləşdirin, göstərin və gizlədin</string>
     <string name="layout_prefs_title">Düzüm</string>
-    <string name="widget_header_layout">Vidget başlığı düzümü</string>
+    <string name="widget_header_layout">Vicet başlığı düzümü</string>
     <string name="pref_event_entry_layout_title">Tədbir giriş düzümü</string>
     <string name="default_multiline_layout">Vaxt alt başlığı</string>
-    <string name="widget_header_date_format">Vidget başlığı tarix formatı</string>
+    <string name="widget_header_date_format">Vicet başlığı tarix formatı</string>
     <string name="default_value">İlkin</string>
     <string name="single_line_layout">Hamısı bir sətirdə</string>
     <string name="two_rows_layout">İki sətirli düzüm</string>
@@ -95,17 +99,46 @@
     <string name="simple_options">Sadə seçimlər</string>
     <string name="date_format_default_weekday">Həftəiçi ilə İlkin Tənzimləmələr</string>
     <string name="date_format_default_ytt">Dünən, Bugün və Sabah ilə İlkin Tənzimləmələr</string>
+    <string name="date_format_default_days">Tədbirə qalan gün sayı ilə ilkin</string>
+    <string name="appearance_abbreviate_dates_title">Tarixləri həftəiçi olaraq qısaldın</string>
+    <string name="appearance_abbreviate_dates_desc">Tarixlər üçün üç hərfli format istifadə edin</string>
+    <string name="date_format_number_of_days_to_event">Tədbirə qalan gün sayı</string>
+    <string name="date_format_day_in_month">Ayın günü</string>
+    <string name="date_format_month_day">Ay-Gün</string>
+    <string name="date_format_week_in_year">İlin həftəsi</string>
+    <string name="pattern_example">Forma nümunəsi</string>
+    <string name="custom_pattern">Özəl forma</string>
+    <string name="sample_date">Nümunə tarix (iiii-AA-gg formatında)</string>
+    <string name="result_formatted_date">Nəticə, formatlanmış tarix</string>
+    <string name="N_days_ago">%d gün əvvəl</string>
+    <string name="in_N_days">%d günə</string>
     <!-- Preference frame: Colors -->
     <string name="appearance_group_color_title">Rənglər</string>
+    <string name="colors_light">Açıq tema üçün rənglər</string>
+    <string name="colors_dark">Tünd tema üçün rənglər</string>
+    <string name="text_color_source">Mətn rəngi necə təyin olunur</string>
+    <string name="text_color_source_auto">Avtomatik mətn kölgələndirmə</string>
+    <string name="text_color_source_auto_desc">Mətn kölgələndirmə (Ağ, Açıq, Tünd və ya Qara), arxaplan rənginə əsasən avtomatik olaraq tənzimlənir</string>
+    <string name="text_color_source_shading">Əllə mətn kölgələndirmə</string>
+    <string name="text_color_source_shading_desc">Vicetlərin hər bir hissəsi üçün mətn kölgələndirmə tənzimlənməlidir</string>
+    <string name="text_color_source_color">Özəl mətn rəngləri</string>
+    <string name="text_color_source_color_desc">Vicetlərin hər bir hissəsi üçün mətn rəngi tənzimlənməlidir</string>
     <string name="appearance_background_color_title">Arxafon rəngi</string>
     <string name="appearance_background_color_desc">Arxafon rəngini nizamla</string>
     <string name="appearance_past_events_background_color_title">Keçmiş tədbirlərin arxaplan rəngi</string>
-    <string name="appearance_past_events_background_color_desc">Keçmiş tədbirlərin arxaplan rəngini nizamla.</string>
+    <string name="appearance_past_events_background_color_desc">Keçmiş tədbirlərin arxaplan rəngini nizamla</string>
     <string name="todays_events_background_color_title">Bugünün tədbirlərinin arxaplan rəngi</string>
     <string name="todays_events_background_color_desc">Bugünün tədbirlərinin arxaplan rəngini nizamla</string>
-    <string name="appearance_header_theme_title">Vidget başlığı kölgəsi</string>
-    <string name="appearance_header_theme_desc">Vidget başlığını tünd və ya açıq kölgədə göstər</string>
-    <string name="appearance_entries_theme_title">Tədbir kölgəsi</string>
+    <string name="appearance_header_theme_title">Vicet başlığı kölgələndirmə</string>
+    <string name="widget_header_text_color">Vicet başlıq mətn rəngi</string>
+    <string name="appearance_header_theme_desc">Vicet başlığını tünd və ya açıq kölgədə göstər</string>
+    <string name="widget_header_background_color_desc">Vicet başlığının rəngini nizamla. Şəffaflıq ilkin olaraq təyin edilib</string>
+    <string name="widget_header_background_color_title">Vicet başlıq arxaplan rəngi</string>
+    <string name="day_header_theme_title">Gün başlıq mətn kölgələndirmə</string>
+    <string name="day_header_theme_desc">Açıq və ya tünd kölgədə gün başlıq mətnini göstər</string>
+    <string name="day_header_text_color">Gün başlıq mətn rəngi</string>
+    <string name="appearance_entries_theme_title">Tədbir kölgələndirmə</string>
+    <string name="event_text_color">Tədbir mətn rəngi</string>
     <string name="appearance_entries_theme_desc">Tədbir mətnini tünd və ya açıq kölgədə göstər</string>
     <string name="appearance_theme_black">Ağ</string>
     <string name="appearance_theme_dark">Açıq</string>
@@ -144,7 +177,7 @@
     <string name="event_range_one_year">Bir il</string>
     <string name="show_past_events_with_default_color_title">İlkin rəngə sahib olan bütün keçmiş tədbirləri göstər</string>
     <string name="this_option_is_turned_off">(sıradan çıxarıldı)</string>
-    <string name="pref_events_ended_title">Təzəlikcə bitmiş tədbirləri göstər</string>
+    <string name="pref_events_ended_title">Keçmiş tədbirləri göstər</string>
     <string name="ended_one_hour_ago">Bir saat əvvəl bitdi</string>
     <string name="ended_two_hours_ago">İki saat əvvəl bitdi</string>
     <string name="ended_four_hours_ago">Dörd saat əvvəl bitdi</string>
@@ -160,6 +193,9 @@
     <string name="pref_hide_based_on_keywords_title">Başlıqdakı açar sözləri gizlət</string>
     <string name="show_only_closest_instance_of_recurring_event">Təkrarlanan bir tədbirin yalnız ən yaxın nümunəsini göstər</string>
     <string name="hide_duplicates">Təkrarlananları gizlət</string>
+    <string name="all_day_events_placement_title">Bütün gün tədbirləri yerləşdirmə</string>
+    <string name="all_day_events_placement_top_of_the_days_events">Günün tədbirlərinin üstündə</string>
+    <string name="all_day_events_placement_bottom_of_the_days_events">Günün tədbirlərinin altında</string>
     <string name="task_scheduling_title">Tapşırıq planlama</string>
     <string name="task_scheduling_date_due">Tapşırıqları son tarix altında göstər</string>
     <string name="task_scheduling_date_started">Tapşırıqları başlanğıc tarixi altında göstər</string>
@@ -181,10 +217,15 @@
     <string name="other_prefs_desc">Ölçü, tarix və vaxt formatı və s.</string>
     <string name="other_prefs_title">Digər tənzimləmələr</string>
     <string name="appearance_prefs">Görünüş</string>
-    <string name="appearance_prefs_desc">Vidget görünüşünü nizamla</string>
+    <string name="appearance_prefs_desc">Vicet görünüşünü nizamla</string>
     <string name="appearance_text_size_title">Mətn ölçüsü</string>
     <string name="appearance_text_size_desc">Mətn ölçüsünü nizamla</string>
     <string name="appearance_text_size_very_small">Çox kiçik</string>
+    <string name="different_colors_for_dark_title">Android sisteminin Tünd teması üçün fərqli rənglər</string>
+    <string name="different_colors_for_dark_off_desc">Rənglər eynidir</string>
+    <string name="different_colors_for_dark_on_desc">Tünd/Açıq teması üzrə rəngləri müvafiq olaraq tənzimləmək üçün
+        Android sisteminin Tünd temasını açın/bağlayın.</string>
+    <string name="colors_prefs_desc">Mətnlərin və arxaplanların rəngləri və tutqunluğu</string>
     <string name="appearance_text_size_small">Kiçik</string>
     <string name="appearance_text_size_medium">Orta</string>
     <string name="appearance_text_size_large">Böyük</string>
@@ -202,14 +243,14 @@
     <string name="snapshot_mode_time">Ani şəkil çəkildiyi vaxt, göründüyü kimidir: %s</string>
     <string name="snapshot_mode_now">Saxlanılmış ani şəkil hazırki vaxtda göstərilir (çəkildi: %s)</string>
     <string name="refresh_period_minutes">Avtomatik təzələmə periodu, dəqiqə</string>
-    <string name="refresh_period_minutes_desc">Vidgeti hər %d dəqiqədən bir avtomatik təzələ</string>
+    <string name="refresh_period_minutes_desc">Viceti hər %d dəqiqədən bir avtomatik təzələ</string>
     <!-- Preference frame: Feedback and Backup -->
     <string name="feedback_prefs">Əks əlaqə və Nüsxələmə</string>
     <string name="feedback_prefs_desc">Bizimlə əlaqədə qalın, tənzimləmələri nüsxələyin və geri yükləyin</string>
     <string name="feedback_github_desc">Layihə səhifəsinə əks əlaqə verin</string>
-    <string name="feedback_github_title">Github-da vidgeti ziyarət edin</string>
+    <string name="feedback_github_title">Github-da viceti ziyarət edin</string>
     <string name="feedback_play_store_desc">Google Play Store-da rəy bildirin və bizə qiymət verin</string>
-    <string name="feedback_play_store_title">Google Play Store-da vidgeti ziyarət edin</string>
+    <string name="feedback_play_store_title">Google Play Store-da viceti ziyarət edin</string>
     <string name="refresh_desc">Təzələ</string>
     <string name="share_events_for_debugging_desc">Nasazlıqların aşkarlanması problemlərində tərtibatçılara kömək etmək üçün bir hesabat yaradın.
         Paylaşmazdan əvvəl gizliliyinizi qorumaq üçün tədbirləri filtrləyin, ancaq problemi göstərin</string>
@@ -217,5 +258,5 @@
     <string name="backup_settings_title">Nüsxələmə tənzimləmələri</string>
     <string name="backup_settings_desc">\"Sazlamaq üçün tədbirləri paylaşın\" ilə eyni, amma tədbirləri ehtiva etmir</string>
     <string name="restore_settings_title">Tənzimləmələri geri yüklə</string>
-    <string name="restore_settings_desc">Hər bir ToDo Gündəm vidgetinin tənzimləmələri ayrıca geri yüklənməlidir</string>
+    <string name="restore_settings_desc">Hər bir ToDo Gündəm vicetinin tənzimləmələri ayrıca geri yüklənməlidir</string>
 </resources>

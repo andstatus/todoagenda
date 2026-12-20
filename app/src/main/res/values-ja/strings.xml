@@ -2,55 +2,60 @@
 <resources>
     <string name="app_name">Todo Agenda</string>
     <string name="widget_name">Todo Agenda</string>
-    <string name="widget_instance_name">ウィジェット インスタンス名</string>
+    <string name="widget_instance_name">ウィジェット名</string>
     <string name="yesterday">昨日</string>
     <string name="today">今日</string>
     <string name="tomorrow">明日</string>
     <string name="not_initialized_yet">まだ初期化されていません...</string>
-    <string name="no_events_to_show">表示するイベントはありません</string>
+    <string name="no_events_to_show">表示できるが予定はありません</string>
     <string name="no_upcoming_events">直近のイベントはありません</string>
     <string name="open_prefs_desc">カレンダーウィジェットの設定を開きます</string>
-    <string name="go_to_today">今日に移動</string>
+    <string name="go_to_today">今日の日付に移動</string>
     <string name="add_event_desc">新しいカレンダーイベントを追加します</string>
-    <string name="add_task_desc">新しいタスクを追加</string>
+    <string name="add_task_desc">新規の ToDo を追加します</string>
     <string name="indicator_alarm">アラームが設定されていたらインジケータ</string>
     <string name="indicator_recurring">イベントが繰り返しだったらインジケータ</string>
     <string name="no_title">(タイトルなし)</string>
-    <string name="grant_permissions">アクセス許可を付与</string>
-    <string name="grant_permissions_verbose">ウィジェットは、カレンダーの読み取りアクセス許可が必要です。\nアクセス許可を付与するには、ここをタップしてください。</string>
-    <string name="past_header">過去と期限</string>
-    <string name="end_of_list_header">その他のイベント</string>
-    <string name="permissions_justification">Todo Agenda へようこそ。カレンダーに簡単にアクセスすることができます。\n\nウィジェットを最大限に活用するために、カレンダーにアクセス許可を付与する必要があります。</string>
-    <string name="no_widgets_found">まず、お使いのデバイスのホーム画面から \"Todo Agenda\" ウィジェットを追加してください。</string>
+    <string name="grant_permissions">権限を付与</string>
+    <string name="grant_permissions_verbose">ウィジェットには、カレンダーと Tasks の読み取り権限が必要です。\n
+        ここをタップして権限を付与してください。</string>
+    <string name="dont_ask_for_permissions">今後は権限について確認しない</string>
+    <string name="past_header">終了と締め切り</string>
+    <string name="end_of_list_header">その他の予定</string>
+    <string name="permissions_justification">Todo Agenda へようこそ。カレンダーと ToDo リストへのアクセスを簡単にします。\n\n
+        ウィジェットを最大限に活用するためには、カレンダーと Tasks へのアクセス許可を付与する必要があります。</string>
+    <string name="no_widgets_found">まず、お使いの端末のホーム画面から \"Todo Agenda\" ウィジェットを追加してください。</string>
     <string name="select_a_widget_to_configure">設定するウィジェットを選択</string>
     <string name="close">閉じる</string>
     <string name="go_to_home_screen">ホーム画面に移動</string>
     <string name="loading_with_dots">読み込み中...</string>
-    <string name="widget_header">ウィジェットのヘッダー</string>
-    <string name="day_header">日ヘッダー</string>
-    <string name="event_entry">イベントエントリ</string>
-    <string name="todays_events">今日のイベント</string>
-    <string name="future_events">今後のイベント</string>
+    <string name="widget_header">ウィジェットヘッダー</string>
+    <string name="day_header">日付ヘッダー</string>
+    <string name="event_entry">予定のエントリー</string>
+    <string name="todays_events">今日の予定</string>
+    <string name="ongoing_events">進行中の予定</string>
+    <string name="future_events">今後の予定</string>
     <string name="not_found">見つかりません</string>
+    <string name="day">日数</string>
     <!-- Descriptions for app markets -->
-    <string name="app_description_80_chars_max">選択したカレンダーやタスクリストからイベントを表示するホーム画面ウィジェット</string>
-    <string name="app_description_4000_chars_max_part01">Todo アジェンダは、Androidデバイス用のホーム画面ウィジェットです。
-         各ウィジェットには独自の設定があり、カレンダーのイベントとタスクの設定済みリストが表示されます
-         予定、現在、および今後の予定を一目で簡単に見ることができます。</string>
+    <string name="app_description_80_chars_max">ホーム画面に重要なカレンダーから予定や ToDo を表示するウィジェット</string>
+    <string name="app_description_4000_chars_max_part01">Todo Agenda は、Android 端末向けのホーム画面ウィジェットです。
+         各ウィジェットには独自の設定があり、個別の設定に従ったカレンダーの予定と ToDo の一覧が表示されます
+         だから、締め切りや現在と今後の予定を一目で簡単に確認できます。</string>
     <string name="app_description_4000_chars_max_part02">機能</string>
-    <string name="app_description_4000_chars_max_part15">広告はありません。 無料のオープンソース。</string>
-    <string name="app_description_4000_chars_max_part03">過去および未来の選択された期間の
-         カレンダーとタスクリストのイベントを表示します。</string>
-    <string name="app_description_4000_chars_max_part04">イベントを追加/削除/変更した時に自動的に更新します。また、即座にリストを更新することもできます。</string>
+    <string name="app_description_4000_chars_max_part15">広告はありません。 自由・オープンソース。</string>
+    <string name="app_description_4000_chars_max_part03">過去から未来まで選択した期間の
+         カレンダーと ToDo リストの予定を表示します。</string>
+    <string name="app_description_4000_chars_max_part04">予定を追加/削除/変更すると自動で更新します。
+        また、即座にリストを更新もできます。</string>
     <string name="app_description_4000_chars_max_part05">ウィジェットで表示したい
-         カレンダーとタスクリストのみを選択してください。</string>
-    <string name="app_description_4000_chars_max_part06">必要に応じて、いくつかのウィジェットを作成します。 各ウィジェットには独自の設定があります。
-         レイアウト、色、フィルター、選択したカレンダー、タスクリストなど。</string>
-    <string name="app_description_4000_chars_max_part07">さまざまなウィジェットパーツの背景色と透明度をカスタマイズできます
-         テキストの白や黒の影など。</string>
+         カレンダーと ToDo リストのみ選択できます。</string>
+    <string name="app_description_4000_chars_max_part06">必要に応じて複数のウィジェットを作成できます。レイアウト、色、フィルター、選択するカレンダーと ToDo リストなど、
+         各ウィジェットの設定は独立しています。</string>
+    <string name="app_description_4000_chars_max_part07">さまざまなウィジェット部品のテキストや背景の色と透明度をカスタマイズできます。</string>
     <string name="app_description_4000_chars_max_part08">イベントのリストをスクロールします。
          「今日に移動」ボタンを使用すると、すぐに今日に戻ることができます。</string>
-    <string name="app_description_4000_chars_max_part09">ウィジェットの文字サイズをカスタマイズします。</string>
+    <string name="app_description_4000_chars_max_part09">ウィジェットの文字とボタンの大きさをカスタマイズします。</string>
     <string name="app_description_4000_chars_max_part10">異なるレイアウトがある完全にサイズ変更可能なウィジェット。</string>
     <string name="app_description_4000_chars_max_part11">アラートおよび定期的なイベントのインジケーター。</string>
     <string name="app_description_4000_chars_max_part12">異なるタイムゾーンに旅行するときは、タイムゾーンをロックします。</string>
@@ -62,89 +67,115 @@
     <string name="app_description_4000_chars_max_part14">Android 4 以降をサポートしています。Android タブレットをサポートしています。</string>
     <!-- Preference frame: Layout -->
     <string name="compact_layout_title">コンパクトレイアウト</string>
-    <string name="compact_layout_off_desc">ウィジェット部品の間は通常の間隔</string>
-    <string name="compact_layout_on_desc">ウィジェット部品の間は最小間隔、細い枠</string>
-    <string name="layout_prefs_desc">ウィジェット要素の配置、表示、非表示</string>
+    <string name="compact_layout_off_desc">ウィジェット要素の間隔は通常です</string>
+    <string name="compact_layout_on_desc">ウィジェット要素の間隔は最小、細枠です</string>
+    <string name="layout_prefs_desc">ウィジェット要素の配置、表示・非表示</string>
     <string name="layout_prefs_title">レイアウト</string>
-    <string name="widget_header_layout">ウィジェット ヘッダーのレイアウト</string>
-    <string name="pref_event_entry_layout_title">イベントエントリ レイアウト</string>
-    <string name="default_multiline_layout">タイトルの下に時間</string>
-    <string name="widget_header_date_format">ウィジェットヘッダーの日付形式</string>
+    <string name="widget_header_layout">ウィジェットヘッダーのレイアウト</string>
+    <string name="pref_event_entry_layout_title">予定エントリーのレイアウト</string>
+    <string name="default_multiline_layout">件名の下に時間を表示する</string>
+    <string name="widget_header_date_format">ウィジェットヘッダーの日付フォーマット</string>
     <string name="default_value">デフォルト</string>
-    <string name="single_line_layout">1 行にすべて</string>
-    <string name="two_rows_layout">２行レイアウト</string>
+    <string name="single_line_layout">1 行にすべて表示</string>
+    <string name="two_rows_layout">2 行レイアウト</string>
     <string name="hidden">非表示</string>
     <string name="appearance_day_header_alignment_desc">日ヘッダーの配置を設定します</string>
     <string name="appearance_day_header_alignment_title">日ヘッダーの配置</string>
     <string name="appearance_day_header_alignment_left">左</string>
     <string name="appearance_day_header_alignment_center">中央</string>
     <string name="appearance_day_header_alignment_right">右</string>
-    <string name="horizontalLineBelowDayHeader">日付けヘッダーの下に横線</string>
+    <string name="horizontalLineBelowDayHeader">日付ヘッダーに下線を引く</string>
     <string name="appearance_multiline_title_title">複数行のタイトル</string>
     <string name="appearance_multiline_title_desc">イベントタイトルを複数行に展開します</string>
-    <string name="appearance_show_days_without_events_title">イベントのない日を表示</string>
-    <string name="appearance_show_days_without_events_desc">イベントのない日のヘッダーを表示します</string>
-    <string name="appearance_show_day_headers_title">日のヘッダーを表示</string>
-    <string name="appearance_show_day_headers_desc">すべての日ヘッダーを表示</string>
-    <string name="day_header_date_format">日ヘッダーの日付形式</string>
-    <string name="show_past_events_under_one_header_title">過去/期限イベントのヘッダー</string>
-    <string name="show_past_events_under_one_header_desc">\"過去と期限\" ヘッダーの下にすべての過去/期限イベントを表示します</string>
-    <string name="show_event_icon_title">イベントアイコンを表示</string>
-    <string name="show_event_icon_desc">カレンダーの色のバー / イベントのタスクアイコンを表示</string>
-    <string name="entry_date_format">入力の日付形式</string>
-    <string name="multiline_details_title">複数行の詳細</string>
-    <string name="multiline_details_desc">イベントの時間と場所を複数行に展開します</string>
+    <string name="appearance_show_days_without_events_title">予定がない日を表示する</string>
+    <string name="appearance_show_days_without_events_desc">予定がない日も日付ヘッダーを表示します</string>
+    <string name="appearance_show_day_headers_title">日付ヘッダーを表示する</string>
+    <string name="appearance_show_day_headers_desc">日付ヘッダーを表示します</string>
+    <string name="day_header_date_format">日付ヘッダーの日付フォーマット</string>
+    <string name="show_past_events_under_one_header_title">終了/締め切られた予定のヘッダー</string>
+    <string name="show_past_events_under_one_header_desc">「終了と締め切り」ヘッダーの下にすべての終了/締め切られた予定を表示します</string>
+    <string name="show_event_icon_title">予定アイコンを表示する</string>
+    <string name="show_event_icon_desc">カレンダーの色バー / イベントの ToDo アイコンを表示します</string>
+    <string name="entry_date_format">エントリーの日付フォーマット</string>
+    <string name="maxlines_title_title">件名の最大行数</string>
+    <string name="maxlines_details_title">詳細の最大行数</string>
+    <string name="multiline_details_title">詳細の折り返し</string>
+    <string name="multiline_details_desc">予定の日時と場所を複数行に折り返して表示します</string>
+    <string name="show_current_time_line_title">現在時刻の線を表示する</string>
+    <string name="show_current_time_line_desc">現在時刻を示す水平線を表示します</string>
+    <string name="last_entry_title">予定リストの末尾の表示</string>
+    <string name="last_entry_with_message">末尾を示すエントリーを表示</string>
+    <string name="last_entry_empty">空白を表示</string>
+    <string name="last_entry_hidden">表示しない</string>
+    <string name="end_of_list">(リスト終了)</string>
     <!-- Date format preference -->
     <string name="simple_options">シンプルオプション</string>
-    <string name="date_format_default_weekday">デフォルトで曜日</string>
-    <string name="date_format_default_ytt">デフォルトで昨日、今日、明後日</string>
-    <string name="date_format_default_days">デフォルトでイベントの日数</string>
-    <string name="appearance_abbreviate_dates_title">省略日付と曜日</string>
-    <string name="appearance_abbreviate_dates_desc">３文字形式の日付を使用する</string>
-    <string name="date_format_number_of_days_to_event">イベントの日数</string>
-    <string name="date_format_day_in_month">月の日</string>
+    <string name="date_format_default_weekday">デフォルトと曜日</string>
+    <string name="date_format_default_ytt">デフォルトと昨日、今日、明日</string>
+    <string name="date_format_default_days">デフォルトと予定までの日数</string>
+    <string name="appearance_abbreviate_dates_title">日付と曜日 (略記)</string>
+    <string name="appearance_abbreviate_dates_desc">3 文字略記で曜日を表示します</string>
+    <string name="date_format_number_of_days_to_event">予定までの日数</string>
+    <string name="date_format_day_in_month">日</string>
     <string name="date_format_month_day">月-日</string>
-    <string name="date_format_week_in_year">年の週</string>
+    <string name="date_format_week_in_year">週番号</string>
     <string name="pattern_example">パターン例</string>
     <string name="custom_pattern">カスタムパターン</string>
     <string name="sample_date">サンプル日付 (yyyy-MM-dd 形式)</string>
-    <string name="result_formatted_date">結果。表示形式の日付</string>
+    <string name="result_formatted_date">結果。表示する日付フォーマット</string>
     <string name="N_days_ago">%d 日前</string>
     <string name="in_N_days">%d 日後</string>
     <!-- Preference frame: Colors -->
-    <string name="different_colors_for_dark_title">Android システムダークテーマ用の異なる色</string>
-    <string name="different_colors_for_dark_off_desc">色は同じ</string>
-    <string name="different_colors_for_dark_on_desc">Android システムのダークテーマのオン/オフを切り替えて、
-ダーク/ライトテーマに合わせて色を設定します。</string>
-    <string name="colors_prefs_desc">テキストと背景の色と透明度</string>
+    <string name="different_colors_for_dark_title">Android システムダークテーマ用の色を指定する</string>
+    <string name="different_colors_for_dark_off_desc">同じ色を使用します</string>
+    <string name="different_colors_for_dark_on_desc">Android システムでダーク/ライトテーマに切り替えると、使用中のテーマに対応する色を設定できます。</string>
+    <string name="colors_prefs_desc">テキストと背景色、透明度</string>
     <string name="appearance_group_color_title">色</string>
     <string name="colors_light">ライトテーマの色</string>
     <string name="colors_dark">ダークテーマの色</string>
+    <string name="text_color_source">文字色の決定方法</string>
+    <string name="text_color_source_auto">自動で文字の明暗を設定する</string>
+    <string name="text_color_source_auto_desc">背景色に基づいて文字の明暗 (白、ライト、ダーク、黒) が自動で設定されます</string>
+    <string name="text_color_source_shading">手動で文字の明暗を設定する</string>
+    <string name="text_color_source_shading_desc">ウィジェットの各部分に文字の明暗を設定する必要があります</string>
+    <string name="text_color_source_color">文字色をカスタムする</string>
+    <string name="text_color_source_color_desc">ウィジェットの各部分に文字色を設定する必要があります</string>
+    <string name="text_shadow_title">文字のシャドー</string>
+    <string name="text_shadow_no_shadow">シャドーなし</string>
+    <string name="text_shadow_dark">ダークシャドー</string>
+    <string name="text_shadow_light">ライトシャドー</string>
     <string name="appearance_background_color_title">背景の透明度</string>
     <string name="appearance_background_color_desc">背景の透明度を調整します</string>
-    <string name="appearance_past_events_background_color_title">過去のイベントの背景色</string>
-    <string name="appearance_past_events_background_color_desc">過去のイベントの背景色を調整します</string>
-    <string name="todays_events_background_color_title">今日のイベントの背景色</string>
-    <string name="todays_events_background_color_desc">今日のイベントの背景色を調整します</string>
-    <string name="appearance_header_theme_title">ウィジェット ヘッダーのシェーディング</string>
+    <string name="appearance_past_events_background_color_title">過去の予定の背景色</string>
+    <string name="appearance_past_events_background_color_desc">過去の予定の背景色を調整します</string>
+    <string name="todays_events_background_color_title">今日の予定の背景色</string>
+    <string name="todays_events_background_color_desc">今日の予定の背景色を調整します</string>
+    <string name="appearance_header_theme_title">ウィジェットヘッダーの文字の明暗</string>
+    <string name="widget_header_text_color">ウィジェットヘッダーの文字色</string>
     <string name="appearance_header_theme_desc">暗いまたは明るい陰で、ウィジェットのヘッダーを表示します</string>
     <string name="widget_header_background_color_desc">ウィジェットヘッダーの色を調整します。透明度はデフォルト</string>
     <string name="widget_header_background_color_title">ウィジェットヘッダーの背景色</string>
-    <string name="day_header_theme_title">日ヘッダーのシェーディング</string>
-    <string name="day_header_theme_desc">暗いまたは明るい陰で、日ヘッダーテキストを表示します</string>
-    <string name="appearance_entries_theme_title">イベント シェーディング</string>
+    <string name="day_header_theme_title">日付ヘッダーの文字の明暗</string>
+    <string name="day_header_theme_desc">日付ヘッダーをダークまたはライトのシェードで表示します</string>
+    <string name="day_header_text_color">日付ヘッダーの文字色</string>
+    <string name="appearance_entries_theme_title">予定の文字の明暗</string>
+    <string name="event_text_color">予定の文字色</string>
     <string name="appearance_entries_theme_desc">暗いまたは明るい陰で、イベントのテキストを表示します</string>
     <string name="appearance_theme_black">ホワイト</string>
     <string name="appearance_theme_dark">明るい</string>
     <string name="appearance_theme_light">暗い</string>
     <string name="appearance_theme_white">ブラック</string>
+    <string name="show_day_xy_title">(日数 x/y)</string>
+    <string name="show_day_xy_desc">複数日の予定には 現在 / 合計日数 を表示します</string>
     <!-- Preference frame: Event details -->
-    <string name="event_details_prefs">イベントの詳細</string>
+    <string name="event_details_prefs">予定の詳細</string>
     <string name="event_details_prefs_desc">表示するイベントの詳細を設定します</string>
     <string name="event_details_show_end_time_title">終了時刻</string>
     <string name="event_details_show_end_time_desc">イベントの終了時刻を表示します</string>
-    <string name="event_details_show_location_title">場所の表示</string>
+    <string name="event_details_show_location_title">場所</string>
     <string name="event_details_show_location_desc">イベントの場所を表示または隠します</string>
+    <string name="show_description_title">説明</string>
+    <string name="show_description_desc">予定の説明を表示または非表示にします</string>
     <string name="event_details_fill_all_day_events_title">終日のイベントとして埋める</string>
     <string name="event_details_fill_all_day_events_desc">終日のイベントとしてそれぞれの日のエントリを表示します</string>
     <string name="event_details_indicators">インジケータ</string>
@@ -153,9 +184,9 @@
     <string name="event_details_indicate_recurring_desc">繰り返しイベントのインジケータを表示します</string>
     <string name="event_details_indicate_recurring_title">繰り返しイベント</string>
     <!-- Preference frame: Event filters -->
-    <string name="event_filters_prefs">イベント フィルター</string>
-    <string name="event_filters_prefs_desc">現在、未来、そして過去のイベントのどれを表示しますか</string>
-    <string name="all_events">すべてのイベント</string>
+    <string name="event_filters_prefs">予定フィルター</string>
+    <string name="event_filters_prefs_desc">過去、現在、未来から表示する予定を選択します</string>
+    <string name="all_events">すべての予定</string>
     <string name="current_and_future_events">現在および将来のイベント</string>
     <string name="past_events">過去のイベント</string>
     <string name="event_details_event_range_title">期間</string>
@@ -208,7 +239,7 @@
     <string name="task_source_samsung">Samsung カレンダー</string>
     <!-- Preference frame: Other -->
     <string name="device_default">デバイスのデフォルト</string>
-    <string name="other_prefs_desc">サイズ、日付と時間の形式、その他。</string>
+    <string name="other_prefs_desc">大きさ、日付と時間の形式など</string>
     <string name="other_prefs_title">その他の設定</string>
     <string name="appearance_prefs">外観</string>
     <string name="appearance_prefs_desc">ウィジェットの外観を調整します</string>
@@ -235,7 +266,7 @@
     <string name="refresh_period_minutes_desc">%d 分ごとに自動的にウィジェットを更新します</string>
     <!-- Preference frame: Feedback and Backup -->
     <string name="feedback_prefs">フィードバックとバックアップ</string>
-    <string name="feedback_prefs_desc">私たちに連絡したり、設定をバックアップおよび復元します</string>
+    <string name="feedback_prefs_desc">お問い合わせ、設定のバックアップと復元</string>
     <string name="feedback_github_desc">プロジェクトページにフィードバックをお寄せください</string>
     <string name="feedback_github_title">Githubに行く</string>
     <string name="feedback_play_store_desc">Googleプレイストアに評価／コメントしてください</string>

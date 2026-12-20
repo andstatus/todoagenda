@@ -12,11 +12,13 @@
     <string name="open_prefs_desc">Otevřít nastavení widgetu</string>
     <string name="go_to_today">Přejít na dnešek</string>
     <string name="add_event_desc">Přidat novou událost</string>
+    <string name="add_task_desc">Přidat nový úkol</string>
     <string name="indicator_alarm">Zobrazení ikonky u událostí s upomínkou</string>
     <string name="indicator_recurring">Zobrazení ikonky u opakujících se událostí</string>
     <string name="no_title">(Bez názvu)</string>
     <string name="grant_permissions">Udělit oprávnění</string>
     <string name="grant_permissions_verbose">Widget vyžaduje oprávnění ke čtení kalendářů.\nStiskněte zde pro udělení oprávnění.</string>
+    <string name="dont_ask_for_permissions">Již nežádat o oprávnění</string>
     <string name="past_header">Minulé a aktuální</string>
     <string name="end_of_list_header">Ostatní události</string>
     <string name="permissions_justification">Vítejte v Todo Agenda, snadnému přístupu k Vašim kalendářům a úkolům.\n\n
@@ -32,6 +34,7 @@
     <string name="todays_events">Dnešní události</string>
     <string name="future_events">Budoucí události</string>
     <string name="not_found">Nenalezeno</string>
+    <string name="day">Den</string>
     <!-- Descriptions for app markets -->
     <string name="app_description_80_chars_max">Widget hlavní obrazovky zobrazující události z vybraných kalendářů a úkolů</string>
     <string name="app_description_4000_chars_max_part01">Todo Agenda je widget úvodní obrazovky pro Android zařízení.
@@ -39,12 +42,31 @@
         a dává tak rychlý přehled toho, co Vás čeká.</string>
     <string name="app_description_4000_chars_max_part02">Funkce</string>
     <string name="app_description_4000_chars_max_part15">Žádná reklamy. Zdarma a Open Source.</string>
-    <string name="app_description_4000_chars_max_part09">Přizpůsobit velikost textu widgetu.</string>
+    <string name="app_description_4000_chars_max_part03">Zobrazuje události z vašich kalendářů a seznamů úkolů
+        pro vybraná období v minulosti a v budoucnosti.</string>
+    <string name="app_description_4000_chars_max_part04">Automaticky aktualizuje při přidání/mazání/úpravě události.
+        Nebo můžete seznam okamžitě aktualizovat.</string>
+    <string name="app_description_4000_chars_max_part05">Vyberte pouze kalendáře a seznamy úloh
+        , které chcete vidět ve widgetu.</string>
+    <string name="app_description_4000_chars_max_part06">Vytvořte několik widgetů, pokud potřebujete. Každý widget má své vlastní nastavení,
+        včetně rozložení, barvy, filtrů, vybraných kalendářů a seznamů úloh.</string>
+    <string name="app_description_4000_chars_max_part07">Přizpůsobit barvy a průhlednost různých částí widgetu,
+        jejich textů a pozadí.</string>
+    <string name="app_description_4000_chars_max_part08">Přeskočit seznam událostí.
+        Použijte tlačítko \"Přejít na Dnes\" pro okamžitý návrat do dnešku.</string>
+    <string name="app_description_4000_chars_max_part09">Přizpůsobit velikost textu a tlačítek widgetu.</string>
     <string name="app_description_4000_chars_max_part10">Plně upravitelný widget s alternativním rozložením.</string>
     <string name="app_description_4000_chars_max_part11">Ukazatele pro výstrahy a opakující se události.</string>
     <string name="app_description_4000_chars_max_part12">Uzamknout časové pásmo při cestování do různých časových pásem.</string>
+    <string name="app_description_4000_chars_max_part13">Vypněte záhlaví widgetu, záhlaví, ikony událostí, dny od dneška,
+        atd. a podívejte se, co potřebujete.</string>
     <string name="app_description_4000_chars_max_part16">Skrýt duplicitní události.</string>
+    <string name="app_description_4000_chars_max_part17">Zálohovat a obnovit nastavení,
+        klonovat widgety na stejném nebo jiném zařízení.</string>
     <string name="app_description_4000_chars_max_part14">Android 7+ podporován. Podporuje Android tablety.</string>
+    <string name="compact_layout_title">Kompaktní rozložení</string>
+    <string name="compact_layout_off_desc">Normální místo mezi částmi widgetu</string>
+    <string name="compact_layout_on_desc">Minimální prostor mezi částmi widgetu, tenké okraje</string>
     <!-- Preference frame: Layout -->
     <string name="layout_prefs_desc">Místo, zobrazit a skrýt prvky widgetu</string>
     <string name="layout_prefs_title">Uspořádání</string>
@@ -74,6 +96,8 @@
     <string name="show_event_icon_title">Zobrazit ikonu události</string>
     <string name="show_event_icon_desc">Zobrazit barevný proužek kalendáře / ikonu úlohy</string>
     <string name="entry_date_format">Formát data události</string>
+    <string name="maxlines_title_title">Maximální počet řádků v názvu</string>
+    <string name="maxlines_details_title">Maximální počet řádků v detailech</string>
     <string name="multiline_details_title">Víceřádkový detail</string>
     <string name="multiline_details_desc">Rozdělí čas a polohu na více řádků</string>
     <!-- Date format preference -->
@@ -96,6 +120,19 @@
     <!-- Preference frame: Colors -->
     <string name="colors_prefs_desc">Barvy a průhlednosti textů a pozadí</string>
     <string name="appearance_group_color_title">Barvy</string>
+    <string name="colors_light">Barvy pro světlý motiv</string>
+    <string name="colors_dark">Barvy pro světlý motiv</string>
+    <string name="text_color_source">Jak je definována barva textu</string>
+    <string name="text_color_source_auto">Automatický stínování textu</string>
+    <string name="text_color_source_auto_desc">Stínování textu (bílé, lehké, tmavé nebo černé) je nastaveno automaticky na základě barvy pozadí</string>
+    <string name="text_color_source_shading">Automatický stínování textu</string>
+    <string name="text_color_source_shading_desc">Stínování textu by mělo být nastaveno pro každou část widgetu</string>
+    <string name="text_color_source_color">Přizpůsobit barvy</string>
+    <string name="text_color_source_color_desc">Stínování textu by mělo být nastaveno pro každou část widgetu</string>
+    <string name="text_shadow_title">Stín textu</string>
+    <string name="text_shadow_no_shadow">Žádný stín</string>
+    <string name="text_shadow_dark">Tmavý stín</string>
+    <string name="text_shadow_light">Světlý stín</string>
     <string name="appearance_background_color_title">Barva pozadí </string>
     <string name="appearance_background_color_desc">Nastavit barvu pozadí</string>
     <string name="appearance_past_events_background_color_title">Barva pozadí minulých událostí</string>
@@ -103,23 +140,31 @@
     <string name="todays_events_background_color_title">Barva pozadí dnešních událostí</string>
     <string name="todays_events_background_color_desc">Upravit barvu pozadí dnešních událostí</string>
     <string name="appearance_header_theme_title">Odstín záhlaví widgetu</string>
+    <string name="widget_header_text_color">Barva textu widgetu</string>
     <string name="appearance_header_theme_desc">Zobrazit záhlaví widgetu ve tmavém nebo světlém odstínu</string>
     <string name="widget_header_background_color_desc">Upravit barvu pozadí záhlaví widgetu. Průhledné ve výchozím nastavení</string>
     <string name="widget_header_background_color_title">Barva pozadí widgetu</string>
     <string name="day_header_theme_title">Stínování detailu události</string>
+    <string name="day_header_theme_desc">Zobrazit název události ve tmavém nebo světlém odstínu</string>
+    <string name="day_header_text_color">Barva textu záhlaví</string>
     <string name="appearance_entries_theme_title">Odstín události</string>
+    <string name="event_text_color">Barva textu události</string>
     <string name="appearance_entries_theme_desc">Zobrazit název události ve tmavém nebo světlém odstínu</string>
     <string name="appearance_theme_black">Bílý</string>
     <string name="appearance_theme_dark">Světlý</string>
     <string name="appearance_theme_light">Tmavý</string>
     <string name="appearance_theme_white">Černý</string>
+    <string name="show_day_xy_title">(Den x/y)</string>
+    <string name="show_day_xy_desc">Zobrazit aktuální číslo dne / celkový počet dní u vícedenních událostí</string>
     <!-- Preference frame: Event details -->
     <string name="event_details_prefs">Detaily události</string>
     <string name="event_details_prefs_desc">Nastavení detailů pro zobrazovanou událost</string>
     <string name="event_details_show_end_time_title">Čas ukončení</string>
     <string name="event_details_show_end_time_desc">Ukázat koncový čas události</string>
-    <string name="event_details_show_location_title">Ukázat umístění</string>
+    <string name="event_details_show_location_title">Umístění</string>
     <string name="event_details_show_location_desc">Ukáže nebo skryje umístění události</string>
+    <string name="show_description_title">Popis</string>
+    <string name="show_description_desc">Zobrazit nebo skrýt popis události</string>
     <string name="event_details_fill_all_day_events_title">Vyplnit celodenní události</string>
     <string name="event_details_fill_all_day_events_desc">Zobrazit položku pro každý den celodenní události</string>
     <string name="event_details_indicators">Ikonky</string>
@@ -136,7 +181,8 @@
     <string name="event_details_event_range_title">Časové období</string>
     <string name="event_details_event_range_desc">Nastavení počtu událostí k zobrazení</string>
     <string name="event_range_today">Dnes</string>
-    <string name="event_range_one_day">1 den</string>
+    <string name="event_range_today_and_tomorrow">Dnes a zítra</string>
+    <string name="event_range_one_day">24 hodin</string>
     <string name="event_range_one_week">1 týden</string>
     <string name="event_range_two_weeks">2 týdny</string>
     <string name="event_range_one_month">1 měsíc</string>
@@ -160,9 +206,15 @@
     <string name="ended_six_months_ago">Skončily před 6 měsíci</string>
     <string name="ended_one_year_ago">Skončily před 1 rokem</string>
     <string name="pref_hide_based_on_keywords_title">Skrýt na základě klíčových slov v názvu</string>
+    <string name="pref_show_based_on_keywords_title">Zobrazit na základě klíčových slov v názvu</string>
     <string name="show_only_closest_instance_of_recurring_event">Zobrazit pouze nejbližší výskyt opakované události</string>
     <string name="hide_duplicates">Skrýt duplikáty</string>
+    <string name="max_number_of_events_title">Maximální počet událostí</string>
+    <string name="all_day_events_placement_title">Umístění celodenní události</string>
+    <string name="all_day_events_placement_top_of_the_days_events">Na vrcholu každodenních událostí</string>
+    <string name="all_day_events_placement_bottom_of_the_days_events">Na vrcholu každodenních událostí</string>
     <string name="task_scheduling_title">Plánování úkolů</string>
+    <string name="task_scheduling_date_due">Zobrazit úkoly pod datem zahájení</string>
     <string name="task_scheduling_date_started">Zobrazit úkoly pod datem zahájení</string>
     <string name="tasks_wo_dates_title">Úkoly bez zahájení a termínu</string>
     <string name="tasks_wo_dates_end_of_list">Zobrazit na konci celého seznamu událostí</string>
@@ -170,6 +222,7 @@
     <string name="tasks_wo_dates_hide">Skrýt</string>
     <string name="filter_mode">Řešení problémů s filtry</string>
     <string name="filter_mode_normal">Normální filtrování</string>
+    <string name="filter_mode_debug">Debug filtering</string>
     <string name="filter_mode_no_filtering">Ignorovat všechny filtry (vypněte je)</string>
     <!-- Preference frame: Calendars and Task Lists -->
     <string name="calendars_prefs">Kalendáře</string>
@@ -182,9 +235,15 @@
     <string name="other_prefs_title">Další nastavení</string>
     <string name="appearance_prefs">Vzhled</string>
     <string name="appearance_prefs_desc">Nastavení vzhledu widgetu</string>
+    <string name="buttons_size_title">Velikost tlačítek</string>
+    <string name="buttons_size_desc">Nastavit velikost tlačítek</string>
     <string name="appearance_text_size_title">Velikost textu</string>
     <string name="appearance_text_size_desc">Nastavit velikost textu</string>
     <string name="appearance_text_size_very_small">Velmi malá</string>
+    <string name="different_colors_for_dark_title">Různé barvy pro tmavé téma systému Android</string>
+    <string name="different_colors_for_dark_off_desc">Barvy jsou stejné</string>
+    <string name="different_colors_for_dark_on_desc">Zapněte/vypněte systémový tmavý motiv pro nastavení barvy
+        pro tmavý/světlý motiv.</string>
     <string name="appearance_text_size_small">Malá</string>
     <string name="appearance_text_size_medium">Střední</string>
     <string name="appearance_text_size_large">Velká</string>
@@ -197,6 +256,7 @@
     <string name="lock_time_zone_off_desc">Odemčené, aktuální zóna: %s</string>
     <string name="lock_time_zone_on_desc">Uzamčeno na %s</string>
     <string name="lock_time_zone_title">Zamknout časové pásmo</string>
+    <string name="start_hour_of_day">Počáteční hodina dne</string>
     <string name="snapshot_mode">Zamknout seznam událostí (režim snímků)</string>
     <string name="snapshot_mode_live_data">Živá data ze skutečných zdrojů</string>
     <string name="snapshot_mode_time">Snímek jako v době, kdy byl pořízen: %s</string>
@@ -217,4 +277,5 @@
     <string name="backup_settings_title">Záloha nastavení</string>
     <string name="backup_settings_desc">Totéž jako \"Sdílet události a nastavení pro ladění\", ale neobsahuje události</string>
     <string name="restore_settings_title">Obnovit nastavení ze zálohy</string>
+    <string name="restore_settings_desc">Nastavení každého widgetu programu ToDo by mělo být obnoveno samostatně</string>
 </resources>

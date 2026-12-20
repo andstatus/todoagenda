@@ -18,30 +18,62 @@
     <string name="no_title">(ingen rubrik)</string>
     <string name="grant_permissions">Bevilja behörighet</string>
     <string name="grant_permissions_verbose">Widget kräver behörighet för att läsa kalendrar.\nTryck här för att bevilja behörighet.</string>
+    <string name="dont_ask_for_permissions">Begär inte tillstånd längre</string>
     <string name="past_header">Tidigare och senast</string>
     <string name="end_of_list_header">Andra händelser</string>
+    <string name="permissions_justification">Välkommen till Todo Agenda, enkel åtkomst till dina kalendrar och uppgifter.\n\n
+        För att få ut det mesta av widgeten behöver du ge den åtkomst till dina kalendrar och uppgifter.</string>
     <string name="no_widgets_found">Var vänlig lägg till en \"ToDo Agenda\" widget från hemskärmen på din enhet först.</string>
     <string name="select_a_widget_to_configure">Välj en widget att konfigurera</string>
     <string name="close">Stäng</string>
     <string name="go_to_home_screen">Gå till hemskärmen</string>
     <string name="loading_with_dots">Laddar...</string>
+    <string name="widget_header">Widgetens rubrik</string>
+    <string name="day_header">Dagens rubrik</string>
     <string name="event_entry">Lägg till händelse</string>
     <string name="todays_events">Dagens händelser</string>
     <string name="future_events">Kommande händelser</string>
     <string name="not_found">Hittades inte</string>
+    <string name="app_description_80_chars_max">Hemskärmswidgetar som visar händelser från valda kalendrar och uppgiftslistor</string>
+    <string name="app_description_4000_chars_max_part01">Todo Agenda är hemskärmswidgetar för din Android-enhet.
+        Varje widget har sina egna inställningar och visar konfigurerade listor över kalenderhändelser och uppgifter
+        så att du enkelt kan se dina inlämningsdatum, nuvarande och kommande möten.</string>
     <!-- Descriptions for app markets -->
     <string name="app_description_4000_chars_max_part02">Funktioner</string>
     <string name="app_description_4000_chars_max_part15">Ingen reklam. Fri och öppen källkod.</string>
+    <string name="app_description_4000_chars_max_part03">Visar händelser från dina kalendrar och uppgiftslistor
+        för de valda perioderna i det förflutna och i framtiden.</string>
+    <string name="app_description_4000_chars_max_part04">Uppdaterar automatiskt när du lägger till/tar bort/ändrar en händelse.
+        Eller så kan du uppdatera listan direkt.</string>
     <string name="app_description_4000_chars_max_part05">Välj endast de kalendrar och uppgiftslistor
         som du vill se i widgeten.</string>
+    <string name="app_description_4000_chars_max_part06">Skapa flera widgetar om det behövs. Varje widget har sina egna inställningar
+        för layouter, färger, filter, valda kalendrar och uppgiftslistor.</string>
+    <string name="app_description_4000_chars_max_part07">Anpassa färger och genomskinlighet för olika delar av widgetarna,
+        som texter och bakgrunder.</string>
+    <string name="app_description_4000_chars_max_part08">Bläddra igenom listan över händelser.
+        Använd knappen \"Gå till idag\" för att direkt återvända till idag.</string>
+    <string name="app_description_4000_chars_max_part10">Helt skalbar widget med alternativa layouter.</string>
+    <string name="app_description_4000_chars_max_part11">Indikatorer för alarm och återkommande händelser.</string>
     <string name="app_description_4000_chars_max_part09">Anpassa textstorleken på widgeten.</string>
     <string name="app_description_4000_chars_max_part12">Lås tidszon när du reser till olika tidszoner.</string>
+    <string name="app_description_4000_chars_max_part13">Stäng av rubriker, händelseikoner, dagar från idag,
+        osv. och visa bara det nödvändigaste.</string>
     <string name="app_description_4000_chars_max_part16">Dölj duplicerade händelser.</string>
+    <string name="app_description_4000_chars_max_part17">Säkerhetskopiera och återställ inställningar,
+        klona widgetar till samma eller en annan enhet.</string>
     <string name="app_description_4000_chars_max_part14">Android 7+ stöds. Stöder Android-surfplattor.</string>
+    <string name="compact_layout_title">Kompakt layout</string>
+    <string name="compact_layout_off_desc">Normalt avstånd mellan widgetdelar</string>
+    <string name="compact_layout_on_desc">Minimalt avstånd mellan widgetdelar, tunna kanter</string>
+    <string name="layout_prefs_desc">Placera, visa och dölj widget-delar</string>
     <!-- Preference frame: Layout -->
     <string name="layout_prefs_title">Layout</string>
+    <string name="widget_header_layout">Layout för widgetens rubrik</string>
     <string name="pref_event_entry_layout_title">Upplägg av händelsen</string>
     <string name="default_multiline_layout">Tid under titel</string>
+    <string name="widget_header_date_format">Datumformat för widgetens rubrik</string>
+    <string name="default_value">Standard</string>
     <string name="single_line_layout">Alla i en rad</string>
     <string name="two_rows_layout">Tvåradig layout</string>
     <string name="hidden">Dold</string>
@@ -50,36 +82,69 @@
     <string name="appearance_day_header_alignment_left">Vänster</string>
     <string name="appearance_day_header_alignment_center">Mitten</string>
     <string name="appearance_day_header_alignment_right">Höger</string>
+    <string name="horizontalLineBelowDayHeader">Horisontell linje under dagens rubrik</string>
     <string name="appearance_multiline_title_title">Flerradig titel</string>
     <string name="appearance_multiline_title_desc">Fördela titeln över flera rader</string>
     <string name="appearance_show_days_without_events_title">Visa dagar utan händelser</string>
     <string name="appearance_show_days_without_events_desc">Visa rubriker för dagar utan händelser</string>
     <string name="appearance_show_day_headers_title">Visa DagsRubriker</string>
     <string name="appearance_show_day_headers_desc">Visa DagsRubriker alla dagar</string>
+    <string name="day_header_date_format">Datumformat för dagens rubrik</string>
+    <string name="show_past_events_under_one_header_title">Rubrik för tidigare / förfallna händelser</string>
+    <string name="show_past_events_under_one_header_desc">Visa alla tidigare händelser under en och samma rubrik</string>
     <string name="show_event_icon_title">Visa händelseikon</string>
+    <string name="show_event_icon_desc">Visa kalenderns färgfält / Aktivitetsikon för händelser</string>
+    <string name="entry_date_format">Format för händelsens datum</string>
+    <string name="maxlines_details_title">Högsta antal linjer i detaljerna</string>
+    <string name="multiline_details_title">Beskrivning på flera rader</string>
+    <string name="multiline_details_desc">Fördela händelsens tid och plats över flera rader</string>
     <!-- Date format preference -->
     <string name="simple_options">Enkla alternativ</string>
+    <string name="date_format_default_weekday">Standard med Veckodag</string>
+    <string name="date_format_default_ytt">Standard med igår, idag och imorgon</string>
+    <string name="date_format_default_days">Standard med antal dagar till händelse</string>
+    <string name="appearance_abbreviate_dates_title">Förkortat datum med Veckodag</string>
     <string name="appearance_abbreviate_dates_desc">Använd trebokstavsformat för datum</string>
+    <string name="date_format_number_of_days_to_event">Antal dagar till händelse</string>
     <string name="date_format_day_in_month">Dag i månaden</string>
     <string name="date_format_month_day">Månad-dag</string>
     <string name="date_format_week_in_year">Vecka i året</string>
     <string name="pattern_example">Exempel på mönster</string>
     <string name="custom_pattern">Anpassat mönster</string>
+    <string name="sample_date">Exempeldatum (i formatet yyyy-MM-dd)</string>
     <string name="result_formatted_date">Resultat, formaterat datum</string>
     <string name="N_days_ago">%d dagar sedan</string>
     <string name="in_N_days">om %d dagar</string>
     <!-- Preference frame: Colors -->
     <string name="colors_prefs_desc">Färger och opacitet på texter och bakgrunder</string>
     <string name="appearance_group_color_title">Färger</string>
+    <string name="colors_light">Färger för ljust tema</string>
+    <string name="colors_dark">Färger för mörkt tema</string>
+    <string name="text_color_source">Hur textfärgen väljs</string>
+    <string name="text_color_source_auto">Automatisk textfärg</string>
+    <string name="text_color_source_auto_desc">Textfärg (vit, ljus, mörk eller svart) ställs in automatiskt baserat på bakgrundsfärg</string>
+    <string name="text_color_source_shading">Manuell textfärg</string>
+    <string name="text_color_source_shading_desc">Textfärg ställs in för varje del av widgeten</string>
+    <string name="text_color_source_color">Anpassa textfärger</string>
+    <string name="text_color_source_color_desc">Textfärg ställs in för varje del av widgeten</string>
+    <string name="text_shadow_title">Textskugga</string>
+    <string name="text_shadow_light">Mörk skugga</string>
     <string name="appearance_background_color_title">Bakgrundsfärg</string>
     <string name="appearance_background_color_desc">Justera bakgrundsfärg</string>
     <string name="appearance_past_events_background_color_title">Bakgrundsfärg för tidigare händelser</string>
     <string name="appearance_past_events_background_color_desc">Justera bakgrundsfärg för tidigare händelser</string>
-    <string name="todays_events_background_color_title">Dagens händelsers bakgrundsfärg</string>
-    <string name="todays_events_background_color_desc">Justera bakgrundsfärg på dagens händelser</string>
+    <string name="todays_events_background_color_title">Bakgrundsfärg för dagens händelser</string>
+    <string name="todays_events_background_color_desc">Justera bakgrundsfärg för dagens händelser</string>
     <string name="appearance_header_theme_title">Applikationsrubrikens skuggning</string>
-    <string name="appearance_header_theme_desc">Visa applikationens rubrik med ljus eller mörk skugga</string>
-    <string name="appearance_entries_theme_title">Händelsens skuggning</string>
+    <string name="widget_header_text_color">Textfärg för widgetens rubrik</string>
+    <string name="appearance_header_theme_desc">Visa widgetens rubrik med ljus eller mörk skugga</string>
+    <string name="widget_header_background_color_desc">Justera färg på widgetens rubrik. Genomskinlig som standard</string>
+    <string name="widget_header_background_color_title">Bakgrundsfärg för widgetens rubrik</string>
+    <string name="day_header_theme_title">Textfärg för dagens rubrik</string>
+    <string name="day_header_theme_desc">Visa dagens rubrik med ljus eller mörk skugga</string>
+    <string name="day_header_text_color">Textfärg för dagens rubrik</string>
+    <string name="appearance_entries_theme_title">Händelsens färg</string>
+    <string name="event_text_color">Färg på händelsetext</string>
     <string name="appearance_entries_theme_desc">Visa händelsens text med ljus eller mörk skugga</string>
     <string name="appearance_theme_black">Vitt</string>
     <string name="appearance_theme_dark">Ljust</string>
@@ -90,8 +155,10 @@
     <string name="event_details_prefs_desc">Konfigurera vilket innehåll som skall visas för en händelse</string>
     <string name="event_details_show_end_time_title">Sluttid</string>
     <string name="event_details_show_end_time_desc">Visa händelsens sluttid</string>
-    <string name="event_details_show_location_title">Visa plats</string>
+    <string name="event_details_show_location_title">Plats</string>
     <string name="event_details_show_location_desc">Visa eller dölj händelsens plats</string>
+    <string name="show_description_title">Visa beskrivning</string>
+    <string name="show_description_desc">Visa eller dölj eventets beskrivning</string>
     <string name="event_details_fill_all_day_events_title">Fyll heldagsaktiviteter</string>
     <string name="event_details_fill_all_day_events_desc">Visa en post för varje dag av en heldagshändelse</string>
     <string name="event_details_indicators">Tecken</string>
@@ -108,7 +175,8 @@
     <string name="event_details_event_range_title">Datumområde</string>
     <string name="event_details_event_range_desc">Konfigurera antal händelser som skall visas</string>
     <string name="event_range_today">Idag</string>
-    <string name="event_range_one_day">En dag</string>
+    <string name="event_range_today_and_tomorrow">Idag och imorgon</string>
+    <string name="event_range_one_day">24 timmar</string>
     <string name="event_range_one_week">En vecka</string>
     <string name="event_range_two_weeks">Två veckor</string>
     <string name="event_range_one_month">En månad</string>
@@ -132,20 +200,29 @@
     <string name="ended_six_months_ago">Avslutades för sex månader sedan</string>
     <string name="ended_one_year_ago">Avslutades för ett år sedan</string>
     <string name="pref_hide_based_on_keywords_title">Dölj baserat på nyckelord i en titel</string>
-    <string name="show_only_closest_instance_of_recurring_event">Visa endast det närmaste datum av ett återkommande händelse</string>
+    <string name="pref_show_based_on_keywords_title">Visning grundad på nyckelorden</string>
+    <string name="show_only_closest_instance_of_recurring_event">Visa endast det närmaste datumet för en återkommande händelse</string>
     <string name="hide_duplicates">Dölj dubbletter</string>
+    <string name="all_day_events_placement_title">Placering av heldagshändelser</string>
+    <string name="all_day_events_placement_top_of_the_days_events">Högst upp i dagens händelser</string>
+    <string name="all_day_events_placement_bottom_of_the_days_events">Längst ner i dagens händelser</string>
     <string name="task_scheduling_title">Schemaläggning av uppgifter</string>
+    <string name="task_scheduling_date_due">Placera uppgifter under förfallodatum</string>
+    <string name="task_scheduling_date_started">Placera uppgifter under startdatum</string>
     <string name="tasks_wo_dates_title">Uppgifter utan start- och förfallodatum</string>
+    <string name="tasks_wo_dates_end_of_list">Visa i slutet av hela händelselistan</string>
     <string name="tasks_wo_dates_end_of_today">Visa i slutet av idag</string>
     <string name="tasks_wo_dates_hide">Dölj</string>
     <string name="filter_mode">Felsökning av filter</string>
     <string name="filter_mode_normal">Normal filtrering</string>
+    <string name="filter_mode_debug">Felsökningsfilter</string>
     <string name="filter_mode_no_filtering">Ignorera alla filter (stäng av dem)</string>
     <!-- Preference frame: Calendars and Task Lists -->
     <string name="calendars_prefs">Kalendrar</string>
     <string name="calendars_prefs_desc">Välj kalendrar som skall visas</string>
     <string name="task_source_opentasks">OpenTasks (av dmfs GmbH)</string>
     <string name="task_source_samsung">Samsung Kalender</string>
+    <string name="device_default">Standard för enheten</string>
     <!-- Preference frame: Other -->
     <string name="other_prefs_desc">Storlek, datum och tidsformat, etc.</string>
     <string name="other_prefs_title">Övriga inställningar</string>
@@ -154,6 +231,10 @@
     <string name="appearance_text_size_title">Textstorlek</string>
     <string name="appearance_text_size_desc">Justera textstorleken</string>
     <string name="appearance_text_size_very_small">Mycket liten</string>
+    <string name="different_colors_for_dark_title">Andra färger för mörkt tema i Android</string>
+    <string name="different_colors_for_dark_off_desc">Färgerna är samma</string>
+    <string name="different_colors_for_dark_on_desc">Byt mellan ljust och mörkt tema i Android för att ändra färg
+        för ljust respektive mörkt tema.</string>
     <string name="appearance_text_size_small">Liten</string>
     <string name="appearance_text_size_medium">Medium</string>
     <string name="appearance_text_size_large">Stor</string>
@@ -168,6 +249,10 @@
     <string name="lock_time_zone_title">Lås tidszon</string>
     <string name="snapshot_mode">Lås lista över händelser (Snapshotläge)</string>
     <string name="snapshot_mode_live_data">Live-data från riktiga källor</string>
+    <string name="snapshot_mode_time">Visa snapshot från när den togs: %s</string>
+    <string name="snapshot_mode_now">Visa sparad snapshot vid nuvarande tidpunkt (tagen %s)</string>
+    <string name="refresh_period_minutes">Automatisk uppdateringsperiod, i minuter</string>
+    <string name="refresh_period_minutes_desc">Uppdatera widgeten automatiskt var %d :e minut</string>
     <!-- Preference frame: Feedback and Backup -->
     <string name="feedback_prefs">Feedback och säkerhetskopiering</string>
     <string name="feedback_prefs_desc">Kontakta oss, säkerhetskopiera och återställ inställningar</string>
@@ -176,6 +261,11 @@
     <string name="feedback_play_store_desc">Recensera på Google Play Store</string>
     <string name="feedback_play_store_title">Gå till applikationen på Google Play Store</string>
     <string name="refresh_desc">Uppdatera</string>
+    <string name="share_events_for_debugging_desc">Skapa en rapport för att hjälpa utvecklare att felsöka problem.
+        Filtrera bort vissa händelser för att skydda din integritet innan du delar, tack</string>
+    <string name="share_events_for_debugging_title">Dela händelser och inställningar för felsökning</string>
     <string name="backup_settings_title">Säkerhetskopieringsinställningar</string>
+    <string name="backup_settings_desc">Samma som \"Dela händelser och inställningar för felsökning\", fast innehåller inte händelser</string>
     <string name="restore_settings_title">Återställ inställningar från en säkerhetskopia</string>
+    <string name="restore_settings_desc">Inställningar för varje ToDo Agenda widget bör återställas separat</string>
 </resources>

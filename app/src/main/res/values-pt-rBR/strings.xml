@@ -18,6 +18,7 @@
     <string name="no_title">(Sem título)</string>
     <string name="grant_permissions">Conceder permissões</string>
     <string name="grant_permissions_verbose">O Widget requer permissão para ler calendários.\nToque aqui para conceder permissão.</string>
+    <string name="dont_ask_for_permissions">Não perguntar novamente sobre permissões</string>
     <string name="past_header">Anteriores</string>
     <string name="end_of_list_header">Outros eventos</string>
     <string name="permissions_justification">Bem vindo ao Widget de Calendário, o acesso fácil ao seu calendário.\n\nPara aproveitar ao máximo o widget você precisa conceder acesso ao seu calendário.</string>
@@ -46,8 +47,8 @@
         que você deseja ver no widget.</string>
     <string name="app_description_4000_chars_max_part06">Crie vários widgets, se você precisar. Cada widget tem suas próprias configurações,
         incluindo layouts, cores, filtros e calendários selecionados.</string>
-    <string name="app_description_4000_chars_max_part07">Personalize cores de fundo e transparência
-        de diferentes partes, sombreamento branco e preto para textos.</string>
+    <string name="app_description_4000_chars_max_part07">Personaliza as cores e transparência de diferentes partes do widget,
+         dos textos aos planos de fundo.</string>
     <string name="app_description_4000_chars_max_part08">Role pela lista de eventos.
         Use o botão \"Ir para Hoje\" para retornar ao dia atual.</string>
     <string name="app_description_4000_chars_max_part09">Ajuste o tamanho do texto do widget.</string>
@@ -92,6 +93,8 @@
     <string name="show_event_icon_title">Mostrar ícone de evento</string>
     <string name="show_event_icon_desc">Mostrar cores do Calendário / Ícone da tarefa para evento</string>
     <string name="entry_date_format">Formato de data de entrada</string>
+    <string name="maxlines_title_title">Número máximo de linhas em um título</string>
+    <string name="maxlines_details_title">Número máximo de linhas nos detalhes</string>
     <string name="multiline_details_title">Detalhes em várias linhas</string>
     <string name="multiline_details_desc">Distribuir hora e localização do evento em várias linhas</string>
     <!-- Date format preference -->
@@ -120,6 +123,17 @@
     <string name="appearance_group_color_title">Cores</string>
     <string name="colors_light">Cores do tema Claro</string>
     <string name="colors_dark">Cores do tema Escuro</string>
+    <string name="text_color_source">Como é definida a cor do texto</string>
+    <string name="text_color_source_auto">Sombreamento automático de texto</string>
+    <string name="text_color_source_auto_desc">A sombra de texto (Branco, Claro, Escuro ou Preto) é definida automaticamente baseada na cor de fundo</string>
+    <string name="text_color_source_shading">Sombreamento manual de texto</string>
+    <string name="text_color_source_shading_desc">Sombra de texto deve ser definida para cada parte do widget</string>
+    <string name="text_color_source_color">Cores de texto personalizadas</string>
+    <string name="text_color_source_color_desc">A cor de texto deve ser definida para cada parte do widget</string>
+    <string name="text_shadow_title">Sombra do texto</string>
+    <string name="text_shadow_no_shadow">Sem sombra</string>
+    <string name="text_shadow_dark">Sombra escura</string>
+    <string name="text_shadow_light">Sombra clara</string>
     <string name="appearance_background_color_title">Cor do fundo</string>
     <string name="appearance_background_color_desc">Ajustar a cor de fundo</string>
     <string name="appearance_past_events_background_color_title">Cor de fundo de eventos passados</string>
@@ -127,12 +141,15 @@
     <string name="todays_events_background_color_title">Cor de fundo dos eventos de hoje</string>
     <string name="todays_events_background_color_desc">Ajustar cor de fundo dos eventos de hoje</string>
     <string name="appearance_header_theme_title">Sombreado do cabeçalho do Widget</string>
+    <string name="widget_header_text_color">Cor do texto do cabeçalho do widget</string>
     <string name="appearance_header_theme_desc">Mostrar cabeçalho do widget com sombra escura ou clara</string>
     <string name="widget_header_background_color_desc">Ajustar cor do cabeçalho do widget. Transparente por padrão</string>
     <string name="widget_header_background_color_title">Cor de fundo do cabeçalho do widget</string>
     <string name="day_header_theme_title">Sombreamento de texto do cabeçalho do Dia</string>
     <string name="day_header_theme_desc">Mostrar texto do cabeçalho do dia em tom escuro ou claro</string>
+    <string name="day_header_text_color">Cor do texto do cabeçalho do dia</string>
     <string name="appearance_entries_theme_title">Sombreamento do evento</string>
+    <string name="event_text_color">Cor do texto do evento</string>
     <string name="appearance_entries_theme_desc">Mostrar texto com sombra escura ou clara</string>
     <string name="appearance_theme_black">Branco</string>
     <string name="appearance_theme_dark">Claro</string>
@@ -143,8 +160,10 @@
     <string name="event_details_prefs_desc">Configurar quais os detalhes do evento a mostrar</string>
     <string name="event_details_show_end_time_title">Tempo final</string>
     <string name="event_details_show_end_time_desc">Mostrar o tempo final do evento</string>
-    <string name="event_details_show_location_title">Mostrar Local</string>
+    <string name="event_details_show_location_title">Local</string>
     <string name="event_details_show_location_desc">Mostrar ou ocultar o local do evento</string>
+    <string name="show_description_title">Descrição</string>
+    <string name="show_description_desc">Mostrar ou ocultar a descrição do evento</string>
     <string name="event_details_fill_all_day_events_title">Preencher todos os eventos do dia</string>
     <string name="event_details_fill_all_day_events_desc">Mostrar uma entrada para cada dia de um evento de dia todo</string>
     <string name="event_details_indicators">Indicadores</string>
@@ -161,7 +180,8 @@
     <string name="event_details_event_range_title">Período</string>
     <string name="event_details_event_range_desc">Configurar o número de eventos a mostrar</string>
     <string name="event_range_today">Hoje</string>
-    <string name="event_range_one_day">Um dia</string>
+    <string name="event_range_today_and_tomorrow">Hoje e amanhã</string>
+    <string name="event_range_one_day">24 horas</string>
     <string name="event_range_one_week">Uma semana</string>
     <string name="event_range_two_weeks">Duas semanas</string>
     <string name="event_range_one_month">Um mês</string>
@@ -185,6 +205,7 @@
     <string name="ended_six_months_ago">Finalizado há 6 meses</string>
     <string name="ended_one_year_ago">Finalizado há 1 ano</string>
     <string name="pref_hide_based_on_keywords_title">Ocultar baseado em palavras-chave em um título</string>
+    <string name="pref_show_based_on_keywords_title">Mostrar com base em palavras-chave em um título</string>
     <string name="show_only_closest_instance_of_recurring_event">Mostrar apenas a instância mais próxima de um evento recorrente</string>
     <string name="hide_duplicates">Ocultar duplicados</string>
     <string name="all_day_events_placement_title">Colocação de eventos de dia inteiro</string>
@@ -246,6 +267,6 @@
     <string name="share_events_for_debugging_title">Compartilhar eventos e configurações para depuração</string>
     <string name="backup_settings_title">Configurações de Backup</string>
     <string name="backup_settings_desc">O mesmo que \"Compartilhar eventos para depuração\", mas não contém eventos</string>
-    <string name="restore_settings_title">Restaurar configurações de um backup</string>
-    <string name="restore_settings_desc">As configurações de cada widget de Todo Agenda devem ser restauradas separadamente</string>
+    <string name="restore_settings_title">Restaurar as configurações de um backup</string>
+    <string name="restore_settings_desc">As configurações de cada \'\'To Do\'\' de Toda a Agenda devem ser restauradas separadamente</string>
 </resources>

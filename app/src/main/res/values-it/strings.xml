@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Agenda Todo</string>
-    <string name="widget_name">Agenda Todo</string>
+    <string name="app_name">Todo Agenda</string>
+    <string name="widget_name">Todo Agenda</string>
     <string name="widget_instance_name">Nome del Widget</string>
     <string name="yesterday">Ieri</string>
     <string name="today">Oggi</string>
@@ -12,16 +12,18 @@
     <string name="open_prefs_desc">Apri i settaggi di Calendar Widget</string>
     <string name="go_to_today">Vai a oggi</string>
     <string name="add_event_desc">Aggiungi evento al calendario</string>
+    <string name="add_task_desc">Aggiungi nuova attività</string>
     <string name="indicator_alarm">Mostra se l\'evento ha un allarme</string>
     <string name="indicator_recurring">Mostra se l\'evento è ricorrente</string>
     <string name="no_title">(Nessun titolo)</string>
     <string name="grant_permissions">Dai i permessi</string>
     <string name="grant_permissions_verbose">Il widget chiede il permesso di leggere i calendari e i compiti.\nTocca qui per autorizzarlo</string>
+    <string name="dont_ask_for_permissions">Non chiedere più i permessi</string>
     <string name="past_header">Trascorsi non completati</string>
     <string name="end_of_list_header">Altri eventi</string>
-    <string name="permissions_justification">Benvenuto in Todo Agenda, facile accesso a calendario e attività.
-Per ottenere il massimo dal widget è necessario autorizzare l\'accesso ai calendari ed alle attività.</string>
-    <string name="no_widgets_found">Per prima cosa aggiungere il widget \"Todo Agenda\" alla pagina Home del tuo dispositivo.</string>
+    <string name="permissions_justification">Ti diamo il benvenuto in Todo Agenda, facile accesso a calendari e attività.\n\n
+        Per ottenere il massimo dal widget, autorizza l\'accesso ai calendari e alle attività.</string>
+    <string name="no_widgets_found">Per prima cosa, aggiungi il widget \"Todo Agenda\" alla pagina Home del tuo dispositivo.</string>
     <string name="select_a_widget_to_configure">Seleziona un widget da configurare</string>
     <string name="close">Chiudi</string>
     <string name="go_to_home_screen">Vai alla schermata home</string>
@@ -30,21 +32,25 @@ Per ottenere il massimo dal widget è necessario autorizzare l\'accesso ai calen
     <string name="day_header">Intestazione del giorno</string>
     <string name="event_entry">Immetti evento</string>
     <string name="todays_events">Eventi di oggi</string>
+    <string name="ongoing_events">Eventi in corso</string>
     <string name="future_events">Eventi futuri</string>
     <string name="not_found">Non trovato</string>
+    <string name="day">Giorno</string>
     <!-- Descriptions for app markets -->
-    <string name="app_description_80_chars_max">Widget per la videata Home che mostra eventi dai calendari selezionati e l\'elenco delle attività</string>
-    <string name="app_description_4000_chars_max_part01">Todo Agenda è un widget per la videata home del tuo dispositivo Android.
-Ogni widget ha le proprie impostazioni e mostra le liste e le attività come configurate in modo da poter facilmente dare un\'occhiata agli appuntamenti, passati, presenti e futuri.</string>
+    <string name="app_description_80_chars_max">Widget della schermata Home con eventi da calendari e liste attività selezionati</string>
+    <string name="app_description_4000_chars_max_part01">Todo Agenda è una raccolta di widget per la schermata Home del tuo dispositivo Android.
+        Ciascun widget ha le proprie impostazioni e mostra gli eventi dei calendari e le attività come
+        configurati in modo da poter facilmente dare un\'occhiata agli appuntamenti passati, presenti e futuri.</string>
     <string name="app_description_4000_chars_max_part02">Funzioni</string>
     <string name="app_description_4000_chars_max_part15">Nessuna pubblicità. Free e Open Source.</string>
     <string name="app_description_4000_chars_max_part03">Mostra gli eventi del tuo calendario e le attività per il periodo selezionato nel passato e nel futuro.</string>
     <string name="app_description_4000_chars_max_part04">Si aggiorna automaticamente aggiungendo/cancellando o modificando un evento, è possibile anche l\'aggiornamento manuale immediato.</string>
     <string name="app_description_4000_chars_max_part05">Selezionare solo i calendari e le attività che si vuole siano mostrate nel widget.</string>
     <string name="app_description_4000_chars_max_part06">Create widget multipli, ognuno con le proprie impostazioni, aspetto, colori, filtri calendari e attività.</string>
-    <string name="app_description_4000_chars_max_part07">Personalizza colori di sfondo e trasparenza delle parti del widget nonchè l\'ombreggiatuta del testo nera e bianca.</string>
+    <string name="app_description_4000_chars_max_part07">Personalizza i colori e la trasparenza delle diverse parti dei widget,
+        dei loro testi e sfondi.</string>
     <string name="app_description_4000_chars_max_part08">Muoversi all\'interno della lista di eventi. Usare il bottone \"Vai a oggi\" per tornare immediatamente agli eventi del giorno.</string>
-    <string name="app_description_4000_chars_max_part09">Personalizza le dimensioni del testo del widget.</string>
+    <string name="app_description_4000_chars_max_part09">Personalizza la dimensione del testo e dei pulsanti del widget.</string>
     <string name="app_description_4000_chars_max_part10">Widget ridimensionabile con layouts alternativi.</string>
     <string name="app_description_4000_chars_max_part11">Indicatore per gli allarmi e gli eventi ricorrenti.</string>
     <string name="app_description_4000_chars_max_part12">Possibilità di bloccare il fuso orario quando si viaggia in zone con orario differente.</string>
@@ -52,6 +58,9 @@ Ogni widget ha le proprie impostazioni e mostra le liste e le attività come con
     <string name="app_description_4000_chars_max_part16">Nasconde gli eventi doppi.</string>
     <string name="app_description_4000_chars_max_part17">Salva e ripristina le impostazioni, clona i widget sul dispositivo stesso o su altri.</string>
     <string name="app_description_4000_chars_max_part14">Supporta Android 4 e superiore. Supporta tablets Android.</string>
+    <string name="compact_layout_title">Layout compatto</string>
+    <string name="compact_layout_off_desc">Spazio normale tra le parti del widget</string>
+    <string name="compact_layout_on_desc">Spazio minimo tra le parti del widget, bordi sottili</string>
     <!-- Preference frame: Layout -->
     <string name="layout_prefs_desc">Imposta, mostra o nascondi elementi</string>
     <string name="layout_prefs_title">Aspetto</string>
@@ -81,8 +90,20 @@ Ogni widget ha le proprie impostazioni e mostra le liste e le attività come con
     <string name="show_event_icon_title">Mostra icona dell\'evento</string>
     <string name="show_event_icon_desc">Mostra barra colorata del calendario/icona dell\'attività per l\'evento</string>
     <string name="entry_date_format">Formato data d\'ingresso</string>
+    <string name="maxlines_title_title">Numero massimo di righe in un titolo</string>
+    <string name="maxlines_details_title">Numero massimo di righe nei dettagli</string>
     <string name="multiline_details_title">Dettagli multilinea</string>
     <string name="multiline_details_desc">Distribuisci durata e ubicazione evento su più righe</string>
+    <string name="show_current_time_line_title">Mostra linea per ora corrente</string>
+    <string name="show_current_time_line_desc">Mostra una linea orizzontale che rappresenta l\'ora corrente</string>
+    <string name="last_entry_title">Fine voce dell\'elenco dopo un elenco di eventi</string>
+    <string name="last_entry_with_message">Viene visualizzata une voce con un messaggio descrittivo</string>
+    <string name="last_entry_empty">Viene visualizzata una voce vuota (area vuota)</string>
+    <string name="last_entry_hidden">La voce è nascosta</string>
+    <string name="end_of_list">(Fine dell\'elenco)</string>
+    <string name="other_widget_parts">Altre parti del widget</string>
+    <string name="show_time_until_title">Mostra tempo fine a</string>
+    <string name="show_time_until_desc">Tempo fino a indicatore per il prossimo evento</string>
     <!-- Date format preference -->
     <string name="simple_options">Semplici opzioni</string>
     <string name="date_format_default_weekday">Predefinito con Weekday</string>
@@ -100,9 +121,23 @@ Ogni widget ha le proprie impostazioni e mostra le liste e le attività come con
     <string name="result_formatted_date">Risultato, data formattata</string>
     <string name="N_days_ago">%d giorni fa</string>
     <string name="in_N_days">In %d giorni</string>
+    <string name="in_HH_mm">In %1$02d:%2$02d</string>
     <!-- Preference frame: Colors -->
     <string name="colors_prefs_desc">Colore e trasparenza dei testi e dello sfondo</string>
     <string name="appearance_group_color_title">Colori</string>
+    <string name="colors_light">Colori per tema chiaro</string>
+    <string name="colors_dark">Colori per tema scuro</string>
+    <string name="text_color_source">Come è definito il colore del testo</string>
+    <string name="text_color_source_auto">Ombreggiatura testo automatica</string>
+    <string name="text_color_source_auto_desc">L\'ombreggiatura del testo (bianco, chiaro, scuro o nero) è impostata automaticamente in base al colore di sfondo</string>
+    <string name="text_color_source_shading">Ombreggiatura testo manuale</string>
+    <string name="text_color_source_shading_desc">L\'ombreggiatura del testo deve essere impostata per ogni parte del widget</string>
+    <string name="text_color_source_color">Colori testo personalizzati</string>
+    <string name="text_color_source_color_desc">Il colore del testo deve essere impostato per ogni parte del widget</string>
+    <string name="text_shadow_title">Ombra del testo</string>
+    <string name="text_shadow_no_shadow">Senza ombra</string>
+    <string name="text_shadow_dark">Ombra scuro</string>
+    <string name="text_shadow_light">Ombra chiaro</string>
     <string name="appearance_background_color_title">Sfondo trasparente</string>
     <string name="appearance_background_color_desc">Imposta la trasparenza dello sfondo</string>
     <string name="appearance_past_events_background_color_title">Colore di sfondo degli eventi passati</string>
@@ -110,24 +145,36 @@ Ogni widget ha le proprie impostazioni e mostra le liste e le attività come con
     <string name="todays_events_background_color_title">Colore sfondo per gli eventi di oggi</string>
     <string name="todays_events_background_color_desc">Modifica colore sfondo per gli eventi di oggi</string>
     <string name="appearance_header_theme_title">Ombreggiatura del titolo del widget</string>
+    <string name="widget_header_text_color">Colore testo intestazione widget</string>
     <string name="appearance_header_theme_desc">Mostra l\'intestazione del widget con una ombreggiatura chiara o scura</string>
     <string name="widget_header_background_color_desc">Modifica colore della testata. Default trasparente</string>
     <string name="widget_header_background_color_title">Colore sfondo della testata</string>
     <string name="day_header_theme_title">Ombreggiatura testo della testata</string>
     <string name="day_header_theme_desc">Testo della testata chiaro o scuro</string>
+    <string name="day_header_text_color">Colore testo intestazione giorno</string>
     <string name="appearance_entries_theme_title">Ombreggiatura del testo dell\'evento</string>
+    <string name="event_text_color">Colore testo evento</string>
     <string name="appearance_entries_theme_desc">Mostra il testo dell\'evento con una ombreggiatura chiara o scura</string>
     <string name="appearance_theme_black">Bianco</string>
     <string name="appearance_theme_dark">Luce</string>
     <string name="appearance_theme_light">Scuro</string>
     <string name="appearance_theme_white">Nero</string>
+    <string name="current_time_line_color_title">Colore linea ora corrente</string>
+    <string name="time_until_background">Sfondo del indicatore tempo fino a</string>
+    <string name="auto_color">Colore automatico</string>
+    <string name="color_yellow">Giallo</string>
+    <string name="background_color_title">Colore di sfondo</string>
+    <string name="show_day_xy_title">(Giorno x/y)</string>
+    <string name="show_day_xy_desc">Mostra il numero del giorno corrente / numero totale di giorni per eventi di più giorni</string>
     <!-- Preference frame: Event details -->
     <string name="event_details_prefs">Dettagli dell\'evento</string>
     <string name="event_details_prefs_desc">Selezionare quali dettagli mostrare per gli eventi</string>
     <string name="event_details_show_end_time_title">Ora in cui termina</string>
     <string name="event_details_show_end_time_desc">Visualizza l\'ora di fine evento</string>
-    <string name="event_details_show_location_title">Mostra luogo</string>
+    <string name="event_details_show_location_title">Luogo</string>
     <string name="event_details_show_location_desc">Mostra o nascondi il luogo dell\'evento</string>
+    <string name="show_description_title">Descrizione</string>
+    <string name="show_description_desc">Mostra o nascondi la descrizione dell\'evento</string>
     <string name="event_details_fill_all_day_events_title">Riempi gli eventi di un giorno intero</string>
     <string name="event_details_fill_all_day_events_desc">Visualizza una voce per ogni giorno per gli eventi che durano tutto il giorno</string>
     <string name="event_details_indicators">Indicatori</string>
@@ -144,7 +191,8 @@ Ogni widget ha le proprie impostazioni e mostra le liste e le attività come con
     <string name="event_details_event_range_title">Intervallo date</string>
     <string name="event_details_event_range_desc">Imposta il numero di eventi da mostrare</string>
     <string name="event_range_today">Oggi</string>
-    <string name="event_range_one_day">Un giorno</string>
+    <string name="event_range_today_and_tomorrow">Oggi e domani</string>
+    <string name="event_range_one_day">24 ore</string>
     <string name="event_range_one_week">Una settimana</string>
     <string name="event_range_two_weeks">Due settimane</string>
     <string name="event_range_one_month">Un mese</string>
@@ -168,8 +216,13 @@ Ogni widget ha le proprie impostazioni e mostra le liste e le attività come con
     <string name="ended_six_months_ago">Concluso sei mesi fa</string>
     <string name="ended_one_year_ago">Terminato un anno fa</string>
     <string name="pref_hide_based_on_keywords_title">Nascondi in base alla parole chiave nel titolo</string>
+    <string name="pref_show_based_on_keywords_title">Mostra basato su parole chiave in un titolo</string>
     <string name="show_only_closest_instance_of_recurring_event">Visualizza solo l\'istanza piú vicina di un evento ricorrente</string>
     <string name="hide_duplicates">Nascondi duplicati</string>
+    <string name="max_number_of_events_title">Numero massimo di eventi</string>
+    <string name="all_day_events_placement_title">Posizionamento eventi di tutta la giornata</string>
+    <string name="all_day_events_placement_top_of_the_days_events">In cima agli eventi del giorno</string>
+    <string name="all_day_events_placement_bottom_of_the_days_events">In fondo agli eventi del giorno</string>
     <string name="task_scheduling_title">Pianificazione delle attività</string>
     <string name="task_scheduling_date_due">Mostra le attività sotto la data di scadenza</string>
     <string name="task_scheduling_date_started">Mostra attività dalla data di inizio</string>
@@ -182,8 +235,8 @@ Ogni widget ha le proprie impostazioni e mostra le liste e le attività come con
     <string name="filter_mode_debug">Filtraggio di debug</string>
     <string name="filter_mode_no_filtering">Ignora tutti i filtri (disattiva)</string>
     <!-- Preference frame: Calendars and Task Lists -->
-    <string name="calendars_prefs">Calendari</string>
-    <string name="calendars_prefs_desc">Selezionare i calendari da mostrare</string>
+    <string name="calendars_prefs">Calendari e liste attività</string>
+    <string name="calendars_prefs_desc">Seleziona i calendari e le liste attività da mostrare</string>
     <string name="task_source_opentasks">Apri attività (di dmfs GmbH)</string>
     <string name="task_source_samsung">Calendario Samsung</string>
     <!-- Preference frame: Other -->
@@ -192,21 +245,28 @@ Ogni widget ha le proprie impostazioni e mostra le liste e le attività come con
     <string name="other_prefs_title">Altre impostazioni</string>
     <string name="appearance_prefs">Aspetto</string>
     <string name="appearance_prefs_desc">Imposta l\'aspetto del widget</string>
+    <string name="buttons_size_title">Dimensioni pulsante</string>
+    <string name="buttons_size_desc">Regola la dimensione dei pulsanti</string>
     <string name="appearance_text_size_title">Dimensione testo</string>
     <string name="appearance_text_size_desc">Imposta dimensione del testo</string>
     <string name="appearance_text_size_very_small">Molto piccolo</string>
+    <string name="different_colors_for_dark_title">Colori diversi per il sistema Android Tema scuro</string>
+    <string name="different_colors_for_dark_off_desc">I colori sono gli stessi</string>
+    <string name="different_colors_for_dark_on_desc">Cambia il sistema Android tema scuro on/off per impostare i colori
+        per il tema scuro/luce corrispondentemente.</string>
     <string name="appearance_text_size_small">Piccolo</string>
     <string name="appearance_text_size_medium">Medio</string>
     <string name="appearance_text_size_large">Grande</string>
     <string name="appearance_text_size_very_large">Molto grande</string>
-    <string name="appearance_date_format_desc">Visualizza il tempo in formato am/pm o 24 ore</string>
+    <string name="appearance_date_format_desc">Mostra l\'ora in formato 12 o 24 ore</string>
     <string name="appearance_time_format_title">Formato dell\'orario</string>
     <string name="appearance_date_format_auto">Automatico</string>
     <string name="appearance_date_format_24">17:00</string>
     <string name="appearance_date_format_12">5:00 pm</string>
-    <string name="lock_time_zone_off_desc">Sbloccato, fuso corrente: %s</string>
+    <string name="lock_time_zone_off_desc">Sbloccato, fuso orario attuale: %s</string>
     <string name="lock_time_zone_on_desc">Bloccato alle %s</string>
     <string name="lock_time_zone_title">Blocca fuso orario</string>
+    <string name="start_hour_of_day">Ora d\'inizio di un giorno</string>
     <string name="snapshot_mode">Blocca la lista degli eventi (Snapshot mode)</string>
     <string name="snapshot_mode_live_data">Dati live da fonti reali</string>
     <string name="snapshot_mode_time">Snapshot come visto al momento, quando è stato fatto: %s</string>

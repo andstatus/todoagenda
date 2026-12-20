@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_instance_name">Име на widget</string>
+    <string name="app_name">Todo Agenda</string>
+    <string name="widget_name">Бележник със задачи</string>
+    <string name="widget_instance_name">Име на приспособлението</string>
     <string name="yesterday">Вчера</string>
     <string name="today">Днес</string>
     <string name="tomorrow">Утре</string>
-    <string name="not_initialized_yet">Все още не е инизциализирано</string>
+    <string name="not_initialized_yet">Все още не е инициализирано</string>
     <string name="no_events_to_show">Няма събития</string>
     <string name="no_upcoming_events">Няма предстоящи събития</string>
     <string name="open_prefs_desc">Настройки на уиджета</string>
@@ -17,43 +19,95 @@
     <string name="grant_permissions">Даване на разрешения</string>
     <string name="grant_permissions_verbose">Необходими за разрешения за четене на календар и задачи.\n
 Докоснете тук за да позволите.</string>
+    <string name="dont_ask_for_permissions">Не питай повече за разрешения </string>
+    <string name="past_header">Постави и отиди</string>
     <string name="end_of_list_header">Други събития</string>
     <string name="permissions_justification">Добре дошли в Todo Agenda, лесният достъп до вашите календари и задачи.\n\n
 За да се възползвате функционалността на програмата, трябва да предоставите достъп до вашите календари и задачи.</string>
-    <string name="no_widgets_found">Моля добавете \"Todo Agenda\" уиджет на екрана на вашето устройство.</string>
-    <string name="select_a_widget_to_configure">Изберете уиджет</string>
+    <string name="no_widgets_found">Моля, добавете \"Todo Agenda\" приспособление на екрана на вашето устройство.</string>
+    <string name="select_a_widget_to_configure">Изберете кое приспособление да конфигурирате</string>
     <string name="close">Затвори</string>
-    <string name="go_to_home_screen">Към началният екран</string>
+    <string name="go_to_home_screen">Към началния екран</string>
     <string name="loading_with_dots">Зарежда...</string>
     <string name="widget_header">Заглавна част</string>
     <string name="day_header">Покава деня в хедъра</string>
     <string name="event_entry">Елемент от списъка</string>
     <string name="todays_events">Днешни събития</string>
+    <string name="ongoing_events">Текущи събития</string>
     <string name="future_events">Бъдещи събития</string>
     <string name="not_found">Не е намерено</string>
+    <string name="day">Ден</string>
     <!-- Descriptions for app markets -->
-    <string name="app_description_80_chars_max">Уиджет за събития и задачи</string>
-    <string name="app_description_4000_chars_max_part01">Todo Agenda  е уиджет за събития и задачи.
+    <string name="app_description_80_chars_max">Приспособления за началния екран за събития и задачи от избрани календари</string>
+    <string name="app_description_4000_chars_max_part01">Todo Agenda  е приспособление за началния екран за събития и задачи.
         Всеки уиджет има собствена конфигурация и показва избрания списък текущи и бъдещи събития и задачи.</string>
+    <string name="app_description_4000_chars_max_part02">Функции</string>
+    <string name="app_description_4000_chars_max_part15">Без реклами. Безплатен и с отворен код.</string>
+    <string name="app_description_4000_chars_max_part03">Показва събития от вашите календари и списъци със задачи за избраните периоди в миналото и в бъдещето</string>
+    <string name="app_description_4000_chars_max_part04">Автоматично се актуализира, когато добавяте/изтривате/променяте събитие. Можете и да актуализирате списъка незабавно.</string>
+    <string name="app_description_4000_chars_max_part05">Изберете само календарите и списъците със задачи, които искате да видите в приспособлението.</string>
+    <string name="app_description_4000_chars_max_part06">Създайте няколко приспособления, ако е необходимо. Всеки уиджет има свои собствени настройки, включително оформления, цветове, филтри, избрани календари и списъци със задачи</string>
+    <string name="app_description_4000_chars_max_part07">Персонализирайте цветовете и прозрачността на различните части на приспособлението, на техните текстове и фонове.</string>
+    <string name="app_description_4000_chars_max_part08">Превъртете през списъка със събития.
+Използвайте бутона „Отиди на Днес“, за да се върнете към днешния ден незабавно.</string>
+    <string name="app_description_4000_chars_max_part09">Персонализирай размера на текста и бутоните на приспособлението.</string>
+    <string name="app_description_4000_chars_max_part10">Приспособление с напълно променящ се размер и алтернативни оформления.</string>
+    <string name="app_description_4000_chars_max_part11">Индикатори за предупреждения и повтарящи се събития.</string>
+    <string name="app_description_4000_chars_max_part12">Заключване на часовата зона, когато пътувате до различни часови зони.</string>
+    <string name="app_description_4000_chars_max_part13">Изключване на заглавието на приспособлението, заглавията за дните, иконите за събития, дните от днес и т.н., за да виждате само това, от което се нуждаете.</string>
+    <string name="app_description_4000_chars_max_part16">Скриване на отказани събития</string>
+    <string name="app_description_4000_chars_max_part17">Архивиране и възстановяване на настройки, клониране на приспособления на същите или различни устройства.</string>
+    <string name="app_description_4000_chars_max_part14">Поддържа Android 7+. Поддръжка на таблети с Android.</string>
     <!-- Preference frame: Layout -->
     <string name="compact_layout_title">Компактен изглед</string>
     <string name="compact_layout_off_desc">Нормално разстояние между елементите на уиджета</string>
     <string name="compact_layout_on_desc">Минимално разстояние между елементите на уиджета</string>
+    <string name="layout_prefs_desc">Tata, tunjukkan dan sembunyikan bagian widget</string>
+    <string name="layout_prefs_title">Оформление</string>
+    <string name="widget_header_layout">Нюанс на заглавието</string>
+    <string name="pref_event_entry_layout_title">Taneɣruft n usekcem n tedyant</string>
+    <string name="default_multiline_layout">Време испод наслова</string>
     <string name="widget_header_date_format">Формат дата за уиджета</string>
+    <string name="default_value">Стандартен</string>
+    <string name="single_line_layout">Всички в един ред</string>
+    <string name="two_rows_layout">İki sətirli düzüm</string>
+    <string name="hidden">Скрито</string>
     <string name="appearance_day_header_alignment_desc">Настройка за подравняване на заглавната част</string>
     <string name="appearance_day_header_alignment_title">Подравняване на заглавието</string>
     <string name="appearance_day_header_alignment_left">Ляво</string>
     <string name="appearance_day_header_alignment_center">Център</string>
     <string name="appearance_day_header_alignment_right">Дясно</string>
+    <string name="horizontalLineBelowDayHeader">Vannrett linje under dagslinjen</string>
     <string name="appearance_multiline_title_title">Многоредово събитие</string>
     <string name="appearance_multiline_title_desc">Показва събитието на няколко реда</string>
     <string name="appearance_show_days_without_events_title">Показва дни без събития</string>
     <string name="appearance_show_days_without_events_desc">Показва заглавиcdxaxdccе за дни без събития</string>
+    <string name="appearance_show_day_headers_title">Hiển thị ngày tiêu đề</string>
+    <string name="appearance_show_day_headers_desc">Показать заголовки дней</string>
     <string name="day_header_date_format">Формат дата в хедъра</string>
+    <string name="show_past_events_under_one_header_title">Keçmiş/son tədbirlər üçün başlıq</string>
+    <string name="show_past_events_under_one_header_desc">Näytä kaikki menneet ja erääntyneet tapahtumat \"Menneet ja erääntyneet\" -otsikon alla</string>
+    <string name="show_event_icon_title">إظهار رمز الحدث</string>
+    <string name="show_event_icon_desc">Показать цветовую полоску календаря / значок задачи для события</string>
     <string name="entry_date_format">Формат на датата</string>
+    <string name="maxlines_title_title">Максимален брой редове в заглавие</string>
+    <string name="maxlines_details_title">Максимален брой редове в подробностите</string>
+    <string name="multiline_details_title">Многоредово събитие</string>
+    <string name="multiline_details_desc">Показва събитието на няколко реда</string>
+    <string name="show_current_time_line_title">Покажи линията за текущо време</string>
+    <string name="show_current_time_line_desc">Показване на хоризонтална линия, показваща текущото време</string>
+    <string name="last_entry_title">Запис за край на списъка след списъка със събития</string>
+    <string name="last_entry_with_message">Показва се съобщение с описание</string>
+    <string name="last_entry_empty">Показва се празен запис (празна област)</string>
+    <string name="last_entry_hidden">Скрит запис</string>
+    <string name="end_of_list">(край на списъка)</string>
+    <string name="other_widget_parts">Други части на приспособлението</string>
+    <string name="show_time_until_title">Показване на Време до събитие</string>
+    <string name="show_time_until_desc">Показване на етикет за времето до следващото събитие</string>
     <!-- Date format preference -->
     <string name="simple_options">Опростени настройки</string>
     <string name="date_format_default_weekday">По подразбиране с ден от седмицата</string>
+    <string name="date_format_default_ytt">Dünən, Bugün və Sabah ilə İlkin Tənzimləmələr</string>
     <string name="date_format_default_days">По подразбиране с оставщи дни до събитието</string>
     <string name="appearance_abbreviate_dates_title">Съкращение за деня в дати</string>
     <string name="appearance_abbreviate_dates_desc">Използване на трибуквен формат за дата</string>

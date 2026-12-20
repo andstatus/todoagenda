@@ -18,6 +18,7 @@
     <string name="no_title">(Sense títol)</string>
     <string name="grant_permissions">Concedeix permisos</string>
     <string name="grant_permissions_verbose">El giny requereix permís per llegir calendaris.\nPremeu aquí per concedir-li.</string>
+    <string name="dont_ask_for_permissions">No demanis més permisos</string>
     <string name="past_header">Passat i pendent</string>
     <string name="end_of_list_header">Altres esdeveniments</string>
     <string name="permissions_justification">Et donem la benvinguda a Todo Agenda, l\'accés fàcil al teu calendari i tasques.\n\nPerquè el giny pugui executar totes les funcions cal donar-li accés al teu calendari.</string>
@@ -30,8 +31,10 @@
     <string name="day_header">Capçalera del dia</string>
     <string name="event_entry">Entrada d’esdeveniment</string>
     <string name="todays_events">Esdeveniments per avui</string>
+    <string name="ongoing_events">Esdeveniments en curs</string>
     <string name="future_events">Esdeveniments futurs</string>
     <string name="not_found">No s\'ha trobat</string>
+    <string name="day">Dia</string>
     <!-- Descriptions for app markets -->
     <string name="app_description_80_chars_max">Ginys de la pantalla d\'inici que mostren esdeveniments de calendaris seleccionats i llistes de tasques</string>
     <string name="app_description_4000_chars_max_part01">Todo Agenda és un conjunt de ginys de la pantalla d\'inici per al dispositiu Android.
@@ -46,11 +49,10 @@
         que voleu veure al giny.</string>
     <string name="app_description_4000_chars_max_part06">Creeu diversos ginys, si ho necessiteu. Cada giny té la seva pròpia configuració,
          inclosos dissenys, colors, filtres, calendaris seleccionats i llistes de tasques.</string>
-    <string name="app_description_4000_chars_max_part07">Personalitza colors i fons de transparència
-        de diferents parts de giny, ombrejat en blanc i negre per a textos.</string>
+    <string name="app_description_4000_chars_max_part07">Personaliza los colores y la transparencia de las diferentes partes de los artilugios, de sus textos y fondos.</string>
     <string name="app_description_4000_chars_max_part08">Desplaça\'t per la llista d\'esdeveniments.
         Feu servir el botó \"Vés a Avui\" per tornar a avui a l\'instant.</string>
-    <string name="app_description_4000_chars_max_part09">Personalitza la mida del text del giny.</string>
+    <string name="app_description_4000_chars_max_part09">Personalitza la mida del text i dels botons del giny.</string>
     <string name="app_description_4000_chars_max_part10">Giny totalment redimensionable amb disposicions alternatives.</string>
     <string name="app_description_4000_chars_max_part11">Indicadors per a alertes i esdeveniments recurrents.</string>
     <string name="app_description_4000_chars_max_part12">Bloqueja la zona horària quan viatgis a diferents zones horàries.</string>
@@ -64,6 +66,9 @@
     <string name="compact_layout_title">Disseny compacte</string>
     <string name="compact_layout_off_desc">Espai normal entre les parts de l\'enginy</string>
     <string name="compact_layout_on_desc">Espai mínim entre les parts de l\'enginy, vores fines</string>
+    <string name="scrollable_layout_title">Disposició amb desplaçament</string>
+    <string name="scrollable_layout_off_desc">La llista d\'esdeveniments no es pot desplaçar</string>
+    <string name="scrollable_layout_on_desc">Permetre desplaçar-se per la llista d\'esdeveniments</string>
     <string name="layout_prefs_desc">Col·loca, mostra o oculta elements del giny</string>
     <string name="layout_prefs_title">Disposició</string>
     <string name="widget_header_layout">Disposició de la capçalera del giny</string>
@@ -92,8 +97,20 @@
     <string name="show_event_icon_title">Mostra icona de l\'event</string>
     <string name="show_event_icon_desc">Mostra color a barra del Calendari / Icona de Tasca per event</string>
     <string name="entry_date_format">Format de data de l\'entrada</string>
+    <string name="maxlines_title_title">Nombre màxim de línies en un títol</string>
+    <string name="maxlines_details_title">Nombre màxim de línies en detalls</string>
     <string name="multiline_details_title">Detalls en diverses línies</string>
     <string name="multiline_details_desc">Distribueix el temps i la ubicació dels esdeveniments en diverses línies</string>
+    <string name="show_current_time_line_title">Mostra la línia de temps actual</string>
+    <string name="show_current_time_line_desc">Mostra la línia de temps actual</string>
+    <string name="last_entry_title">Final de l\'entrada de llista després d\'una llista d\'esdeveniments</string>
+    <string name="last_entry_with_message">Es mostra una entrada amb un missatge descriptiu.</string>
+    <string name="last_entry_empty">Es mostra una entrada buida (àrea buida)</string>
+    <string name="last_entry_hidden">L\'entrada està oculta</string>
+    <string name="end_of_list">(final de la llista)</string>
+    <string name="other_widget_parts">Altres elements del giny</string>
+    <string name="show_time_until_title">Mostra el temps fins a</string>
+    <string name="show_time_until_desc">Temps fins a l\'etiqueta del proper esdeveniment</string>
     <!-- Date format preference -->
     <string name="simple_options">Opcions simples</string>
     <string name="date_format_default_weekday">Per defecte amb dia de la setmana</string>
@@ -111,6 +128,7 @@
     <string name="result_formatted_date">Resultat, data formatada</string>
     <string name="N_days_ago">fa %d dies</string>
     <string name="in_N_days">en %d dies</string>
+    <string name="in_HH_mm">dins de %1$02d:%2$02d</string>
     <!-- Preference frame: Colors -->
     <string name="different_colors_for_dark_title">Diferents colors per al sistema Android Tema fosc</string>
     <string name="different_colors_for_dark_off_desc">Els colors són els mateixos</string>
@@ -120,6 +138,17 @@
     <string name="appearance_group_color_title">Colors</string>
     <string name="colors_light">Colors per al tema Clar</string>
     <string name="colors_dark">Colors per al tema Fosc</string>
+    <string name="text_color_source">Com es defineix el color del Text</string>
+    <string name="text_color_source_auto">Ombrejat automàtic de text</string>
+    <string name="text_color_source_auto_desc">L’ombrejat de text (blanc, clar, fosc o negre) s’estableix automàticament en funció del color de fons</string>
+    <string name="text_color_source_shading">Ombreig manual del text</string>
+    <string name="text_color_source_shading_desc">S\'ha d\'establir ombrejat de text per a cada part del giny</string>
+    <string name="text_color_source_color">Colors de text personalitzats</string>
+    <string name="text_color_source_color_desc">El color del text s\'ha d\'establir per a cada part del widget</string>
+    <string name="text_shadow_title">Ombra del text</string>
+    <string name="text_shadow_no_shadow">Sense ombra</string>
+    <string name="text_shadow_dark">Ombra fosca</string>
+    <string name="text_shadow_light">Ombra lleugera</string>
     <string name="appearance_background_color_title">Color de fons</string>
     <string name="appearance_background_color_desc">Ajusteu el color del fons</string>
     <string name="appearance_past_events_background_color_title">Color de fons dels esdeveniments passats</string>
@@ -127,24 +156,36 @@
     <string name="todays_events_background_color_title">Color de fons dels esdeveniments d\'avui</string>
     <string name="todays_events_background_color_desc">Ajusta color de fons dels esdeveniments d\'avui</string>
     <string name="appearance_header_theme_title">Ombrejat de la capçalera de widget</string>
+    <string name="widget_header_text_color">Color del text de la capçalera del giny</string>
     <string name="appearance_header_theme_desc">Mostra la sombra de la capçalera en oscur o clar</string>
     <string name="widget_header_background_color_desc">Ajusta color de la capçalera del giny. Transparent per defecte</string>
     <string name="widget_header_background_color_title">Color de la capçalera del fons del giny</string>
     <string name="day_header_theme_title">Ombreig de la capçalera del text del Dia</string>
     <string name="day_header_theme_desc">Mostra la capçalera del dia en fosc o ombreig clar</string>
+    <string name="day_header_text_color">Color del text de la capçalera del dia</string>
     <string name="appearance_entries_theme_title">Ombreig d\'esdeveniment</string>
+    <string name="event_text_color">Color del text de l\'esdeveniment</string>
     <string name="appearance_entries_theme_desc">Mostra el text de l\'esdeveniment amb l\'ombra clara o fosca</string>
     <string name="appearance_theme_black">Blanc</string>
     <string name="appearance_theme_dark">Clar</string>
     <string name="appearance_theme_light">Fosc</string>
     <string name="appearance_theme_white">Negre</string>
+    <string name="current_time_line_color_title">Color actual de la línia de temps</string>
+    <string name="time_until_background">Temps fins al fons de l\'etiqueta</string>
+    <string name="auto_color">Color automàtic</string>
+    <string name="color_yellow">Groc</string>
+    <string name="background_color_title">Color del fons</string>
+    <string name="show_day_xy_title">(Dia x/y)</string>
+    <string name="show_day_xy_desc">Mostra el número del dia actual / nombre total de dies per als esdeveniments de diversos dies</string>
     <!-- Preference frame: Event details -->
     <string name="event_details_prefs">Detalls de l\'esdeveniment</string>
     <string name="event_details_prefs_desc">Configurar el que detalla per mostrar per a un esdeveniment</string>
     <string name="event_details_show_end_time_title">Hora de finalització</string>
     <string name="event_details_show_end_time_desc">Mostra l\'hora de finalització de l\'event</string>
-    <string name="event_details_show_location_title">Mostra la ubicació</string>
+    <string name="event_details_show_location_title">Ubicació</string>
     <string name="event_details_show_location_desc">Mostra o amaga la localització d\'esdeveniment</string>
+    <string name="show_description_title">Descripció</string>
+    <string name="show_description_desc">Mostra o amaga la descripció de l\'esdeveniment</string>
     <string name="event_details_fill_all_day_events_title">Omplir tots els esdeveniments del dia</string>
     <string name="event_details_fill_all_day_events_desc">Mostra una entrada per a cada dia d\'un esdeveniment de tot el dia</string>
     <string name="event_details_indicators">Indicadors</string>
@@ -161,7 +202,8 @@
     <string name="event_details_event_range_title">Interval de dates</string>
     <string name="event_details_event_range_desc">Configurar el nombre d\'esdeveniments per mostrar</string>
     <string name="event_range_today">Avui</string>
-    <string name="event_range_one_day">Un dia</string>
+    <string name="event_range_today_and_tomorrow">Avui i demà</string>
+    <string name="event_range_one_day">24 hores</string>
     <string name="event_range_one_week">Una setmana</string>
     <string name="event_range_two_weeks">Dues setmanes</string>
     <string name="event_range_one_month">Un mes</string>
@@ -185,8 +227,10 @@
     <string name="ended_six_months_ago">Finalitzat fa sis mesos</string>
     <string name="ended_one_year_ago">Finalitzat fa un any</string>
     <string name="pref_hide_based_on_keywords_title">Amagar en funció de les paraules clau al títol</string>
+    <string name="pref_show_based_on_keywords_title">Mostra basat en paraules clau d\'un títol</string>
     <string name="show_only_closest_instance_of_recurring_event">Mostrar només el cas més proper d\'un esdeveniment periòdic</string>
     <string name="hide_duplicates">Oculta duplicats</string>
+    <string name="max_number_of_events_title">Nombre màxim d\'esdeveniments</string>
     <string name="all_day_events_placement_title">Col·locació d’esdeveniments durant tot el dia</string>
     <string name="all_day_events_placement_top_of_the_days_events">Al capdamunt dels esdeveniments del dia</string>
     <string name="all_day_events_placement_bottom_of_the_days_events">Al final dels esdeveniments del dia</string>
@@ -212,6 +256,8 @@
     <string name="other_prefs_title">Altres configuracions</string>
     <string name="appearance_prefs">Apariència</string>
     <string name="appearance_prefs_desc">Ajustar l\'apariència del widget</string>
+    <string name="buttons_size_title">Mida dels botons</string>
+    <string name="buttons_size_desc">Ajusta la mida dels botons</string>
     <string name="appearance_text_size_title">Mida del text</string>
     <string name="appearance_text_size_desc">Ajustar la mida del text</string>
     <string name="appearance_text_size_very_small">Molt petita</string>
@@ -227,6 +273,7 @@
     <string name="lock_time_zone_off_desc">Desbloquejat, zona actual: %s</string>
     <string name="lock_time_zone_on_desc">Bloquejat a %s</string>
     <string name="lock_time_zone_title">Bloqueja la zona horària</string>
+    <string name="start_hour_of_day">Hora d\'inici d\'un dia</string>
     <string name="snapshot_mode">Bloqueig de la llista d\'esdeveniments (mode de captura de pantalla)</string>
     <string name="snapshot_mode_live_data">Dades en directe de fonts reals</string>
     <string name="snapshot_mode_time">Captura de pantalla com es veia en el moment en què es va fer: %s</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Todo Agenda</string>
     <string name="widget_name">Todo Agenda</string>
-    <string name="widget_instance_name">Nombre del widget</string>
+    <string name="widget_instance_name">Nombre del Widget</string>
     <string name="yesterday">Ayer</string>
     <string name="today">Hoy</string>
     <string name="tomorrow">Mañana</string>
@@ -12,11 +12,13 @@
     <string name="open_prefs_desc">Abrir ajustes del widget</string>
     <string name="go_to_today">Ir a Hoy</string>
     <string name="add_event_desc">Añadir nuevo evento al calendario</string>
+    <string name="add_task_desc">Añadir nueva tarea</string>
     <string name="indicator_alarm">Indicar si se ha ajustado una alarma</string>
     <string name="indicator_recurring">Indicar si el evento es recurrente</string>
     <string name="no_title">(Sin título)</string>
     <string name="grant_permissions">Conceder permisos</string>
-    <string name="grant_permissions_verbose">El widget solicita permiso para leer los calendarios.\nTocar aquí para conceder el permiso.</string>
+    <string name="grant_permissions_verbose">El Widget solicita permiso para leer los calendarios.\nTocar aquí para conceder el permiso.</string>
+    <string name="dont_ask_for_permissions">No pedir más permisos</string>
     <string name="past_header">Pasados y pendientes</string>
     <string name="end_of_list_header">Otros eventos</string>
     <string name="permissions_justification">Bienvenido a Todo Agenda, la manera fácil de acceder a tus calendarios y tareas.\n\n
@@ -30,10 +32,12 @@
     <string name="day_header">Título del día</string>
     <string name="event_entry">Entrada del evento</string>
     <string name="todays_events">Eventos de hoy</string>
+    <string name="ongoing_events">Eventos en progreso</string>
     <string name="future_events">Eventos futuros</string>
     <string name="not_found">No encontrado</string>
+    <string name="day">Día</string>
     <!-- Descriptions for app markets -->
-    <string name="app_description_80_chars_max">Widgets en el inicio de pantalla que muestran los eventos de los calendarios y listas de tareas seleccionados</string>
+    <string name="app_description_80_chars_max">Widgets en la pantalla de inicio que muestran los eventos de los calendarios y listas de tareas seleccionados</string>
     <string name="app_description_4000_chars_max_part01">Todo Agenda es un widget de la pantalla de inicio para tu dispositivo Android.
         Cada widget tiene sus propios ajustes y muestra la lista configurada de eventos del calendario y tareas
         para que puedas echar un vistazo fácilmente a tus citas previstas, actuales y futuras.</string>
@@ -47,11 +51,10 @@
         que quieres ver en el widget.</string>
     <string name="app_description_4000_chars_max_part06">Crea varios widgets si lo necesitas. Cada widget tiene sus propios ajustes,
         incluyendo diseños, colores, filtros y los calendarios y listas de tareas seleccionados.</string>
-    <string name="app_description_4000_chars_max_part07">Personaliza los colores de fondo y la transparencia
-        de las diferentes partes del widget, sombreado blanco y negro para los textos.</string>
+    <string name="app_description_4000_chars_max_part07">Personaliza los colores y la transparencia de las diferentes partes de los artilugios, de sus textos y fondos.</string>
     <string name="app_description_4000_chars_max_part08">Desplázate a través de la lista de eventos.
         Usa el botón \"Ir a hoy\" para volver a hoy instantáneamente.</string>
-    <string name="app_description_4000_chars_max_part09">Personalizar el tamaño del texto del widget.</string>
+    <string name="app_description_4000_chars_max_part09">Personalizar el tamaño del texto y los botones del widget.</string>
     <string name="app_description_4000_chars_max_part10">El widget es completamente dimensionable con diseños alternativos.</string>
     <string name="app_description_4000_chars_max_part11">Indicadores de alertas y eventos recurrentes.</string>
     <string name="app_description_4000_chars_max_part12">Bloquea la zona horaria cuando viajes a otras zonas horarias diferentes.</string>
@@ -61,12 +64,16 @@
     <string name="app_description_4000_chars_max_part17">Haz copias de seguridad y restaura ajustes,
         clonando widgets en el mismo o diferentes dispositivos.</string>
     <string name="app_description_4000_chars_max_part14">Android 7+ compatible. Funciona en tabletas Android.</string>
+    <string name="compact_layout_title">Diseño compacto</string>
+    <string name="compact_layout_off_desc">Espacio normal entre las partes de los artilugios.</string>
+    <string name="compact_layout_on_desc">Espacio mínimo entre partes del artilugio, bordes delgados.</string>
     <!-- Preference frame: Layout -->
     <string name="layout_prefs_desc">Colocar, mostrar y ocultar elementos de widget</string>
     <string name="layout_prefs_title">Disposición</string>
     <string name="widget_header_layout">Diseño del encabezado del widget</string>
-    <string name="scrollable_layout_title">Permitir desplazamiento</string>
-    <string name="scrollable_layout_on_desc">Permitir desplazarse por la lista de eventos</string>
+    <string name="scrollable_layout_title">Wdiget con desplazamiento</string>
+    <string name="scrollable_layout_off_desc">La lista de eventos no admite desplazamiento</string>
+    <string name="scrollable_layout_on_desc">Permitir desplazamiento en la lista de eventos</string>
     <string name="pref_event_entry_layout_title">Diseño del evento</string>
     <string name="default_multiline_layout">Hora debajo del título</string>
     <string name="widget_header_date_format">Formato de fecha del encabezado del widget</string>
@@ -92,8 +99,20 @@
     <string name="show_event_icon_title">Mostrar icono de evento</string>
     <string name="show_event_icon_desc">Mostrar barra de color del Calendario / Icono de tarea para evento</string>
     <string name="entry_date_format">Formato de fecha de entrada</string>
+    <string name="maxlines_title_title">Número máximo de líneas en un título</string>
+    <string name="maxlines_details_title">Número máximo de líneas en detalles</string>
     <string name="multiline_details_title">Detalles multilínea</string>
     <string name="multiline_details_desc">Distribuye el tiempo y la ubicación del evento en varias líneas</string>
+    <string name="show_current_time_line_title">Mostrar línea de tiempo actual</string>
+    <string name="show_current_time_line_desc">Mostrar línea horizontal que representa la hora actual</string>
+    <string name="last_entry_title">El final de la lista de entradas después de una lista de eventos</string>
+    <string name="last_entry_with_message">Se muestra una entrada con un mensaje descriptivo</string>
+    <string name="last_entry_empty">Se muestra una entrada vacía (área vacía)</string>
+    <string name="last_entry_hidden">La entrada está oculta</string>
+    <string name="end_of_list">(fin de la lista)</string>
+    <string name="other_widget_parts">Otras partes del widget</string>
+    <string name="show_time_until_title">Mostrar tiempo hasta</string>
+    <string name="show_time_until_desc">Tiempo hasta la etiqueta para el próximo evento</string>
     <!-- Date format preference -->
     <string name="simple_options">Opciones simples</string>
     <string name="date_format_default_weekday">Predeterminado con Día de la semana</string>
@@ -111,9 +130,23 @@
     <string name="result_formatted_date">Resultado, fecha con formato</string>
     <string name="N_days_ago">hace %d días</string>
     <string name="in_N_days">dentro de %d días</string>
+    <string name="in_HH_mm">en %1$02d:%2$02d</string>
     <!-- Preference frame: Colors -->
     <string name="colors_prefs_desc">Colores y opacidad de textos y fondos.</string>
     <string name="appearance_group_color_title">Colores</string>
+    <string name="colors_light">Colores para el Tema Claro</string>
+    <string name="colors_dark">Colores para el tema Oscuro</string>
+    <string name="text_color_source">Cómo el color del Texto es definido</string>
+    <string name="text_color_source_auto">Sombreado de texto automático </string>
+    <string name="text_color_source_auto_desc">El sombreado de texto (Blanco, Claro, Oscuro o Negro) se establece automáticamente basado en el color de fondo.</string>
+    <string name="text_color_source_shading">Sombreado de texto manual</string>
+    <string name="text_color_source_shading_desc">El sombreado del texto debe establecerse para cada parte del artilugio.</string>
+    <string name="text_color_source_color">Colores de texto personalizados</string>
+    <string name="text_color_source_color_desc">El color del texto debe ser establecerse para cada parte del artilugio.</string>
+    <string name="text_shadow_title">Sombra del texto</string>
+    <string name="text_shadow_no_shadow">Sin sombra</string>
+    <string name="text_shadow_dark">Sombra oscura</string>
+    <string name="text_shadow_light">Sombra ligera</string>
     <string name="appearance_background_color_title">Color del fondo</string>
     <string name="appearance_background_color_desc">Ajustar el color de fondo</string>
     <string name="appearance_past_events_background_color_title">Color de fondo de eventos pasados</string>
@@ -121,24 +154,36 @@
     <string name="todays_events_background_color_title">Color de fondo de los eventos de hoy</string>
     <string name="todays_events_background_color_desc">Ajusta el color de fondo de los eventos de hoy</string>
     <string name="appearance_header_theme_title">Sombreado del encabezado del widget</string>
+    <string name="widget_header_text_color">Color de texto del encabezado del artilugio.</string>
     <string name="appearance_header_theme_desc">Mostrar el encabezado del widget en un tono oscuro o claro</string>
     <string name="widget_header_background_color_desc">Ajusta el color del encabezado del widget. Transparente por defecto</string>
     <string name="widget_header_background_color_title">Color de fondo del encabezado del widget</string>
     <string name="day_header_theme_title">Sombreado de texto del encabezado del día</string>
     <string name="day_header_theme_desc">Mostrar el texto del encabezado del día en tono oscuro o claro</string>
+    <string name="day_header_text_color">Color de texto del encabezado del día.</string>
     <string name="appearance_entries_theme_title">Sombreado de los eventos</string>
+    <string name="event_text_color">Color de texto del evento.</string>
     <string name="appearance_entries_theme_desc">Mostrar el texto del evento en tono oscuro o claro</string>
     <string name="appearance_theme_black">Blanco</string>
     <string name="appearance_theme_dark">Claro</string>
     <string name="appearance_theme_light">Oscuro</string>
     <string name="appearance_theme_white">Negro</string>
+    <string name="current_time_line_color_title">Color de línea de tiempo actual</string>
+    <string name="time_until_background">Tiempo hasta fondo de la etiqueta</string>
+    <string name="auto_color">Color automático</string>
+    <string name="color_yellow">Amarillo</string>
+    <string name="background_color_title">Color de fondo</string>
+    <string name="show_day_xy_title">(Día x/y)</string>
+    <string name="show_day_xy_desc">Mostrar número de día actual / número total de días para eventos de varios días</string>
     <!-- Preference frame: Event details -->
     <string name="event_details_prefs">Detalles del evento</string>
     <string name="event_details_prefs_desc">Configurar los detalles a mostrar de un evento</string>
     <string name="event_details_show_end_time_title">Hora de la finalización</string>
     <string name="event_details_show_end_time_desc">Muestra la hora de la finalización del evento</string>
-    <string name="event_details_show_location_title">Mostrar localización</string>
+    <string name="event_details_show_location_title">Ubicación</string>
     <string name="event_details_show_location_desc">Mostrar u ocultar la ubicación del evento</string>
+    <string name="show_description_title">Descripción</string>
+    <string name="show_description_desc">Mostrar u ocultar la ubicación del evento</string>
     <string name="event_details_fill_all_day_events_title">Llenar completamente todos los eventos del día</string>
     <string name="event_details_fill_all_day_events_desc">Mostrar una entrada para cada día de un evento de todo el día</string>
     <string name="event_details_indicators">Indicadores</string>
@@ -155,7 +200,8 @@
     <string name="event_details_event_range_title">Intervalo de la fecha</string>
     <string name="event_details_event_range_desc">Configurar el número de eventos a mostrar</string>
     <string name="event_range_today">Hoy</string>
-    <string name="event_range_one_day">Un día</string>
+    <string name="event_range_today_and_tomorrow">Hoy y mañana</string>
+    <string name="event_range_one_day">24 horas</string>
     <string name="event_range_one_week">Una semana</string>
     <string name="event_range_two_weeks">Dos semanas</string>
     <string name="event_range_one_month">Un mes</string>
@@ -179,8 +225,13 @@
     <string name="ended_six_months_ago">Terminó hace seis meses</string>
     <string name="ended_one_year_ago">Terminó hace un año</string>
     <string name="pref_hide_based_on_keywords_title">Esconder eventos con palabra en el título</string>
+    <string name="pref_show_based_on_keywords_title">Mostrar basado en palabras clave en un título</string>
     <string name="show_only_closest_instance_of_recurring_event">Mostrar sólo la fecha más cercana de un evento recurrente</string>
     <string name="hide_duplicates">Ocultar duplicados</string>
+    <string name="max_number_of_events_title">Número máximo de eventos</string>
+    <string name="all_day_events_placement_title">Colocación de eventos de todo el día</string>
+    <string name="all_day_events_placement_top_of_the_days_events">Al tope de el evento del día </string>
+    <string name="all_day_events_placement_bottom_of_the_days_events">Hasta abajo del evento del día </string>
     <string name="task_scheduling_title">Programación de tareas</string>
     <string name="task_scheduling_date_due">Mostrar tareas con fecha de vencimiento</string>
     <string name="task_scheduling_date_started">Mostrar tareas con fecha de inicio</string>
@@ -203,9 +254,14 @@
     <string name="other_prefs_title">Otros ajustes</string>
     <string name="appearance_prefs">Apariencia</string>
     <string name="appearance_prefs_desc">Ajustar la apariencia del widget</string>
+    <string name="buttons_size_title">Tamaño de botón</string>
+    <string name="buttons_size_desc">Ajustar el tamaño del texto</string>
     <string name="appearance_text_size_title">Tamaño del texto</string>
     <string name="appearance_text_size_desc">Ajustar el tamaño del texto</string>
     <string name="appearance_text_size_very_small">Muy pequeño</string>
+    <string name="different_colors_for_dark_title">Colores diferentes para el tema oscuro del sistema Android</string>
+    <string name="different_colors_for_dark_off_desc">Los colores son iguales</string>
+    <string name="different_colors_for_dark_on_desc">Activa o desactiva el tema oscuro para ajustar los colores para el tema oscuro/claro correspondientemente.</string>
     <string name="appearance_text_size_small">Pequeño</string>
     <string name="appearance_text_size_medium">Mediano</string>
     <string name="appearance_text_size_large">Grande</string>
@@ -218,6 +274,7 @@
     <string name="lock_time_zone_off_desc">Desbloqueado, zona actual: %s</string>
     <string name="lock_time_zone_on_desc">Bloqueado en %s</string>
     <string name="lock_time_zone_title">Bloquear zona horaria</string>
+    <string name="start_hour_of_day">Hora de inicio de un día</string>
     <string name="snapshot_mode">Bloquear lista de eventos (modo Snapshot)</string>
     <string name="snapshot_mode_live_data">Datos en tiempo real de fuentes reales</string>
     <string name="snapshot_mode_time">Captura como se vio en el momento, cuando se tomó: %s</string>
