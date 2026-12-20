@@ -25,6 +25,12 @@ enum class EventEntryLayout(
         summaryResId = R.string.single_line_layout,
         applier = ::OneLineLayoutApplier,
     ),
+    CLEAN(
+        widgetLayout = WidgetLayout.EVENT_ENTRY_CLEAN,
+        value = "CLEAN",
+        summaryResId = R.string.clean_layout,
+        applier = ::CleanLayoutApplier,
+    ),
     ;
 
     companion object {
