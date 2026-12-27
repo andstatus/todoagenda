@@ -30,8 +30,8 @@ android {
     }
 
     defaultConfig {
-        versionCode = 722
-        versionName = "4.15.2"
+        versionCode = 723
+        versionName = "4.16.0"
         minSdk = rootMinSdkVersion
         targetSdk = rootTargetSdkVersion
 

@@ -1,5 +1,15 @@
 ## [Todo Agenda](https://github.com/andstatus/todoagenda#readme) Changelog
 
+<a id="v4.16"/>
+
+### 2026-12-27 v4.16.0 Font settings
+* "Font" screen added to Settings. Select font family, text size and preview
+event entry. [#192](https://github.com/andstatus/todoagenda/issues/192)
+* Android system dark mode for Todo Agenda’s widget settings. 
+The screens now follow the device theme automatically. 
+[#178](https://github.com/andstatus/todoagenda/issues/178)
+[#219](https://github.com/andstatus/todoagenda/issues/219)
+
 <a id="v4.15"/>
 
 ### 2026-12-06 v4.15.2 Material You dynamic color themes
