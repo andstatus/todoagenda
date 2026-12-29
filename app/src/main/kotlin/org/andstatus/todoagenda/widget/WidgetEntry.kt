@@ -5,6 +5,7 @@ import org.andstatus.todoagenda.layout.TimeSection
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.OrderedEventSource
 import org.andstatus.todoagenda.prefs.dateformat.DateFormatType
+import org.andstatus.todoagenda.task.Priority
 import org.andstatus.todoagenda.util.DateUtil
 import org.andstatus.todoagenda.util.MyClock
 import org.joda.time.DateTime
@@ -65,6 +66,9 @@ abstract class WidgetEntry protected constructor(
             }
         }
 
+    protected open val priority: Priority
+        get() = Priority.NONE
+
     override operator fun compareTo(other: WidgetEntry): Int {
         val globalSignum = Integer.signum(entryPosition.globalOrder - other.entryPosition.globalOrder)
         if (globalSignum != 0) return globalSignum
@@ -83,6 +87,8 @@ abstract class WidgetEntry protected constructor(
                 return -1
             }
         }
+        val priorityOrder = priority.compareTo(other.priority)
+        if (priorityOrder != 0) return priorityOrder
         val sourceSignum = Integer.signum(source.order - other.source.order)
         return if (sourceSignum == 0) title.compareTo(other.title) else sourceSignum
     }

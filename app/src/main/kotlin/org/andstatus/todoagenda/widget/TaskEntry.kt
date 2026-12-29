@@ -3,6 +3,7 @@ package org.andstatus.todoagenda.widget
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.OrderedEventSource
 import org.andstatus.todoagenda.prefs.TaskScheduling
+import org.andstatus.todoagenda.task.Priority
 import org.andstatus.todoagenda.task.TaskEvent
 import org.andstatus.todoagenda.util.DateUtil
 import org.andstatus.todoagenda.util.MyClock
@@ -15,6 +16,8 @@ class TaskEntry private constructor(
     entryDate: DateTime,
     override val event: TaskEvent,
 ) : WidgetEntry(settings, entryPosition, entryDate, event.isAllDay, false, event.dueDate) {
+    override val priority: Priority
+        get() = event.priority
     override val source: OrderedEventSource
         get() = event.eventSource
     override val title: String

@@ -6,12 +6,14 @@ import android.content.Context
 import android.content.Intent
 import android.database.Cursor
 import android.text.TextUtils
+import androidx.core.database.getIntOrNull
 import androidx.core.database.getStringOrNull
 import io.vavr.control.Try
 import org.andstatus.todoagenda.prefs.EventSource
 import org.andstatus.todoagenda.prefs.FilterMode
 import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.task.AbstractTaskProvider
+import org.andstatus.todoagenda.task.Priority.Companion.priority
 import org.andstatus.todoagenda.task.TaskEvent
 import org.andstatus.todoagenda.task.TaskStatus
 import org.andstatus.todoagenda.task.dmfs.DmfsOpenTasksContract.Tasks
@@ -28,6 +30,7 @@ class DmfsOpenTasksProvider(type: EventProviderType, context: Context, widgetId:
             Tasks.COLUMN_TITLE,
             Tasks.COLUMN_DUE_DATE,
             Tasks.COLUMN_START_DATE,
+            Tasks.COLUMN_PRIORITY,
             Tasks.COLUMN_IS_ALLDAY,
             Tasks.COLUMN_COLOR,
             Tasks.COLUMN_STATUS
@@ -94,6 +97,7 @@ class DmfsOpenTasksProvider(type: EventProviderType, context: Context, widgetId:
             timeZone = settings.timeZone,
             startMillis = getPositiveLongOrNull(cursor, Tasks.COLUMN_START_DATE),
             dueMillis = getPositiveLongOrNull(cursor, Tasks.COLUMN_DUE_DATE),
+            priority = priority(cursor.getIntOrNull(cursor.getColumnIndex(Tasks.COLUMN_PRIORITY))),
             isAllDay = !cursor.isNull(allDayEventIdx) && cursor.getInt(allDayEventIdx) != 0,
             color = getAsOpaque(cursor.getInt(cursor.getColumnIndex(Tasks.COLUMN_COLOR))),
             status = loadStatus(cursor),

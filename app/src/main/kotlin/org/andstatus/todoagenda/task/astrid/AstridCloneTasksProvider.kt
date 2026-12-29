@@ -8,6 +8,7 @@ import android.database.Cursor
 import android.net.Uri
 import android.text.TextUtils
 import androidx.annotation.ColorRes
+import androidx.core.database.getIntOrNull
 import androidx.core.database.getStringOrNull
 import io.vavr.control.Try
 import org.andstatus.todoagenda.BuildConfig
@@ -16,6 +17,7 @@ import org.andstatus.todoagenda.prefs.EventSource
 import org.andstatus.todoagenda.prefs.FilterMode
 import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.task.AbstractTaskProvider
+import org.andstatus.todoagenda.task.Priority.Companion.priority
 import org.andstatus.todoagenda.task.TaskEvent
 import org.andstatus.todoagenda.util.IntentUtil
 import java.util.function.Function
@@ -78,7 +80,7 @@ class AstridCloneTasksProvider private constructor(
     @SuppressLint("Range")
     private fun newTask(cursor: Cursor): TaskEvent {
         val dueMillisRaw = getPositiveLongOrNull(cursor, TASKS_COLUMN_DUE_DATE)
-        val priority = cursor.getInt(cursor.getColumnIndex(TASKS_COLUMN_IMPORTANCE))
+        val importance = cursor.getIntOrNull(cursor.getColumnIndex(TASKS_COLUMN_IMPORTANCE))
         return TaskEvent.fromMillis(
             eventSource = settings.getActiveEventSource(
                 type,
@@ -89,10 +91,29 @@ class AstridCloneTasksProvider private constructor(
             timeZone = settings.timeZone,
             startMillis = getPositiveLongOrNull(cursor, TASKS_COLUMN_START_DATE),
             dueMillis = taskSource.toDueMillis(dueMillisRaw, settings.timeZone),
+            priority = astridPriority(importance),
             isAllDay = taskSource.isAllDay(dueMillisRaw),
-            color = getAsOpaque(context.getColor(priorityToColor(priority))),
+            color = getAsOpaque(context.getColor(priorityToColor(importance))),
         )
     }
+
+    // Use the same iCalendar values as Tasks.org for high, medium and low.
+    private fun astridPriority(importance: Int?) =
+        when (importance) {
+            0 -> priority(1)
+            1 -> priority(5)
+            2 -> priority(9)
+            else -> priority(0)
+        }
+
+    @ColorRes
+    private fun priorityToColor(importance: Int?): Int =
+        when (importance) {
+            0 -> R.color.tasks_priority_high
+            1 -> R.color.tasks_priority_medium
+            2 -> R.color.tasks_priority_low
+            else -> R.color.tasks_priority_none
+        }
 
     override fun fetchAvailableSources(): Try<MutableList<EventSource>> {
         return myContentResolver.foldAvailableSources(
@@ -114,16 +135,6 @@ class AstridCloneTasksProvider private constructor(
             )
             eventSources.add(source)
             eventSources
-        }
-    }
-
-    @ColorRes
-    private fun priorityToColor(priority: Int): Int {
-        return when (priority) {
-            0 -> R.color.tasks_priority_high
-            1 -> R.color.tasks_priority_medium
-            2 -> R.color.tasks_priority_low
-            else -> R.color.tasks_priority_none
         }
     }
 

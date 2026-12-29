@@ -11,6 +11,7 @@ object DmfsOpenTasksContract {
         const val COLUMN_ID = "_id"
         const val COLUMN_TITLE = "title"
         const val COLUMN_DUE_DATE = "due"
+        const val COLUMN_PRIORITY = "priority"
         const val COLUMN_IS_ALLDAY = "is_allday"
         const val COLUMN_START_DATE = "dtstart"
         const val COLUMN_COLOR = "list_color"
