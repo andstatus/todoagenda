@@ -155,8 +155,7 @@ class WidgetEntryClickTest {
     }
 
     private fun taskEntry(settings: InstanceSettings, type: EventProviderType, eventId: Long): TaskEntry {
-        val task = TaskEvent(settings).setEventSource(eventSource(type))
-        task.setId(eventId)
+        val task = TaskEvent(eventSource(type), eventId)
         return TaskEntry.fromEvent(settings, task)
     }
 

@@ -14,6 +14,7 @@ import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.task.AbstractTaskProvider
 import org.andstatus.todoagenda.task.TaskEvent
 import org.andstatus.todoagenda.task.TaskStatus
+import org.andstatus.todoagenda.task.dmfs.DmfsOpenTasksContract.Tasks
 import org.andstatus.todoagenda.util.IntentUtil
 import java.util.function.Function
 
@@ -22,18 +23,18 @@ class DmfsOpenTasksProvider(type: EventProviderType, context: Context, widgetId:
     override fun queryTasks(): List<TaskEvent> {
         myContentResolver.onQueryEvents()
         val projection = arrayOf(
-            DmfsOpenTasksContract.Tasks.COLUMN_LIST_ID,
-            DmfsOpenTasksContract.Tasks.COLUMN_ID,
-            DmfsOpenTasksContract.Tasks.COLUMN_TITLE,
-            DmfsOpenTasksContract.Tasks.COLUMN_DUE_DATE,
-            DmfsOpenTasksContract.Tasks.COLUMN_START_DATE,
-            DmfsOpenTasksContract.Tasks.COLUMN_IS_ALLDAY,
-            DmfsOpenTasksContract.Tasks.COLUMN_COLOR,
-            DmfsOpenTasksContract.Tasks.COLUMN_STATUS
+            Tasks.COLUMN_LIST_ID,
+            Tasks.COLUMN_ID,
+            Tasks.COLUMN_TITLE,
+            Tasks.COLUMN_DUE_DATE,
+            Tasks.COLUMN_START_DATE,
+            Tasks.COLUMN_IS_ALLDAY,
+            Tasks.COLUMN_COLOR,
+            Tasks.COLUMN_STATUS
         )
         val where = whereClause
         return myContentResolver.foldEvents(
-            DmfsOpenTasksContract.Tasks.PROVIDER_URI,
+            Tasks.PROVIDER_URI,
             projection,
             where,
             null,
@@ -54,13 +55,13 @@ class DmfsOpenTasksProvider(type: EventProviderType, context: Context, widgetId:
         get() {
             val whereBuilder = StringBuilder()
             if (filterMode == FilterMode.NORMAL_FILTER) {
-                whereBuilder.append(DmfsOpenTasksContract.Tasks.COLUMN_STATUS)
+                whereBuilder.append(Tasks.COLUMN_STATUS)
                     .append(NOT_EQUALS)
-                    .append(DmfsOpenTasksContract.Tasks.STATUS_COMPLETED)
+                    .append(Tasks.STATUS_COMPLETED)
                 whereBuilder.append(
                     AND + OPEN_BRACKET +
-                        DmfsOpenTasksContract.Tasks.COLUMN_START_DATE + LTE + mEndOfTimeRange.millis +
-                        OR + DmfsOpenTasksContract.Tasks.COLUMN_START_DATE + IS_NULL +
+                        Tasks.COLUMN_START_DATE + LTE + mEndOfTimeRange.millis +
+                        OR + Tasks.COLUMN_START_DATE + IS_NULL +
                         CLOSING_BRACKET
                 )
             }
@@ -72,7 +73,7 @@ class DmfsOpenTasksProvider(type: EventProviderType, context: Context, widgetId:
                 if (whereBuilder.isNotEmpty()) {
                     whereBuilder.append(AND)
                 }
-                whereBuilder.append(DmfsOpenTasksContract.Tasks.COLUMN_LIST_ID)
+                whereBuilder.append(Tasks.COLUMN_LIST_ID)
                 whereBuilder.append(" IN ( ")
                 whereBuilder.append(TextUtils.join(",", taskLists))
                 whereBuilder.append(CLOSING_BRACKET)
@@ -82,31 +83,25 @@ class DmfsOpenTasksProvider(type: EventProviderType, context: Context, widgetId:
 
     @SuppressLint("Range")
     private fun newTask(cursor: Cursor): TaskEvent {
-        val source = settings
-            .getActiveEventSource(
+        val allDayEventIdx = cursor.getColumnIndex(Tasks.COLUMN_IS_ALLDAY)
+        return TaskEvent.fromMillis(
+            eventSource = settings.getActiveEventSource(
                 type,
-                cursor.getInt(cursor.getColumnIndex(DmfsOpenTasksContract.Tasks.COLUMN_LIST_ID))
-            )
-        val task = TaskEvent(settings)
-        task.setEventSource(source)
-        task.setId(cursor.getLong(cursor.getColumnIndex(DmfsOpenTasksContract.Tasks.COLUMN_ID)))
-        task.title =
-            cursor.getStringOrNull(cursor.getColumnIndex(DmfsOpenTasksContract.Tasks.COLUMN_TITLE)) ?: ""
-        val startMillis: Long? =
-            getPositiveLongOrNull(cursor, DmfsOpenTasksContract.Tasks.COLUMN_START_DATE)
-        val allDayEventIdx = cursor.getColumnIndex(DmfsOpenTasksContract.Tasks.COLUMN_IS_ALLDAY)
-        task.isAllDay = !cursor.isNull(allDayEventIdx) && cursor.getInt(allDayEventIdx) != 0
-        val dueMillis: Long? =
-            getPositiveLongOrNull(cursor, DmfsOpenTasksContract.Tasks.COLUMN_DUE_DATE)
-        task.setDates(startMillis, dueMillis)
-        task.color =
-            getAsOpaque(cursor.getInt(cursor.getColumnIndex(DmfsOpenTasksContract.Tasks.COLUMN_COLOR)))
-        task.status = loadStatus(cursor)
-        return task
+                cursor.getInt(cursor.getColumnIndex(Tasks.COLUMN_LIST_ID)),
+            ),
+            eventId = cursor.getLong(cursor.getColumnIndex(Tasks.COLUMN_ID)),
+            title = cursor.getStringOrNull(cursor.getColumnIndex(Tasks.COLUMN_TITLE)) ?: "",
+            timeZone = settings.timeZone,
+            startMillis = getPositiveLongOrNull(cursor, Tasks.COLUMN_START_DATE),
+            dueMillis = getPositiveLongOrNull(cursor, Tasks.COLUMN_DUE_DATE),
+            isAllDay = !cursor.isNull(allDayEventIdx) && cursor.getInt(allDayEventIdx) != 0,
+            color = getAsOpaque(cursor.getInt(cursor.getColumnIndex(Tasks.COLUMN_COLOR))),
+            status = loadStatus(cursor),
+        )
     }
 
     private fun loadStatus(cursor: Cursor): TaskStatus {
-        val columnIndex = cursor.getColumnIndex(DmfsOpenTasksContract.Tasks.COLUMN_STATUS)
+        val columnIndex = cursor.getColumnIndex(Tasks.COLUMN_STATUS)
         return if (columnIndex < 0) TaskStatus.UNKNOWN else when (cursor.getInt(columnIndex)) {
             0 -> TaskStatus.NEEDS_ACTION
             1 -> TaskStatus.IN_PROGRESS
@@ -145,7 +140,7 @@ class DmfsOpenTasksProvider(type: EventProviderType, context: Context, widgetId:
 
     override fun newViewEventIntent(eventId: Long): Intent {
         return IntentUtil.newViewIntent()
-            .setData(ContentUris.withAppendedId(DmfsOpenTasksContract.Tasks.PROVIDER_URI, eventId))
+            .setData(ContentUris.withAppendedId(Tasks.PROVIDER_URI, eventId))
     }
 
     override val addEventIntent: Intent
@@ -153,6 +148,6 @@ class DmfsOpenTasksProvider(type: EventProviderType, context: Context, widgetId:
 
     companion object {
         private val ADD_TASK_INTENT = IntentUtil.newIntent(Intent.ACTION_INSERT)
-            .setDataAndType(DmfsOpenTasksContract.Tasks.PROVIDER_URI, "vnd.android.cursor.dir/org.dmfs.tasks.tasks")
+            .setDataAndType(Tasks.PROVIDER_URI, "vnd.android.cursor.dir/org.dmfs.tasks.tasks")
     }
 }

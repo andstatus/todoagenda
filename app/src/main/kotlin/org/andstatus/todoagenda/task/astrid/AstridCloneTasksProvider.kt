@@ -77,22 +77,21 @@ class AstridCloneTasksProvider private constructor(
 
     @SuppressLint("Range")
     private fun newTask(cursor: Cursor): TaskEvent {
-        val source = settings.getActiveEventSource(
-            type, cursor.getInt(cursor.getColumnIndex(taskSource.listColumnId))
-        )
-        val task = TaskEvent(settings)
-        task.setEventSource(source)
-        task.setId(cursor.getLong(cursor.getColumnIndex(TASKS_COLUMN_ID)))
-        task.title = cursor.getStringOrNull(cursor.getColumnIndex(TASKS_COLUMN_TITLE)) ?: ""
-        val startMillis: Long? = getPositiveLongOrNull(cursor, TASKS_COLUMN_START_DATE)
-        val dueMillisRaw: Long? = getPositiveLongOrNull(cursor, TASKS_COLUMN_DUE_DATE)
-        task.isAllDay = taskSource.isAllDay(dueMillisRaw)
-        val dueMillis = taskSource.toDueMillis(dueMillisRaw, settings.timeZone)
-        task.setDates(startMillis, dueMillis)
+        val dueMillisRaw = getPositiveLongOrNull(cursor, TASKS_COLUMN_DUE_DATE)
         val priority = cursor.getInt(cursor.getColumnIndex(TASKS_COLUMN_IMPORTANCE))
-        val color = context.getColor(priorityToColor(priority))
-        task.color = getAsOpaque(color)
-        return task
+        return TaskEvent.fromMillis(
+            eventSource = settings.getActiveEventSource(
+                type,
+                cursor.getInt(cursor.getColumnIndex(taskSource.listColumnId)),
+            ),
+            eventId = cursor.getLong(cursor.getColumnIndex(TASKS_COLUMN_ID)),
+            title = cursor.getStringOrNull(cursor.getColumnIndex(TASKS_COLUMN_TITLE)) ?: "",
+            timeZone = settings.timeZone,
+            startMillis = getPositiveLongOrNull(cursor, TASKS_COLUMN_START_DATE),
+            dueMillis = taskSource.toDueMillis(dueMillisRaw, settings.timeZone),
+            isAllDay = taskSource.isAllDay(dueMillisRaw),
+            color = getAsOpaque(context.getColor(priorityToColor(priority))),
+        )
     }
 
     override fun fetchAvailableSources(): Try<MutableList<EventSource>> {

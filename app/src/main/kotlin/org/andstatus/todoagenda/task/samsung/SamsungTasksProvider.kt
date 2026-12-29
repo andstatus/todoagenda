@@ -15,6 +15,7 @@ import org.andstatus.todoagenda.prefs.FilterMode
 import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.task.AbstractTaskProvider
 import org.andstatus.todoagenda.task.TaskEvent
+import org.andstatus.todoagenda.task.samsung.SamsungTasksContract.Tasks
 import org.andstatus.todoagenda.util.IntentUtil
 import java.util.function.Function
 
@@ -25,14 +26,14 @@ class SamsungTasksProvider(
 ) : AbstractTaskProvider(type, context, widgetId) {
     override fun queryTasks(): List<TaskEvent> {
         myContentResolver.onQueryEvents()
-        val uri = SamsungTasksContract.Tasks.PROVIDER_URI
+        val uri = Tasks.PROVIDER_URI
         val projection =
             arrayOf<String>(
-                SamsungTasksContract.Tasks.COLUMN_ID,
-                SamsungTasksContract.Tasks.COLUMN_TITLE,
-                SamsungTasksContract.Tasks.COLUMN_DUE_DATE,
-                SamsungTasksContract.Tasks.COLUMN_COLOR,
-                SamsungTasksContract.Tasks.COLUMN_LIST_ID,
+                Tasks.COLUMN_ID,
+                Tasks.COLUMN_TITLE,
+                Tasks.COLUMN_DUE_DATE,
+                Tasks.COLUMN_COLOR,
+                Tasks.COLUMN_LIST_ID,
             )
         val where = whereClause
         return myContentResolver.foldEvents<ArrayList<TaskEvent>>(
@@ -57,13 +58,13 @@ class SamsungTasksProvider(
         get() {
             val whereBuilder = StringBuilder()
             whereBuilder
-                .append(SamsungTasksContract.Tasks.COLUMN_DELETED)
+                .append(Tasks.COLUMN_DELETED)
                 .append(EQUALS)
                 .append("0")
             if (filterMode == FilterMode.NORMAL_FILTER) {
                 whereBuilder
                     .append(AND)
-                    .append(SamsungTasksContract.Tasks.COLUMN_COMPLETE)
+                    .append(Tasks.COLUMN_COMPLETE)
                     .append(
                         EQUALS,
                     ).append("0")
@@ -74,7 +75,7 @@ class SamsungTasksProvider(
             }
             if (!taskLists.isEmpty()) {
                 whereBuilder.append(AND)
-                whereBuilder.append(SamsungTasksContract.Tasks.COLUMN_LIST_ID)
+                whereBuilder.append(Tasks.COLUMN_LIST_ID)
                 whereBuilder.append(" IN ( ")
                 whereBuilder.append(TextUtils.join(",", taskLists))
                 whereBuilder.append(CLOSING_BRACKET)
@@ -84,27 +85,16 @@ class SamsungTasksProvider(
 
     @SuppressLint("Range")
     private fun newTask(cursor: Cursor): TaskEvent {
-        val source =
-            settings
-                .getActiveEventSource(
-                    type,
-                    cursor.getInt(cursor.getColumnIndex(SamsungTasksContract.Tasks.COLUMN_LIST_ID)),
-                )
-        val task = TaskEvent(settings)
-        task.setEventSource(source)
-        task.setId(cursor.getLong(cursor.getColumnIndex(SamsungTasksContract.Tasks.COLUMN_ID)))
-        task.title =
-            cursor.getStringOrNull(cursor.getColumnIndex(SamsungTasksContract.Tasks.COLUMN_TITLE)) ?: ""
-        val dueMillis: Long? =
-            getPositiveLongOrNull(cursor, SamsungTasksContract.Tasks.COLUMN_DUE_DATE)
-        task.setDates(null, dueMillis)
-        task.color =
-            getColor(
-                cursor,
-                cursor.getColumnIndex(SamsungTasksContract.Tasks.COLUMN_COLOR),
-                cursor.getInt(cursor.getColumnIndex(SamsungTasksContract.Tasks.COLUMN_LIST_ID)),
-            )
-        return task
+        val listId = cursor.getInt(cursor.getColumnIndex(Tasks.COLUMN_LIST_ID))
+        return TaskEvent.fromMillis(
+            eventSource = settings.getActiveEventSource(type, listId),
+            eventId = cursor.getLong(cursor.getColumnIndex(Tasks.COLUMN_ID)),
+            title = cursor.getStringOrNull(cursor.getColumnIndex(Tasks.COLUMN_TITLE)) ?: "",
+            timeZone = settings.timeZone,
+            startMillis = null,
+            dueMillis = getPositiveLongOrNull(cursor, Tasks.COLUMN_DUE_DATE),
+            color = getColor(cursor, cursor.getColumnIndex(Tasks.COLUMN_COLOR), listId),
+        )
     }
 
     override fun fetchAvailableSources(): Try<MutableList<EventSource>> {
