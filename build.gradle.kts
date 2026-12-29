@@ -1,3 +1,7 @@
+plugins {
+    id("org.jlleitschuh.gradle.ktlint") version "15.0.1"
+}
+
 buildscript {
     val targetSdkVersion = 37
 
@@ -30,8 +34,10 @@ extra["targetSdkVersion"] = 37
 
 // Lookup the latest here: https://mvnrepository.com/
 extra["annotationVersion"] = "1.0.1"
-extra["appCompatVersion"] = "1.8.0" // https://mvnrepository.com/artifact/androidx.appcompat/appcompat
-extra["espressoCoreVersion"] = "3.7.0" // https://mvnrepository.com/artifact/androidx.test.espresso/espresso-core
+extra["appCompatVersion"] =
+    "1.8.0" // https://mvnrepository.com/artifact/androidx.appcompat/appcompat
+extra["espressoCoreVersion"] =
+    "3.7.0" // https://mvnrepository.com/artifact/androidx.test.espresso/espresso-core
 extra["jodaTimeVersion"] = "2.15.1" // https://github.com/JodaOrg/joda-time/releases
 extra["junitVersion"] = "4.13.2"
 extra["junitJupiterVersion"] = "6.1.3"
