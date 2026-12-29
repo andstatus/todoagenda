@@ -129,7 +129,8 @@ object AllSettings {
     }
 
     fun uniqueInstanceName(context: Context?, widgetId: Int, proposedInstanceName: String?): String {
-        if (proposedInstanceName != null && proposedInstanceName.trim { it <= ' ' }.length > 0 &&
+        if (proposedInstanceName != null &&
+            proposedInstanceName.trim { it <= ' ' }.length > 0 &&
             !existsInstanceName(widgetId, proposedInstanceName)
         ) {
             return proposedInstanceName

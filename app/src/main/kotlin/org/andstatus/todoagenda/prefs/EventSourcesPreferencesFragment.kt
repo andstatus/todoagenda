@@ -31,7 +31,7 @@ class EventSourcesPreferencesFragment : MyPreferenceFragment() {
         if (savedActiveSources != activeSourcesNew) {
             savedActiveSources = activeSourcesNew
             Log.i(
-                TAG,
+                classTag,
                 """
                 $this
                 Loaded ${savedActiveSources!!.size}
@@ -103,7 +103,7 @@ class EventSourcesPreferencesFragment : MyPreferenceFragment() {
         activity?.let { activity1 ->
             synchronized(setLock) {
                 val selectedSources = selectedSources
-                Log.i(TAG, "$this Saving ${selectedSources.size}")
+                Log.i(classTag, "$this Saving ${selectedSources.size}")
                 ApplicationPreferences.setActiveEventSources(activity1, selectedSources)
                 savedActiveSources = selectedSources
             }
@@ -153,7 +153,7 @@ class EventSourcesPreferencesFragment : MyPreferenceFragment() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             for (fragment in requireActivity().supportFragmentManager.fragments) {
                 if (fragment is EventSourcesPreferencesFragment && fragment !== this) {
-                    Log.i(TAG, "$this\nFound loaded $fragment")
+                    Log.i(classTag, "$this\nFound loaded $fragment")
                     fragment.loadActiveSources()
                 }
             }

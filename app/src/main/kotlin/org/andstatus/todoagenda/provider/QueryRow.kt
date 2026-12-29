@@ -209,8 +209,10 @@ class QueryRow {
         return try {
             toJson().toPrettyJson()
         } catch (e: SerializationException) {
-            (TAG + " Error converting to Json "
-                + e.message + "; " + mRow.toString())
+            (
+                TAG + " Error converting to Json " +
+                    e.message + "; " + mRow.toString()
+            )
         }
     }
 
@@ -229,7 +231,9 @@ class QueryRow {
     private operator fun get(columnName: String?): Any? {
         return if (mRow.containsKey(columnName)) {
             mRow[columnName]!!.value
-        } else null
+        } else {
+            null
+        }
     }
 
     fun toJson(): JsonObject = buildJsonObject {
@@ -242,8 +246,8 @@ class QueryRow {
         val it: MutableIterator<Map.Entry<String?, TypedValue>> = mRow.entries.iterator()
         while (it.hasNext()) {
             val (_, value) = it.next()
-            if (value.type === CursorFieldType.NULL
-                || value.value == null
+            if (value.type === CursorFieldType.NULL ||
+                value.value == null
             ) {
                 it.remove()
             }

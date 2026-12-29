@@ -44,10 +44,14 @@ class DateFormatValue(val type: DateFormatType, val value: String) {
 
     companion object {
         fun loadOrUnknown(defaultValue: Any?): DateFormatValue {
-            return if (defaultValue == null) DateFormatType.unknownValue() else load(
-                defaultValue.toString(),
+            return if (defaultValue == null) {
                 DateFormatType.unknownValue()
-            )
+            } else {
+                load(
+                    defaultValue.toString(),
+                    DateFormatType.unknownValue()
+                )
+            }
         }
 
         fun load(storedValue: String?, defaultValue: DateFormatValue): DateFormatValue {
@@ -55,10 +59,14 @@ class DateFormatValue(val type: DateFormatType, val value: String) {
         }
 
         fun of(type: DateFormatType?, value: String): DateFormatValue {
-            return if (type!!.isCustomPattern && StringUtil.nonEmpty(value)) DateFormatValue(
-                type,
-                value
-            ) else type.defaultValue
+            return if (type!!.isCustomPattern && StringUtil.nonEmpty(value)) {
+                DateFormatValue(
+                    type,
+                    value
+                )
+            } else {
+                type.defaultValue
+            }
         }
     }
 }

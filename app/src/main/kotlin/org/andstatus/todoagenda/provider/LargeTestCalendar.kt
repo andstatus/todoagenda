@@ -38,25 +38,29 @@ internal class LargeTestCalendar private constructor(private val date: LocalDate
         val recurringByDay = recurring.keys.groupingBy { it.withTimeAtStartOfDay() }.eachCount()
         val recurringPastCount = recurring.keys.count { it.isBefore(today) }
         val ordinaryStarts = buildList {
-            addAll(scatterEvents(
-                (pastDays downTo 2).map { today.minusDays(it) },
-                EVENTS_ON_EACH_SIDE - yesterdayTimes.size - todayPastCount - recurringPastCount,
-                today.minusMonths(MONTHS_ON_EACH_SIDE),
-                recurringByDay,
-                random,
-            ))
+            addAll(
+                scatterEvents(
+                    (pastDays downTo 2).map { today.minusDays(it) },
+                    EVENTS_ON_EACH_SIDE - yesterdayTimes.size - todayPastCount - recurringPastCount,
+                    today.minusMonths(MONTHS_ON_EACH_SIDE),
+                    recurringByDay,
+                    random,
+                )
+            )
             addAll(yesterdayTimes.map { today.minusDays(1).plusMinutes(it) })
             addAll(todayTimes.map(today::plusMinutes))
             addAll(tomorrowTimes.map { today.plusDays(1).plusMinutes(it) })
-            addAll(scatterEvents(
-                (2..futureDays).map { today.plusDays(it) },
-                EVENTS_ON_EACH_SIDE - tomorrowTimes.size - (todayTimes.size - todayPastCount) -
-                    (recurring.size - recurringPastCount),
-                today.plusMonths(MONTHS_ON_EACH_SIDE),
-                recurringByDay,
-                random,
-                lastDayEndHour = 12,
-            ))
+            addAll(
+                scatterEvents(
+                    (2..futureDays).map { today.plusDays(it) },
+                    EVENTS_ON_EACH_SIDE - tomorrowTimes.size - (todayTimes.size - todayPastCount) -
+                        (recurring.size - recurringPastCount),
+                    today.plusMonths(MONTHS_ON_EACH_SIDE),
+                    recurringByDay,
+                    random,
+                    lastDayEndHour = 12,
+                )
+            )
         }
 
         // Pick each field independently while keeping the date-based fixture reproducible.

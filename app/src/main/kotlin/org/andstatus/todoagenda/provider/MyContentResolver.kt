@@ -48,9 +48,11 @@ class MyContentResolver(val type: EventProviderType, val context: Context, val w
             Log.d(type.name, widgetId.toString() + " " + e.message)
         } catch (e: Exception) {
             Log.w(
-                type.name, widgetId.toString() + " Failed to fetch available sources" +
+                type.name,
+                widgetId.toString() + " Failed to fetch available sources" +
                     " uri:" + uri +
-                    ", projection:" + Arrays.toString(projection), e
+                    ", projection:" + Arrays.toString(projection),
+                e
             )
         }
         return Try.success(folded)
@@ -68,7 +70,8 @@ class MyContentResolver(val type: EventProviderType, val context: Context, val w
                     .query(uri, projection, null, null, null)
             }
         Log.d(
-            "queryAvailableSources", "URI:" + uri + ", projection:" + Arrays.toString(projection) +
+            "queryAvailableSources",
+            "URI:" + uri + ", projection:" + Arrays.toString(projection) +
                 ", result:" + cursor
         )
         return cursor
@@ -99,12 +102,14 @@ class MyContentResolver(val type: EventProviderType, val context: Context, val w
             }
         } catch (e: Exception) {
             Log.w(
-                type.name, widgetId.toString() + " Failed to query events" +
+                type.name,
+                widgetId.toString() + " Failed to query events" +
                     " uri:" + uri +
                     ", projection:" + projection.contentToString() +
                     ", selection:" + selection +
                     ", args:" + selectionArgs.contentToString() +
-                    ", sort:" + sortOrder, e
+                    ", sort:" + sortOrder,
+                e
             )
         }
         if (needToStoreResults) QueryResultsStorage.store(result!!.dropNullColumns())

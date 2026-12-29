@@ -134,18 +134,18 @@ class CalendarEventProvider(
                 else -> // Filters in a query are not exactly correct for AllDay events:
                     // for them, we are selecting events some days/time before what is defined in settings.
                     // This is why we need to do additional filtering after querying a Content Provider:
-                {
-                    val it = eventList.iterator()
-                    while (it.hasNext()) {
-                        val event = it.next()
-                        if (!event.endDate.isAfter(mStartOfTimeRange) ||
-                            !mEndOfTimeRange.isAfter(event.startDate)
-                        ) {
-                            // We remove using Iterator to avoid ConcurrentModificationException
-                            it.remove()
+                    {
+                        val it = eventList.iterator()
+                        while (it.hasNext()) {
+                            val event = it.next()
+                            if (!event.endDate.isAfter(mStartOfTimeRange) ||
+                                !mEndOfTimeRange.isAfter(event.startDate)
+                            ) {
+                                // We remove using Iterator to avoid ConcurrentModificationException
+                                it.remove()
+                            }
                         }
                     }
-                }
             }
             return eventList
         }

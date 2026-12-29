@@ -100,7 +100,8 @@ class MainActivity :
         findViewById<Button>(R.id.grant_permissions)?.visibility =
             if (needToRequestPermission) View.VISIBLE else View.GONE
         findViewById<Button>(R.id.dont_ask_for_permissions_button)?.visibility =
-            if (needToRequestPermission && isAskForPermissions(this) &&
+            if (needToRequestPermission &&
+                isAskForPermissions(this) &&
                 EventProviderType.availableSources.isNotEmpty()
             ) {
                 View.VISIBLE

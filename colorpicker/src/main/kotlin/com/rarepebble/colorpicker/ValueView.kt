@@ -20,42 +20,44 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.util.AttributeSet
 
-class ValueView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) :
+class ValueView
+    @JvmOverloads
+    constructor(context: Context, attrs: AttributeSet? = null) :
     SliderViewBase(context, attrs), ColorObserver {
-    private var observableColor = ObservableColor(0)
-    fun observeColor(observableColor: ObservableColor) {
-        this.observableColor = observableColor
-        observableColor.addObserver(this)
-    }
-
-    override fun updateColor(observableColor: ObservableColor) {
-        setPos(this.observableColor.value)
-        updateBitmap()
-        invalidate()
-    }
-
-    override fun notifyListener(currentPos: Float) {
-        observableColor.updateValue(currentPos, this)
-    }
-
-    override fun getPointerColor(currentPos: Float): Int {
-        val brightColorLightness = observableColor.lightness
-        val posLightness = currentPos * brightColorLightness
-        return if (posLightness > 0.5f) -0x1000000 else -0x1
-    }
-
-    override fun makeBitmap(w: Int, h: Int): Bitmap? {
-        val isWide = w > h
-        val n = Math.max(w, h)
-        val colors = IntArray(n)
-        val hsv = floatArrayOf(0f, 0f, 0f)
-        observableColor.getHsv(hsv)
-        for (i in 0 until n) {
-            hsv[2] = if (isWide) i.toFloat() / n else 1 - i.toFloat() / n
-            colors[i] = Color.HSVToColor(hsv)
+        private var observableColor = ObservableColor(0)
+        fun observeColor(observableColor: ObservableColor) {
+            this.observableColor = observableColor
+            observableColor.addObserver(this)
         }
-        val bmpWidth = if (isWide) w else 1
-        val bmpHeight = if (isWide) 1 else h
-        return Bitmap.createBitmap(colors, bmpWidth, bmpHeight, Bitmap.Config.ARGB_8888)
+
+        override fun updateColor(observableColor: ObservableColor) {
+            setPos(this.observableColor.value)
+            updateBitmap()
+            invalidate()
+        }
+
+        override fun notifyListener(currentPos: Float) {
+            observableColor.updateValue(currentPos, this)
+        }
+
+        override fun getPointerColor(currentPos: Float): Int {
+            val brightColorLightness = observableColor.lightness
+            val posLightness = currentPos * brightColorLightness
+            return if (posLightness > 0.5f) -0x1000000 else -0x1
+        }
+
+        override fun makeBitmap(w: Int, h: Int): Bitmap? {
+            val isWide = w > h
+            val n = Math.max(w, h)
+            val colors = IntArray(n)
+            val hsv = floatArrayOf(0f, 0f, 0f)
+            observableColor.getHsv(hsv)
+            for (i in 0 until n) {
+                hsv[2] = if (isWide) i.toFloat() / n else 1 - i.toFloat() / n
+                colors[i] = Color.HSVToColor(hsv)
+            }
+            val bmpWidth = if (isWide) w else 1
+            val bmpHeight = if (isWide) 1 else h
+            return Bitmap.createBitmap(colors, bmpWidth, bmpHeight, Bitmap.Config.ARGB_8888)
+        }
     }
-}

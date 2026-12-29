@@ -212,12 +212,12 @@ ${e.message}"""
     }
 
     private fun readJson(uri: Uri): JsonObject {
-        val BUFFER_LENGTH = 10000
+        val bufferSize = 10000
         var `in`: InputStream? = null
         var reader: Reader? = null
         try {
             `in` = contentResolver.openInputStream(uri)
-            val buffer = CharArray(BUFFER_LENGTH)
+            val buffer = CharArray(bufferSize)
             val builder = StringBuilder()
             var count: Int
             reader = InputStreamReader(`in`, StandardCharsets.UTF_8)

@@ -7,9 +7,9 @@ import android.widget.ListView
 import android.widget.RemoteViews
 import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
+import org.andstatus.todoagenda.RemoteViewsFactory.CollectionWindow
 import org.andstatus.todoagenda.RemoteViewsFactory.Companion.COLLECTION_BYTE_BUDGET
 import org.andstatus.todoagenda.RemoteViewsFactory.Companion.fitCollectionToParcel
-import org.andstatus.todoagenda.RemoteViewsFactory.CollectionWindow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

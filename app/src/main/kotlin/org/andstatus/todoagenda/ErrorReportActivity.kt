@@ -32,7 +32,7 @@ class ErrorReportActivity : MyActivity() {
                  
                  Caused by: ${exceptionToReport.javaClass},
                  ${exceptionToReport.message}
-                 """.trimIndent()
+            """.trimIndent()
             val intent = IntentUtil.newViewIntent()
                 .setClass(context, ErrorReportActivity::class.java)
                 .putExtra(EXTRA_APP_MESSAGE, msgLog)
@@ -43,7 +43,7 @@ class ErrorReportActivity : MyActivity() {
                     
                     
                     Failed to start $TAG.
-                    """.trimIndent()
+                """.trimIndent()
                 Log.e(TAG, msgLog, e)
                 throw RuntimeException(msgLog, e)
             }

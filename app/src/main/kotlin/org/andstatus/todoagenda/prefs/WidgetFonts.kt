@@ -30,8 +30,11 @@ internal object WidgetFonts {
                     val name = parser.getAttributeValue(null, "name") ?: continue
                     // Unweighted aliases repeat the regular face under a different name.
                     val weight = parser.getAttributeValue(null, "weight")?.toIntOrNull() ?: FONT_WEIGHT_NORMAL
-                    if (name.isNotBlank() && (parser.name == "family" ||
-                            (parser.name == "alias" && weight != FONT_WEIGHT_NORMAL))
+                    if (name.isNotBlank() &&
+                        (
+                            parser.name == "family" ||
+                                (parser.name == "alias" && weight != FONT_WEIGHT_NORMAL)
+                        )
                     ) {
                         add(name)
                     }

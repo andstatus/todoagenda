@@ -37,10 +37,14 @@ internal object HexEdit {
             }
 
             private fun formatColor(color: Int): String {
-                return if (shouldTrimAlphaDigits()) String.format(
-                    "%06x",
-                    color and 0x00ffffff
-                ) else String.format("%08x", color)
+                return if (shouldTrimAlphaDigits()) {
+                    String.format(
+                        "%06x",
+                        color and 0x00ffffff
+                    )
+                } else {
+                    String.format("%08x", color)
+                }
             }
 
             override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}

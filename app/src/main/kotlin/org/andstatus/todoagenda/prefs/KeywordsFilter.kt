@@ -50,9 +50,9 @@ class KeywordsFilter(private val matchOnNoKeywords: Boolean, text: String?) {
     }
 
     private fun nextSeparatorInd(text: String?, atPos: Int): Int {
-        val SEPARATORS = ", " + DOUBLE_QUOTE + SINGLE_QUOTE
+        val separators = ", " + DOUBLE_QUOTE + SINGLE_QUOTE
         for (ind in atPos until text!!.length) {
-            if (SEPARATORS.indexOf(text[ind]) >= 0) {
+            if (separators.indexOf(text[ind]) >= 0) {
                 return ind
             }
         }

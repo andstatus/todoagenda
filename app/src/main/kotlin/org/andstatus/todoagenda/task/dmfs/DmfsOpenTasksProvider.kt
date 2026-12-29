@@ -106,12 +106,16 @@ class DmfsOpenTasksProvider(type: EventProviderType, context: Context, widgetId:
 
     private fun loadStatus(cursor: Cursor): TaskStatus {
         val columnIndex = cursor.getColumnIndex(Tasks.COLUMN_STATUS)
-        return if (columnIndex < 0) TaskStatus.UNKNOWN else when (cursor.getInt(columnIndex)) {
-            0 -> TaskStatus.NEEDS_ACTION
-            1 -> TaskStatus.IN_PROGRESS
-            2 -> TaskStatus.COMPLETED
-            3 -> TaskStatus.CANCELLED
-            else -> TaskStatus.UNKNOWN
+        return if (columnIndex < 0) {
+            TaskStatus.UNKNOWN
+        } else {
+            when (cursor.getInt(columnIndex)) {
+                0 -> TaskStatus.NEEDS_ACTION
+                1 -> TaskStatus.IN_PROGRESS
+                2 -> TaskStatus.COMPLETED
+                3 -> TaskStatus.CANCELLED
+                else -> TaskStatus.UNKNOWN
+            }
         }
     }
 

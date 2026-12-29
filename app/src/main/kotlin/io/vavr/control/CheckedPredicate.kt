@@ -77,7 +77,7 @@ fun interface CheckedPredicate<T> {
          * @param that a predicate
          * @return the negation of the given predicate `that`
          * @throws NullPointerException if the given predicate `that` is null
-        </T> */
+         </T> */
         @JvmStatic
         fun <T> not(that: CheckedPredicate<in T>): CheckedPredicate<T> {
             Objects.requireNonNull(that, "that is null")

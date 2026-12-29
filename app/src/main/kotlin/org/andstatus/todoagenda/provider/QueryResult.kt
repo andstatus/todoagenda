@@ -141,8 +141,10 @@ class QueryResult internal constructor(
         return try {
             toJson().toPrettyJson()
         } catch (e: SerializationException) {
-            (TAG + " Error converting to Json "
-                + e.message + "; " + rows.toString())
+            (
+                TAG + " Error converting to Json " +
+                    e.message + "; " + rows.toString()
+            )
         }
     }
 

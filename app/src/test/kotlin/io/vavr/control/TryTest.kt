@@ -55,8 +55,7 @@ internal class TryTest {
         Assertions.assertSame(
             LINKAGE_ERROR,
             Assertions.assertThrows(LINKAGE_ERROR.javaClass) {
-                Try.of(
-                    Callable<Any> { throw LINKAGE_ERROR })
+                Try.of(Callable<Any> { throw LINKAGE_ERROR })
             }
         )
     }
@@ -67,7 +66,8 @@ internal class TryTest {
             THREAD_DEATH,
             Assertions.assertThrows(THREAD_DEATH.javaClass) {
                 Try.of(
-                    Callable<Any> { throw THREAD_DEATH })
+                    Callable<Any> { throw THREAD_DEATH }
+                )
             }
         )
     }
@@ -78,7 +78,8 @@ internal class TryTest {
             VM_ERROR,
             Assertions.assertThrows(VM_ERROR.javaClass) {
                 Try.of(
-                    Callable<Any> { throw VM_ERROR })
+                    Callable<Any> { throw VM_ERROR }
+                )
             }
         )
     }
@@ -404,9 +405,12 @@ internal class TryTest {
     @Test
     fun shouldThrowNullCauseWrappedInRuntimeExceptionWhenGetOnFailure() {
         val ex = IllegalStateException("failure")
-        Assertions.assertEquals(ex, Assertions.assertThrows(NonFatalException::class.java) {
-            Try.failure<Any>(ex).get()
-        }.cause)
+        Assertions.assertEquals(
+            ex,
+            Assertions.assertThrows(NonFatalException::class.java) {
+                Try.failure<Any>(ex).get()
+            }.cause
+        )
     }
 
     @Test
@@ -451,7 +455,8 @@ internal class TryTest {
             ERROR,
             Assertions.assertThrows(ERROR.javaClass) {
                 FAILURE.getOrElseThrow(
-                    Function { x: Throwable? -> ERROR })
+                    Function { x: Throwable? -> ERROR }
+                )
             }
         )
     }
@@ -529,8 +534,11 @@ internal class TryTest {
 
     @Test
     fun shouldMapFailureOnFailureWhenCauseIsNull() {
-        Assertions.assertEquals(Try.failure<Any>(ERROR), Try.failure<Any>(FAILURE_CAUSE)
-            .mapFailure { x: Throwable? -> ERROR })
+        Assertions.assertEquals(
+            Try.failure<Any>(ERROR),
+            Try.failure<Any>(FAILURE_CAUSE)
+                .mapFailure { x: Throwable? -> ERROR }
+        )
     }
 
     @Test
@@ -615,9 +623,11 @@ internal class TryTest {
     @Test
     fun shouldNotRecoverWhenFailureIsNotAssignableFrom() {
         Assertions.assertEquals(
-            FAILURE, FAILURE.recover(
+            FAILURE,
+            FAILURE.recover(
                 VirtualMachineError::class.java
-            ) { x: VirtualMachineError? -> SUCCESS_VALUE })
+            ) { x: VirtualMachineError? -> SUCCESS_VALUE }
+        )
     }
 
     @Test
@@ -645,9 +655,11 @@ internal class TryTest {
     @Test
     fun shouldNotRecoverWithWhenFailureIsNotAssignableFrom() {
         Assertions.assertSame(
-            FAILURE, FAILURE.recoverWith(
+            FAILURE,
+            FAILURE.recoverWith(
                 VirtualMachineError::class.java
-            ) { x: VirtualMachineError? -> SUCCESS })
+            ) { x: VirtualMachineError? -> SUCCESS }
+        )
     }
 
     @Test
@@ -658,9 +670,11 @@ internal class TryTest {
     @Test
     fun shouldCaptureExceptionWhenRecoverWithFailure() {
         Assertions.assertEquals(
-            Try.failure<Any>(ERROR), FAILURE.recoverWith(
+            Try.failure<Any>(ERROR),
+            FAILURE.recoverWith(
                 Throwable::class.java
-            ) { ignored: Throwable? -> throw ERROR })
+            ) { ignored: Throwable? -> throw ERROR }
+        )
     }
 
     // -- .stream()
@@ -694,28 +708,35 @@ internal class TryTest {
     @Test
     fun shouldTransformFailureWhenCauseIsNull() {
         Assertions.assertSame(
-            SUCCESS, Try.failure<Any>(ERROR).transform(
-                { x: Throwable? -> SUCCESS }) { s: Any? -> throw ASSERTION_ERROR })
+            SUCCESS,
+            Try.failure<Any>(ERROR).transform(
+                { x: Throwable? -> SUCCESS }) { s: Any? -> throw ASSERTION_ERROR }
+        )
     }
 
     @Test
     fun shouldTransformSuccessWhenValueIsNull() {
         Assertions.assertSame(
-            SUCCESS, Try.success<Any?>(null).transform(
-                { x: Throwable? -> throw ASSERTION_ERROR }) { s: Any? -> SUCCESS })
+            SUCCESS,
+            Try.success<Any?>(null).transform(
+                { x: Throwable? -> throw ASSERTION_ERROR }) { s: Any? -> SUCCESS }
+        )
     }
 
     @Test
     fun shouldTransformFailureToNull() {
-        Assertions.assertEquals(FAILURE2,
-            FAILURE.transform<Any>({ x: Throwable? -> FAILURE2 }) { s: String? -> throw ASSERTION_ERROR })
+        Assertions.assertEquals(
+            FAILURE2,
+            FAILURE.transform<Any>({ x: Throwable? -> FAILURE2 }) { s: String? -> throw ASSERTION_ERROR }
+        )
     }
 
     @Test
     fun shouldTransformSuccessToNull() {
         Assertions.assertEquals(
             FAILURE2,
-            SUCCESS.transform<Any>({ x: Throwable? -> throw ASSERTION_ERROR }) { s: String? -> FAILURE2 })
+            SUCCESS.transform<Any>({ x: Throwable? -> throw ASSERTION_ERROR }) { s: String? -> FAILURE2 }
+        )
     }
 
     @Test

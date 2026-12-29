@@ -40,7 +40,9 @@ class DateFormatPreference : DialogPreference {
     override fun onGetDefaultValue(a: TypedArray, index: Int): Any {
         return if (a.peekValue(index) != null && a.peekValue(index).type == TypedValue.TYPE_STRING) {
             DateFormatValue.load(a.getString(index), DateFormatType.unknownValue())
-        } else DateFormatType.unknownValue()
+        } else {
+            DateFormatType.unknownValue()
+        }
     }
 
     override fun setDefaultValue(defaultValue: Any) {

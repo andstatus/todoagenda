@@ -94,7 +94,8 @@ class AppWidgetProvider : android.appwidget.AppWidgetProvider() {
                 Log.w(TAG, "$widgetId Unable to load settings after update", e)
                 null
             }?.let { settings ->
-                if (updated && settings.isScrollableLayout &&
+                if (updated &&
+                    settings.isScrollableLayout &&
                     Build.VERSION.SDK_INT < Build.VERSION_CODES.S
                 ) {
                     appWidgetManager.notifyAppWidgetViewDataChanged(

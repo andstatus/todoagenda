@@ -149,15 +149,19 @@ class MyStringBuilder(val builder: StringBuilder = StringBuilder()) : CharSequen
                 "(null)"
             } else if (objTag is String) {
                 objTag
-            } else (objTag as? Enum<*>)?.toString()
-                ?: if (objTag is Class<*>) {
-                    objTag.simpleName
-                } else {
-                    objTag.javaClass.simpleName
-                }
+            } else {
+                (objTag as? Enum<*>)?.toString()
+                    ?: if (objTag is Class<*>) {
+                        objTag.simpleName
+                    } else {
+                        objTag.javaClass.simpleName
+                    }
+            }
             return if (tag.trim { it <= ' ' }.isEmpty()) {
                 "(empty)"
-            } else tag
+            } else {
+                tag
+            }
         }
 
         fun <T> nonEmptyObj(obj: T): Boolean {

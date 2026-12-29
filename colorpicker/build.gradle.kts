@@ -1,5 +1,6 @@
 plugins {
     id("com.android.library")
+    id("org.jlleitschuh.gradle.ktlint")
 }
 
 extra["bintrayRepo"] = "maven"

@@ -467,6 +467,7 @@ data class InstanceSettings(
         // Font
         const val PREF_FONT_FAMILY = "fontFamily"
         const val PREF_TEXT_SIZE_SCALE = "textSizeScale"
+
         //
         // ----------------------------------------------------------------------------------
         // Color

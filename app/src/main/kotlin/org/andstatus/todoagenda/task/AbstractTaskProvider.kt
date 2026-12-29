@@ -22,7 +22,9 @@ abstract class AbstractTaskProvider(type: EventProviderType, context: Context, w
             settings.getActiveEventSources(type).isEmpty()
         ) {
             emptyList()
-        } else queryTasks()
+        } else {
+            queryTasks()
+        }
     }
 
     abstract fun queryTasks(): List<TaskEvent>
@@ -43,7 +45,9 @@ abstract class AbstractTaskProvider(type: EventProviderType, context: Context, w
         }
         return if (hideBasedOnKeywordsFilter!!.matched(task.title)) {
             false
-        } else showBasedOnKeywordsFilter!!.matched(task.title)
+        } else {
+            showBasedOnKeywordsFilter!!.matched(task.title)
+        }
     }
 
     abstract fun newViewEventIntent(eventId: Long): Intent

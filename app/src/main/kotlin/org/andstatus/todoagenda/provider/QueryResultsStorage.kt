@@ -86,14 +86,20 @@ class QueryResultsStorage {
             }
         }
         val widgetData: WidgetData =
-            if (context == null || widgetId == 0) WidgetData.EMPTY else WidgetData.fromSettings(
-                context,
-                if (withSettings) AllSettings.instanceFromId(context, widgetId) else null
+            if (context == null || widgetId == 0) {
+                WidgetData.EMPTY
+            } else {
+                WidgetData.fromSettings(
+                    context,
+                    if (withSettings) AllSettings.instanceFromId(context, widgetId) else null
+                )
+            }
+        return JsonObject(
+            widgetData.toJson() + mapOf(
+                KEY_RESULTS_VERSION to JsonPrimitive(RESULTS_VERSION),
+                KEY_RESULTS to resultsArray,
             )
-        return JsonObject(widgetData.toJson() + mapOf(
-            KEY_RESULTS_VERSION to JsonPrimitive(RESULTS_VERSION),
-            KEY_RESULTS to resultsArray,
-        ))
+        )
     }
 
     override fun equals(other: Any?): Boolean {

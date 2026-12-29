@@ -194,7 +194,7 @@ object RemoteViewsUtil {
                     Log.w(
                         TAG,
                         "context.getResources() failed to resolve color for resource Id:$colorResourceId" +
-                                " derived from attribute Id:$attrId",
+                            " derived from attribute Id:$attrId",
                         e,
                     )
                     Color.GRAY
@@ -235,7 +235,7 @@ object RemoteViewsUtil {
             Log.w(
                 TAG,
                 "setImageFromAttr: not found; attrResId:" + attrResId + ", resourceId:" + outValue.resourceId +
-                        ", out:" + outValue + ", context:" + context,
+                    ", out:" + outValue + ", context:" + context,
             )
         }
     }

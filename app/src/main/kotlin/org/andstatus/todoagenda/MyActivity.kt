@@ -11,5 +11,4 @@ open class MyActivity : AppCompatActivity() {
     override fun setTitle(titleId: Int) {
         findViewById<Toolbar>(R.id.my_action_bar)?.setTitle(titleId)
     }
-
 }

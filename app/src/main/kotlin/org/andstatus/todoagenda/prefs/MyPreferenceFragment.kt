@@ -4,7 +4,7 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 
 abstract class MyPreferenceFragment : PreferenceFragmentCompat() {
-    val TAG = this::class.simpleName!!
+    val classTag = this::class.simpleName!!
     val settings: InstanceSettings
         get() = AllSettings.instanceFromId(requireActivity(), widgetId)
     val widgetId: Int

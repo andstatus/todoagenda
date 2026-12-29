@@ -40,5 +40,4 @@ object MyLocale {
             Log.d(TAG, "set current to: $newLocale by $context, default: $default")
         }
     }
-
 }

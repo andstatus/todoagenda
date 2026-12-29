@@ -52,23 +52,25 @@ internal object LargeTestCalendarSource {
         for (event in LargeTestCalendar.current().events) {
             if (event.end.millis <= start || event.start.millis >= end) continue
             if (onlyDefaultColor && event.color != LargeTestCalendar.CALENDAR_COLOR) continue
-            cursor.addRow(projection.map { column ->
-                when (column) {
-                    CalendarContract.Instances.CALENDAR_ID -> calendarId
-                    CalendarContract.Instances.EVENT_ID -> event.id
-                    CalendarContract.Instances.TITLE -> event.title
-                    CalendarContract.Instances.BEGIN -> event.start.millis
-                    CalendarContract.Instances.END -> event.end.millis
-                    CalendarContract.Instances.ALL_DAY -> if (event.isAllDay) 1 else 0
-                    CalendarContract.Instances.DISPLAY_COLOR -> event.color
-                    CalendarContract.Instances.CALENDAR_COLOR -> LargeTestCalendar.CALENDAR_COLOR
-                    CalendarContract.Instances.DESCRIPTION -> event.description
-                    CalendarContract.Instances.EVENT_LOCATION -> event.location
-                    CalendarContract.Instances.HAS_ALARM -> if (event.hasReminder) 1 else 0
-                    CalendarContract.Instances.RRULE -> event.recurrenceRule
-                    else -> null
+            cursor.addRow(
+                projection.map { column ->
+                    when (column) {
+                        CalendarContract.Instances.CALENDAR_ID -> calendarId
+                        CalendarContract.Instances.EVENT_ID -> event.id
+                        CalendarContract.Instances.TITLE -> event.title
+                        CalendarContract.Instances.BEGIN -> event.start.millis
+                        CalendarContract.Instances.END -> event.end.millis
+                        CalendarContract.Instances.ALL_DAY -> if (event.isAllDay) 1 else 0
+                        CalendarContract.Instances.DISPLAY_COLOR -> event.color
+                        CalendarContract.Instances.CALENDAR_COLOR -> LargeTestCalendar.CALENDAR_COLOR
+                        CalendarContract.Instances.DESCRIPTION -> event.description
+                        CalendarContract.Instances.EVENT_LOCATION -> event.location
+                        CalendarContract.Instances.HAS_ALARM -> if (event.hasReminder) 1 else 0
+                        CalendarContract.Instances.RRULE -> event.recurrenceRule
+                        else -> null
+                    }
                 }
-            })
+            )
         }
         return cursor
     }

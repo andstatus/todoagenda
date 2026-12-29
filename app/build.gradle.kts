@@ -1,5 +1,6 @@
 plugins {
     id("com.android.application")
+    id("org.jlleitschuh.gradle.ktlint")
 }
 
 val rootCompileSdkVersion = rootProject.extra["compileSdkVersion"] as Int

@@ -326,6 +326,7 @@ class RemoteViewsFactory(
             )
         val factories = ConcurrentHashMap<Int, RemoteViewsFactory>()
         private const val MAX_NUMBER_OF_WIDGETS = 100
+
         // The system forwards the update to the launcher in a one-way Binder transaction.
         // Leave room within the smaller shared buffer for asynchronous transactions.
         internal const val COLLECTION_BYTE_BUDGET = 400 * 1024
@@ -641,8 +642,11 @@ class RemoteViewsFactory(
                 Log.w(TAG, "${settings.widgetId} Retrying the collection with a smaller Binder payload", e)
                 send(COLLECTION_BYTE_BUDGET / 2)
             }
-            val displayed = if (window.size == entries.size) entries
-                else entries.subList(window.start, window.endExclusive).toList()
+            val displayed = if (window.size == entries.size) {
+                entries
+            } else {
+                entries.subList(window.start, window.endExclusive).toList()
+            }
             factory.snapshot.set(current.copy(entries = displayed, window = window))
             factories[settings.widgetId] = factory
             InstanceState.listRedrawn(settings.widgetId)

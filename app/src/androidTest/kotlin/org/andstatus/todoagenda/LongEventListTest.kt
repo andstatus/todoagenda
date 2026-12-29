@@ -214,5 +214,4 @@ class LongEventListTest : BaseWidgetTest() {
             provider.settings = liveSettings
         }
     }
-
 }

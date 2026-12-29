@@ -145,7 +145,7 @@ class OtherPreferencesFragment :
                         )
                         settings
                             .copy(lockedTimeZoneIdIn = timeZone)
-                            .let { AllSettings.addOrReplace(TAG, requireActivity(), it) }
+                            .let { AllSettings.addOrReplace(classTag, requireActivity(), it) }
                         showLockTimeZone()
                     }
                 }
@@ -201,7 +201,7 @@ class OtherPreferencesFragment :
                             },
                     )
                 settings.save(key, "newResultsForSnapshotMode")
-                AllSettings.addOrReplace(TAG, requireActivity(), settings)
+                AllSettings.addOrReplace(classTag, requireActivity(), settings)
                 showSnapshotMode()
                 setLockTimeZone()
                 showLockTimeZone()

@@ -48,8 +48,12 @@ internal interface AstridCloneTaskSource {
             }
 
             override fun toDueMillis(dueMillisRaw: Long?, zone: DateTimeZone?): Long? {
-                return if (!isAllDay(dueMillisRaw)) dueMillisRaw else DateTime(dueMillisRaw, zone)
-                    .withTimeAtStartOfDay().millis
+                return if (!isAllDay(dueMillisRaw)) {
+                    dueMillisRaw
+                } else {
+                    DateTime(dueMillisRaw, zone)
+                        .withTimeAtStartOfDay().millis
+                }
 
                 // Astrid tasks without due times are assigned a time of 12:00:00
                 // see https://github.com/andstatus/todoagenda/issues/2#issuecomment-688866280
