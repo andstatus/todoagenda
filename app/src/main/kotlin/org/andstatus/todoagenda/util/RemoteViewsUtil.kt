@@ -51,8 +51,11 @@ object RemoteViewsUtil {
     fun entryEdgePadding(isCompactLayout: Boolean): Int =
         if (isCompactLayout) R.dimen.zero else R.dimen.entry_top_bottom_padding
 
+    private const val METHOD_SET_TEXT_SCALE_X = "setTextScaleX"
+
     fun setText(settings: InstanceSettings, rv: RemoteViews, @IdRes viewId: Int, text: CharSequence) {
         rv.setTextViewText(viewId, withFontFamily(settings.fontFamily, text))
+        rv.setFloat(viewId, METHOD_SET_TEXT_SCALE_X, settings.fontWidth.scaleX)
     }
 
     // The launcher resolves the named family when it draws the widget.

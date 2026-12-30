@@ -33,7 +33,7 @@ class FontPreferencesFragment :
     }
 
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
-        if (key == InstanceSettings.PREF_FONT_FAMILY || key == InstanceSettings.PREF_TEXT_SIZE_SCALE) {
+        if (key == InstanceSettings.PREF_FONT_FAMILY || key == InstanceSettings.PREF_FONT_WIDTH || key == InstanceSettings.PREF_TEXT_SIZE_SCALE) {
             findPreference<TypographyPreviewPreference>("typographyPreview")?.refresh()
         }
     }

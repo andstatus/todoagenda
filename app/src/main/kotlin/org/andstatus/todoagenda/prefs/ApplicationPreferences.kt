@@ -127,6 +127,7 @@ object ApplicationPreferences {
             // ----------------------------------------------------------------------------------
             // Font
             setString(context, InstanceSettings.PREF_FONT_FAMILY, settings.fontFamily)
+            setString(context, InstanceSettings.PREF_FONT_WIDTH, settings.fontWidth.preferenceValue)
             setString(
                 context,
                 InstanceSettings.PREF_TEXT_SIZE_SCALE,
@@ -797,6 +798,9 @@ object ApplicationPreferences {
         )
 
     fun getFontFamily(context: Context): String = getString(context, InstanceSettings.PREF_FONT_FAMILY)
+
+    fun getFontWidth(context: Context): FontWidthScale =
+        FontWidthScale.fromPreferenceValue(getString(context, InstanceSettings.PREF_FONT_WIDTH))
 
     fun getTextSizeScale(context: Context): TextSizeScale =
         TextSizeScale.fromPreferenceValue(getString(context, InstanceSettings.PREF_TEXT_SIZE_SCALE))

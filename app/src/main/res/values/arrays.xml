@@ -55,6 +55,14 @@
     </string-array>
 
     <!-- Font -->
+    <string-array name="pref_font_width_entries">
+        <item>@string/font_width_normal</item>
+        <item>@string/font_width_condensed</item>
+    </string-array>
+    <string-array name="pref_font_width_values" tools:ignore="MissingTranslation">
+        <item>1.0</item>
+        <item>0.85</item>
+    </string-array>
     <string-array name="pref_text_size_entries">
         <item>@string/appearance_text_size_very_large</item>
         <item>@string/appearance_text_size_large</item>

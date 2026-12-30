@@ -16,6 +16,7 @@ class TypographyPreviewPreference(context: Context, attrs: AttributeSet) : Prefe
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
         super.onBindViewHolder(holder)
         val family = ApplicationPreferences.getFontFamily(context)
+        val width = ApplicationPreferences.getFontWidth(context).scaleX
         val scale = ApplicationPreferences.getTextSizeScale(context).scaleValue
         val resources = context.resources
         val density = resources.displayMetrics.density
@@ -26,15 +27,23 @@ class TypographyPreviewPreference(context: Context, attrs: AttributeSet) : Prefe
         val outer = (resources.getDimension(edgePadding) * scale).roundToInt()
         holder.findViewById(R.id.typography_preview_entry_one).updatePadding(top = outer, bottom = padding)
         holder.findViewById(R.id.typography_preview_entry_two).updatePadding(top = padding, bottom = outer)
-        bindText(holder, R.id.typography_preview_title_one, R.string.typography_preview_entry_title, titleSize, family)
-        bindText(holder, R.id.typography_preview_details_one, R.string.typography_preview_entry_details, detailsSize, family)
-        bindText(holder, R.id.typography_preview_title_two, R.string.typography_preview_entry_title_second, titleSize, family)
-        bindText(holder, R.id.typography_preview_details_two, R.string.typography_preview_entry_details_second, detailsSize, family)
+        bindText(holder, R.id.typography_preview_title_one, R.string.typography_preview_entry_title, titleSize, family, width)
+        bindText(holder, R.id.typography_preview_details_one, R.string.typography_preview_entry_details, detailsSize, family, width)
+        bindText(holder, R.id.typography_preview_title_two, R.string.typography_preview_entry_title_second, titleSize, family, width)
+        bindText(holder, R.id.typography_preview_details_two, R.string.typography_preview_entry_details_second, detailsSize, family, width)
     }
 
-    private fun bindText(holder: PreferenceViewHolder, viewId: Int, textId: Int, size: Float, family: String) {
+    private fun bindText(
+        holder: PreferenceViewHolder,
+        viewId: Int,
+        textId: Int,
+        size: Float,
+        family: String,
+        width: Float,
+    ) {
         val view = holder.findViewById(viewId) as TextView
         view.textSize = size
+        view.textScaleX = width
         view.text = RemoteViewsUtil.withFontFamily(family, context.getText(textId))
     }
 }

@@ -6,6 +6,14 @@
         android:title="@string/font_family_title" />
 
     <org.andstatus.todoagenda.prefs.MultilineListPreference
+        android:key="fontWidth"
+        android:defaultValue="1.0"
+        android:entries="@array/pref_font_width_entries"
+        android:entryValues="@array/pref_font_width_values"
+        android:title="@string/font_width_title"
+        app:useSimpleSummaryProvider="true" />
+
+    <org.andstatus.todoagenda.prefs.MultilineListPreference
         android:key="textSizeScale"
         android:defaultValue="1.0"
         android:entries="@array/pref_text_size_entries"

@@ -78,6 +78,7 @@ data class InstanceSettings(
     // ----------------------------------------------------------------------------------
     // Font
     val fontFamily: String = "",
+    val fontWidth: FontWidthScale = FontWidthScale.NORMAL,
     val textSizeScale: TextSizeScale = TextSizeScale.MEDIUM,
     //
     // ----------------------------------------------------------------------------------
@@ -249,6 +250,7 @@ data class InstanceSettings(
             // ----------------------------------------------------------------------------------
             // Font
             put(PREF_FONT_FAMILY, fontFamily)
+            put(PREF_FONT_WIDTH, fontWidth.preferenceValue)
             put(PREF_TEXT_SIZE_SCALE, textSizeScale.preferenceValue)
             //
             // ----------------------------------------------------------------------------------
@@ -466,6 +468,7 @@ data class InstanceSettings(
         // ----------------------------------------------------------------------------------
         // Font
         const val PREF_FONT_FAMILY = "fontFamily"
+        const val PREF_FONT_WIDTH = "fontWidth"
         const val PREF_TEXT_SIZE_SCALE = "textSizeScale"
         //
         // ----------------------------------------------------------------------------------
@@ -734,6 +737,12 @@ data class InstanceSettings(
                     // ----------------------------------------------------------------------------------
                     // Font
                     fontFamily = json.optString(PREF_FONT_FAMILY, EMPTY.fontFamily),
+                    fontWidth =
+                        if (json.has(PREF_FONT_WIDTH)) {
+                            FontWidthScale.fromPreferenceValue(json.getString(PREF_FONT_WIDTH))
+                        } else {
+                            EMPTY.fontWidth
+                        },
                     textSizeScale =
                         if (json.has(PREF_TEXT_SIZE_SCALE)) {
                             TextSizeScale.fromPreferenceValue(json.getString(PREF_TEXT_SIZE_SCALE))
@@ -1013,6 +1022,7 @@ data class InstanceSettings(
                     // ----------------------------------------------------------------------------------
                     // Font
                     fontFamily = ApplicationPreferences.getFontFamily(context),
+                    fontWidth = ApplicationPreferences.getFontWidth(context),
                     textSizeScale = ApplicationPreferences.getTextSizeScale(context),
                     //
                     // ----------------------------------------------------------------------------------

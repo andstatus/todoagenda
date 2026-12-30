@@ -148,6 +148,9 @@
     <string name="font_prefs_desc">Font family, text size and preview</string>
     <string name="font_family_title">Font family</string>
     <string name="device_default_font">Device default</string>
+    <string name="font_width_title">Font width</string>
+    <string name="font_width_normal">Normal</string>
+    <string name="font_width_condensed">Condensed</string>
     <string name="appearance_text_size_title">Text size</string>
     <string name="appearance_text_size_desc">Adjust the text size</string>
     <string name="appearance_text_size_very_large">Very large</string>
