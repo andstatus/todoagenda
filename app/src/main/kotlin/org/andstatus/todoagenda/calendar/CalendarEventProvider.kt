@@ -8,6 +8,7 @@ import android.database.Cursor
 import android.net.Uri
 import android.provider.CalendarContract
 import android.provider.CalendarContract.Attendees
+import android.provider.CalendarContract.Events.DELETED
 import android.provider.CalendarContract.Instances.ALL_DAY
 import android.provider.CalendarContract.Instances.BEGIN
 import android.provider.CalendarContract.Instances.CALENDAR_COLOR
@@ -20,6 +21,7 @@ import android.provider.CalendarContract.Instances.EVENT_ID
 import android.provider.CalendarContract.Instances.EVENT_LOCATION
 import android.provider.CalendarContract.Instances.HAS_ALARM
 import android.provider.CalendarContract.Instances.RRULE
+import android.provider.CalendarContract.Instances.SELF_ATTENDEE_STATUS
 import android.provider.CalendarContract.Instances.START_DAY
 import android.provider.CalendarContract.Instances.STATUS
 import android.provider.CalendarContract.Instances.TITLE
@@ -153,9 +155,7 @@ class CalendarEventProvider(
         get() {
             val activeSources = settings.getActiveEventSources(type)
             val stringBuilder = StringBuilder()
-            stringBuilder.append(OPEN_BRACKET)
             stringBuilder.append(EVENT_SELECTION)
-            stringBuilder.append(CLOSING_BRACKET)
             if (!activeSources.isEmpty()) {
                 stringBuilder.append(AND)
                 stringBuilder.append(OPEN_BRACKET)
@@ -283,9 +283,10 @@ class CalendarEventProvider(
                 CalendarContract.Calendars.ACCOUNT_NAME,
             )
         const val EVENT_SORT_ORDER = "$START_DAY ASC, $ALL_DAY DESC, $BEGIN ASC "
-        const val EVENT_SELECTION =
-            CalendarContract.Instances.SELF_ATTENDEE_STATUS + "!=" + Attendees.ATTENDEE_STATUS_DECLINED +
-                " OR " + CalendarContract.Instances.SELF_ATTENDEE_STATUS + " IS NULL"
+        // Instances can still include events marked for deletion until the next sync.
+        internal const val EVENT_SELECTION =
+            "($SELF_ATTENDEE_STATUS != ${Attendees.ATTENDEE_STATUS_DECLINED} OR $SELF_ATTENDEE_STATUS IS NULL) AND " +
+                "($DELETED = 0 OR $DELETED IS NULL)"
 
         fun correctStartOfTimeRangeForQuery(startDateIn: DateTime): DateTime =
             if (startDateIn.isAfter(MyClock.DATETIME_MIN)) {
