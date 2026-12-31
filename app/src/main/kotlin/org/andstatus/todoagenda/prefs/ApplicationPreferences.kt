@@ -182,6 +182,7 @@ object ApplicationPreferences {
             // Event filters
             setEventsEnded(context, settings.eventsEnded)
             setShowPastEventsWithDefaultColor(context, settings.showPastEventsWithDefaultColor)
+            setBoolean(context, InstanceSettings.PREF_SHOW_SHARED_CALENDARS_ONCE, settings.showSharedCalendarsOnce)
             setEventRange(context, settings.eventRange)
             setHideBasedOnKeywords(context, settings.hideBasedOnKeywords)
             setShowBasedOnKeywords(context, settings.showBasedOnKeywords)
