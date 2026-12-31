@@ -18,10 +18,14 @@ import kotlin.concurrent.Volatile
 class MyClock(
     private val snapshotMode: SnapshotMode,
     private val snapshotDate: DateTime?,
-    private val timeZone: DateTimeZone,
+    private val fixedTimeZone: DateTimeZone?,
     private val startHourOfDay: Int,
 ) {
     private val snapshotDateSetAt: DateTime = DateTime.now()
+
+    // Cached widgets must follow device zone changes unless the zone is fixed.
+    val timeZone: DateTimeZone
+        get() = fixedTimeZone ?: defaultTimeZone
 
     fun thisDay(timeZone: DateTimeZone? = this.timeZone): DateTime = dayOf(now(timeZone))
 

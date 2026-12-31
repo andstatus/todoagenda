@@ -30,6 +30,9 @@ class EnvironmentChangedReceiver : BroadcastReceiver() {
             AllSettings.ensureLoadedFromFiles(context)
             clearBootCompleted(context)
         } else {
+            if (intent.action == Intent.ACTION_TIMEZONE_CHANGED) {
+                scheduleStartOfDayAlarms(context, AllSettings.getInstances(context))
+            }
             dispatchWidgetAction(context, intent)
         }
     }

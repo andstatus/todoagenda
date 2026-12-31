@@ -18,7 +18,7 @@ class TimeUntilTest : BaseWidgetTest() {
                 MyClock(
                     snapshotMode = SnapshotMode.SNAPSHOT_TIME,
                     snapshotDate = now.minusSeconds(5),
-                    timeZone = zone,
+                    fixedTimeZone = zone,
                     startHourOfDay = 0,
                 )
             clock.timeUntil(now.plusMinutes(3)) shouldBe TimeUntil(hours = 0, minutes = 3)
@@ -44,7 +44,7 @@ class TimeUntilTest : BaseWidgetTest() {
             MyClock(
                 snapshotMode = SnapshotMode.SNAPSHOT_TIME,
                 snapshotDate = now.minusSeconds(5),
-                timeZone = zone,
+                fixedTimeZone = zone,
                 startHourOfDay = 2,
             )
         clock.timeUntil(now.plusMinutes(3)) shouldBe TimeUntil(hours = 0, minutes = 3)

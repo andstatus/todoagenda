@@ -23,8 +23,6 @@ import org.andstatus.todoagenda.provider.hasResults
 import org.andstatus.todoagenda.util.DateUtil
 import org.andstatus.todoagenda.util.InstanceId
 import org.andstatus.todoagenda.util.MyClock
-import org.andstatus.todoagenda.util.MyClock.Companion.defaultTimeZone
-import org.andstatus.todoagenda.util.StringUtil
 import org.andstatus.todoagenda.util.getBoolean
 import org.andstatus.todoagenda.util.getInt
 import org.andstatus.todoagenda.util.getJsonArray
@@ -149,14 +147,8 @@ data class InstanceSettings(
         }
     val snapshotDate: DateTime? =
         if (snapshotMode.isSnapshotMode) resultsStorage?.executedAt?.get() else null
-    val timeZone: DateTimeZone =
-        snapshotDate?.let {
-            if (snapshotMode == SnapshotMode.SNAPSHOT_TIME) it.zone else null
-        } ?: if (StringUtil.nonEmpty(lockedTimeZoneId)) {
-            DateTimeZone.forID(lockedTimeZoneId)
-        } else {
-            defaultTimeZone
-        }
+    val timeZone: DateTimeZone
+        get() = clock.timeZone
     val maxNumberOfEvents: Int = if (maxNumberOfEventsIn < 1) -1 else maxNumberOfEventsIn
     val filterMode: FilterMode =
         if (filterModeIn == FilterMode.NORMAL_FILTER &&
@@ -187,7 +179,11 @@ data class InstanceSettings(
         MyClock(
             snapshotMode = snapshotMode,
             snapshotDate = snapshotDate,
-            timeZone = timeZone,
+            fixedTimeZone = when {
+                snapshotMode == SnapshotMode.SNAPSHOT_TIME && snapshotDate != null -> snapshotDate.zone
+                lockedTimeZoneId.isNotEmpty() -> DateTimeZone.forID(lockedTimeZoneId)
+                else -> null
+            },
             startHourOfDay = startHourOfDay,
         )
 
