@@ -59,6 +59,11 @@ object ApplicationPreferences {
             )
             setString(
                 context,
+                InstanceSettings.PREF_WIDGET_CORNERS_RADIUS,
+                settings.widgetCornersRadius.toString(),
+            )
+            setString(
+                context,
                 InstanceSettings.PREF_WIDGET_HEADER_LAYOUT,
                 settings.widgetHeaderLayout.value,
             )

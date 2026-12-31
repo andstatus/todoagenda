@@ -1,1 +1,1 @@
-v4.13.0. Ongoing events color, Current time line and Time until tag.
+v5.0.0. Widget rounded corners. Android 12+ supported.

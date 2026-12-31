@@ -21,6 +21,7 @@ import org.andstatus.todoagenda.prefs.colors.TextColorPref
 object RemoteViewsUtil {
     private val TAG = RemoteViewsUtil::class.java.simpleName
     private const val METHOD_SET_TEXT_SIZE = "setTextSize"
+    private const val METHOD_SET_CLIP_TO_OUTLINE = "setClipToOutline"
     private const val METHOD_SET_BACKGROUND_COLOR = "setBackgroundColor"
     private const val METHOD_SET_BACKGROUND_RESOURCE = "setBackgroundResource"
     private const val METHOD_SET_SINGLE_LINE = "setSingleLine"
@@ -158,6 +159,14 @@ object RemoteViewsUtil {
         colorAttrId: Int
     ) {
         setBackgroundColor(rv, viewId, getColorValue(context, colorAttrId))
+    }
+
+    fun setWidgetCornersRadius(rv: RemoteViews, radiusDp: Int) {
+        // Explicitly disable clipping when the launcher reuses a previously rounded view.
+        rv.setBoolean(android.R.id.background, METHOD_SET_CLIP_TO_OUTLINE, radiusDp >= 0)
+        if (radiusDp >= 0) {
+            rv.setViewOutlinePreferredRadius(android.R.id.background, radiusDp.toFloat(), TypedValue.COMPLEX_UNIT_DIP)
+        }
     }
 
     fun setBackgroundColor(rv: RemoteViews, viewId: Int, color: Int) {

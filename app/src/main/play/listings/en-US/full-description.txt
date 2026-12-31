@@ -10,7 +10,7 @@ Todo Agenda is home screen widgets for your Android device. Each widget has its 
     * Customize the text size of the widget.
     * Fully resizable widget with alternative layouts.
     * Indicators for alerts and recurring events.
-    * Lock time zone when travelling to different time zones.
+    * Lock time zone when traveling to different time zones.
     * Turn off Widget header, Day headers, event icons, Days from today, etc. and see only what you need.
     * Hide duplicate events.
     * Backup and restore settings, cloning widgets on the same or different devices.

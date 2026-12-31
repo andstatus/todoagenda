@@ -358,9 +358,10 @@ class RemoteViewsFactory(val context: Context, private val widgetId: Int) {
             Log.d(TAG, "${settings.widgetId} updateWidget, root layout:${layout.name}")
             RemoteViewsUtil.setBackgroundColor(
                 rv,
-                R.id.widget_parent,
+                android.R.id.background,
                 settings.colors().widgetBackgroundColor,
             )
+            RemoteViewsUtil.setWidgetCornersRadius(rv, settings.widgetCornersRadius)
             configureWidgetHeader(settings, rv, headerLayout)
             if (settings.isScrollableLayout) {
                 sendWidgetEntriesCollection(settings, rv, publish)

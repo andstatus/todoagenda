@@ -54,6 +54,7 @@ data class InstanceSettings(
     val isCompactLayout: Boolean = false,
     val entrySpacing: EntrySpacing = EntrySpacing.NORMAL,
     val isScrollableLayout: Boolean = true,
+    private val widgetCornersRadiusIn: Int = PREF_WIDGET_CORNERS_RADIUS_DEFAULT,
     val widgetHeaderLayout: WidgetHeaderLayout = WidgetHeaderLayout.defaultValue,
     val widgetHeaderDateFormat: DateFormatValue = PREF_WIDGET_HEADER_DATE_FORMAT_DEFAULT,
     val showDayHeaders: Boolean = true,
@@ -136,6 +137,7 @@ data class InstanceSettings(
                 proposedInstanceName,
             )
         }
+    val widgetCornersRadius: Int = widgetCornersRadiusIn.coerceIn(-1, PREF_WIDGET_CORNERS_RADIUS_MAX)
     val lockedTimeZoneId: String = DateUtil.validatedTimeZoneId(lockedTimeZoneIdIn)
     val startHourOfDay: Int = startHourOfDayIn.takeIf { abs(it) < 13 } ?: 0
     val hasResults: Boolean get() = resultsStorage.hasResults()
@@ -223,6 +225,7 @@ data class InstanceSettings(
             put(PREF_COMPACT_LAYOUT, isCompactLayout)
             put(PREF_ENTRY_SPACING, entrySpacing.preferenceValue)
             put(PREF_SCROLLABLE_LAYOUT, isScrollableLayout)
+            put(PREF_WIDGET_CORNERS_RADIUS, widgetCornersRadius)
             put(PREF_WIDGET_HEADER_LAYOUT, widgetHeaderLayout.value)
             put(PREF_WIDGET_HEADER_DATE_FORMAT, widgetHeaderDateFormat.save())
             put(PREF_SHOW_DAY_HEADERS, showDayHeaders)
@@ -429,6 +432,11 @@ data class InstanceSettings(
         const val PREF_COMPACT_LAYOUT = "compactLayout"
         const val PREF_ENTRY_SPACING = "entrySpacing"
         const val PREF_SCROLLABLE_LAYOUT = "scrollableLayout"
+
+        /** Corner radius in dp. Use 0 for square corners or -1 to leave rounding to the launcher. */
+        const val PREF_WIDGET_CORNERS_RADIUS = "widgetCornersRadius"
+        const val PREF_WIDGET_CORNERS_RADIUS_DEFAULT = -1
+        const val PREF_WIDGET_CORNERS_RADIUS_MAX = 28
         const val PREF_WIDGET_HEADER_LAYOUT = "widgetHeaderLayout"
         private const val PREF_SHOW_DATE_ON_WIDGET_HEADER = "showDateOnWidgetHeader" // till v 4.0
         const val PREF_WIDGET_HEADER_DATE_FORMAT = "widgetHeaderDateFormat"
@@ -603,11 +611,11 @@ data class InstanceSettings(
                         } else {
                             EMPTY.isScrollableLayout
                         },
+                    widgetCornersRadiusIn =
+                        json.optString(PREF_WIDGET_CORNERS_RADIUS).toIntOrNull()
+                            ?: PREF_WIDGET_CORNERS_RADIUS_DEFAULT,
                     widgetHeaderLayout =
-                        if (json.has(
-                                PREF_WIDGET_HEADER_LAYOUT,
-                            )
-                        ) {
+                        if (json.has(PREF_WIDGET_HEADER_LAYOUT)) {
                             WidgetHeaderLayout.fromValue(json.getString(PREF_WIDGET_HEADER_LAYOUT))
                         } else {
                             EMPTY.widgetHeaderLayout
@@ -964,6 +972,12 @@ data class InstanceSettings(
                     isCompactLayout = ApplicationPreferences.isCompactLayout(context),
                     entrySpacing = ApplicationPreferences.getEntrySpacing(context),
                     isScrollableLayout = ApplicationPreferences.isScrollableLayout(context),
+                    widgetCornersRadiusIn =
+                        ApplicationPreferences.getIntStoredAsString(
+                            context,
+                            PREF_WIDGET_CORNERS_RADIUS,
+                            PREF_WIDGET_CORNERS_RADIUS_DEFAULT,
+                        ),
                     widgetHeaderLayout = ApplicationPreferences.getWidgetHeaderLayout(context),
                     widgetHeaderDateFormat =
                         ApplicationPreferences.getWidgetHeaderDateFormat(

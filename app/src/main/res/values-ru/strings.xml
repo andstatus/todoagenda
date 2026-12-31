@@ -26,7 +26,8 @@
     <string name="select_a_widget_to_configure">Выберите Виджет, который Вы хотите настроить</string>
     <string name="close">Закрыть</string>
     <string name="go_to_home_screen">Перейти на главный экран</string>
-    <string name="loading_with_dots">Загружается...</string>
+    <string name="loading_with_dots">Загружается…</string>
+    <string name="whole_widget">Весь виджет</string>
     <string name="widget_header">Заголовок виджета</string>
     <string name="day_header">Заголовок дня</string>
     <string name="event_entry">Элемент списка событий</string>
@@ -63,6 +64,11 @@
     <string name="entry_spacing_normal">Обычный</string>
     <string name="entry_spacing_relaxed">Свободный</string>
     <string name="entry_spacing_loose">Широкий</string>
+    <string name="widget_rounded_corners">Скругление углов виджета</string>
+    <string name="corners_radius_dialog">Введите радиус от 0 до %d dp. Укажите 0 для прямых углов или -1, чтобы скруглением управлял лаунчер.</string>
+    <string name="corners_radius_square">Прямые углы</string>
+    <string name="corners_radius_value">Радиус скругления: %s</string>
+    <string name="corners_radius_default">Скруглением управляет лаунчер</string>
     <string name="scrollable_layout_title">Макет с прокруткой</string>
     <string name="scrollable_layout_off_desc">Список событий не прокручивается</string>
     <string name="scrollable_layout_on_desc">Разрешить прокрутку списка событий</string>

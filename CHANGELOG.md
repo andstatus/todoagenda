@@ -1,12 +1,28 @@
 ## [Todo Agenda](https://github.com/andstatus/todoagenda#readme) Changelog
 
+### 2027-01-01 v5.0.0 Widget rounded corners
+* In **Layout → Whole widget → Widget rounded corners**, choose square corners (0),
+  set a radius of 1–28 dp, or leave rounding to the launcher (−1, the default).
+  [#16](https://github.com/andstatus/todoagenda/issues/16)
+* Tasks in the same time slot now appear in priority order, with unprioritized tasks last.
+  [#50](https://github.com/andstatus/todoagenda/issues/50)
+  [#202](https://github.com/andstatus/todoagenda/issues/202)
+* Fixed a bug that left deleted calendar events visible in the widget.
+  [#186](https://github.com/andstatus/todoagenda/issues/186)
+* Fixed time zone handling when traveling. The widget now follows the device’s time zone
+  unless you lock it to a specific time zone.
+  [#106](https://github.com/andstatus/todoagenda/issues/106)
+  [#189](https://github.com/andstatus/todoagenda/issues/189)
+* Todo Agenda now requires Android 12 or later.
+  This allows us to use modern Android features for widgets.
+
 <a id="v4.16"/>
 
 ### 2026-12-27 v4.16.0 Font settings
 * "Font" screen added to Settings. Select font family, text size and preview
 event entry. [#192](https://github.com/andstatus/todoagenda/issues/192)
-* Android system dark mode for Todo Agenda’s widget settings. 
-The screens now follow the device theme automatically. 
+* Android system dark mode for Todo Agenda’s widget settings.
+The screens now follow the device theme automatically.
 [#178](https://github.com/andstatus/todoagenda/issues/178)
 [#219](https://github.com/andstatus/todoagenda/issues/219)
 
@@ -41,7 +57,7 @@ The screens now follow the device theme automatically.
   This means that ongoing events can have their own color settings, different from "Today's events".
   [#166](https://github.com/andstatus/todoagenda/issues/166)
 * "Show Current time line" checkbox added to Layout settings.
-  It shows horizontal line representing the current time. 
+  It shows horizontal line representing the current time.
   "Current time line color" setting added to Colors settings.
   [#143](https://github.com/andstatus/todoagenda/issues/143)
 * "Show time until" checkbox added to Layout settings.
@@ -62,7 +78,7 @@ The screens now follow the device theme automatically.
 * "(Day x/y)" option added to "Event details" showing current day number / total number of days
   for multi-day events.
   [#81](https://github.com/andstatus/todoagenda/issues/81)
-* Improved sticking to App Language for Custom date format patterns. 
+* Improved sticking to App Language for Custom date format patterns.
   App language can be changed in Android Settings since Android 13.
   [#161](https://github.com/andstatus/todoagenda/issues/161)
 
@@ -91,12 +107,12 @@ The screens now follow the device theme automatically.
 <a id="v4.9"/>
 
 ### 2024-01-08 v4.9.0 Text shadow and Event description
-* "Text shadow" option added to Colors section with these values: "No shadow" (default, nothing changes for existing widgets), 
+* "Text shadow" option added to Colors section with these values: "No shadow" (default, nothing changes for existing widgets),
   "Dark shadow" and "Light shadow". For simplicity the same shadow applies to all parts of the widget.
   [#88](https://github.com/andstatus/todoagenda/issues/88)
-* Event details -> "Description" option added to show Calendar event Description. 
+* Event details -> "Description" option added to show Calendar event Description.
   [#78](https://github.com/andstatus/todoagenda/issues/78)
-* Added settings to limit maximum number of lines for an event's title and for details (i.e. for time, 
+* Added settings to limit maximum number of lines for an event's title and for details (i.e. for time,
   location and description). [#109](https://github.com/andstatus/todoagenda/issues/109).
 
 <a id="v4.8"/>
@@ -113,7 +129,7 @@ The screens now follow the device theme automatically.
   option. This is different from the "One day" option as that hides events after current time on the next day,
   which is a bit confusing.
 * [Show based on keywords in a title](https://github.com/andstatus/todoagenda/issues/122) option added,
-  allowing to see events that have certain text included. 
+  allowing to see events that have certain text included.
   In addition to existing option "Hide based on keywords in a title".
 * Allow changing language of User Interface for Android 13+ in Android System Settings - Apps, see
   [Per-app language preferences](https://developer.android.com/guide/topics/resources/app-languages),
@@ -214,28 +230,28 @@ and more flexibility for those who need it.
 
 ### 2019-12-01 <a id="v3.1"/> v3.1.9 Hide duplicate events. Backup and restore
 * Selected Calendars (Task lists) [display order](https://github.com/plusonelabs/calendar-widget/issues/287)
- is determined by the order in which the calendars are selected. 
- Items in the list are reordered immediately after selection or deselection. 
- All selected items are at the top of the list now. 
+ is determined by the order in which the calendars are selected.
+ Items in the list are reordered immediately after selection or deselection.
+ All selected items are at the top of the list now.
 * [Hide duplicates](https://github.com/plusonelabs/calendar-widget/issues/163) option added.
- Only the first event is shown, others are hidden. 
+ Only the first event is shown, others are hidden.
  As written above, display order of Calendars and Task Lists is customized now,
  so a User can control, events fom which Calendar will be shown.
-* [Backup and Restore widget settings](https://github.com/plusonelabs/calendar-widget/issues/330). 
- Convenient for cloning settings to another widget on the same device. 
- Good for moving widget settings to another device, but may require calendars selection adjustment in this case.  
+* [Backup and Restore widget settings](https://github.com/plusonelabs/calendar-widget/issues/330).
+ Convenient for cloning settings to another widget on the same device.
+ Good for moving widget settings to another device, but may require calendars selection adjustment in this case.
 * Removed unneeded [vertical bar before location](https://github.com/plusonelabs/calendar-widget/issues/332)
  (when time is not shown, e.g. for all day events).
-* [Multiline details](https://github.com/plusonelabs/calendar-widget/issues/106) option added, 
+* [Multiline details](https://github.com/plusonelabs/calendar-widget/issues/106) option added,
  allowing to see the whole Location in the "Time below title" Event entry layout.
 * Improved [automatic widget refresh](https://github.com/plusonelabs/calendar-widget/issues/338) via introduction
  of a configurable Auto refresh period (in Other Settings). Default Auto refresh period is 10 minutes.
 
 ### 2019-10-05 <a id="v3.0"/> v3.0.11 More colors and layout customizations
 * One "Appearance" Settings section split into: Layout, Colors and Other settings.
-* Old and confusing [Android Holo ColorPicker](https://github.com/LarsWerkman/HoloColorPicker) is replaced with a customized version of 
+* Old and confusing [Android Holo ColorPicker](https://github.com/LarsWerkman/HoloColorPicker) is replaced with a customized version of
   [HSV-Alpha Color Picker for Android](https://github.com/martin-stone/hsv-alpha-color-picker-android).
-* ["Widget header layout"](https://github.com/plusonelabs/calendar-widget/issues/28) option added with two actual layouts 
+* ["Widget header layout"](https://github.com/plusonelabs/calendar-widget/issues/28) option added with two actual layouts
  ("All in one row" and "Two rows layout") and one "Hidden" layout.
  This replaces and extends previous "Show widget header" checkbox.
 * "Widget header background color" added.
@@ -245,36 +261,36 @@ and more flexibility for those who need it.
   so Today's events may be visually highlighted.
 * "Day text header shading" added. Now the Day header color can be changed independently from "Event entry text shading".
 * [Different text shading for past / today's and for future](https://github.com/plusonelabs/calendar-widget/issues/325)
-  Day Headers and (separately) for Events. The app hides color settings that are not actual. 
+  Day Headers and (separately) for Events. The app hides color settings that are not actual.
   "Past events" section is removed completely if no past events may be shown and no task sources selected.
-* ["Show event icon"](https://github.com/plusonelabs/calendar-widget/issues/174) added, 
+* ["Show event icon"](https://github.com/plusonelabs/calendar-widget/issues/174) added,
     allowing to hide calendar's color bars and tasks icons.
 * "[Show number of days to event](https://github.com/plusonelabs/calendar-widget/issues/283)" option added
   (in the "All in one row" event layout) allowing to hide this info independently from the "Show day header" option.
 * [Horizontal lines (separators) are now above Day headers, not below them](https://github.com/plusonelabs/calendar-widget/issues/154)
-  to avoid Users' confusion. However, we have a new option 
-  "[Horizontal line below Day header](https://github.com/plusonelabs/calendar-widget/issues/326)" 
+  to avoid Users' confusion. However, we have a new option
+  "[Horizontal line below Day header](https://github.com/plusonelabs/calendar-widget/issues/326)"
   that allows to restore previous lines placement.
 * [Text size scaling improved](https://github.com/plusonelabs/calendar-widget/issues/301) - Now size of text in all parts
   of the widget changes, when you change "Text size" option.
 * [Don't show time for All day events](https://github.com/plusonelabs/calendar-widget/issues/236).
-* [Display location independently of time](https://github.com/plusonelabs/calendar-widget/issues/221), 
+* [Display location independently of time](https://github.com/plusonelabs/calendar-widget/issues/221),
   including showing location for All day events.
-* [Added more values to "Show events that ended recently"](https://github.com/plusonelabs/calendar-widget/issues/319), 
+* [Added more values to "Show events that ended recently"](https://github.com/plusonelabs/calendar-widget/issues/319),
   up to one year.
 * Added "[Show date on widget header](https://github.com/plusonelabs/calendar-widget/issues/281)" option
   so you can hide the date.
 * [32 language translations](https://crowdin.com/project/todoagenda) updated and 5 new translations added!
   Thank you all!
-* Hopefully fixed intermittent "No events" display instead of actual list of events. 
-  Separate "[ToDo Agenda Not Initialized yet...](https://github.com/plusonelabs/calendar-widget/issues/318)" layout added 
+* Hopefully fixed intermittent "No events" display instead of actual list of events.
+  Separate "[ToDo Agenda Not Initialized yet...](https://github.com/plusonelabs/calendar-widget/issues/318)" layout added
   to see the widget, when it is not initialized yet (e.g. after device reboot).
 
 ### 2019-08-11 <a id="v2.1"/> [v2.1.1](https://github.com/plusonelabs/calendar-widget/issues/308) Tasks support
 * Tasks support added. Two Task apps are supported: [OpenTasks (by dmfs GmbH)](https://github.com/dmfs/opentasks)
   and Tasks of Samsung Calendar ([looks like a deprecating feature...](
-  https://eu.community.samsung.com/t5/Galaxy-S9-S9/New-Update-Calendar-Issues/td-p/940866)). 
-* New option "Header for past/due events". If turned on, it shows all past/due events under one "Past and due" header. 
+  https://eu.community.samsung.com/t5/Galaxy-S9-S9/New-Update-Calendar-Issues/td-p/940866)).
+* New option "Header for past/due events". If turned on, it shows all past/due events under one "Past and due" header.
   Applied both to calendar events and to tasks.
 
 ### 2019-01-19 <a id="v2.0.1"/> [v2.0.1](https://github.com/plusonelabs/calendar-widget/issues/291) Renamed and republished
@@ -291,20 +307,20 @@ and more flexibility for those who need it.
 
 * Added: Different settings for different Widget instances allow you to create any number of
 customized views of your events, including configuration of different calendars for different widgets.
-All setting are separate for each Widget instance. In order not to get confused in 
-configurations of different widgets, you can launch "Calendar Widget" with your Android Launcher 
-and you will be presented with a widget selection list. Each widget can be given its name 
-to ease configuring. See [screenshots](https://github.com/plusonelabs/calendar-widget/issues/37#issuecomment-290968481). 
+All setting are separate for each Widget instance. In order not to get confused in
+configurations of different widgets, you can launch "Calendar Widget" with your Android Launcher
+and you will be presented with a widget selection list. Each widget can be given its name
+to ease configuring. See [screenshots](https://github.com/plusonelabs/calendar-widget/issues/37#issuecomment-290968481).
 * Added: "Show day headers" option to disable day headers completely.
-* Added: The alternative widget layout: "All in one row". Each event can now occupy literally one line 
-only. "Appearance -> Event entry layout" option allows 
+* Added: The alternative widget layout: "All in one row". Each event can now occupy literally one line
+only. "Appearance -> Event entry layout" option allows
 to switch between the "Time below title" layout and this new one. When used with the
 "Show day headers" option, this layout almost doubles number of events visible in a widget without scrolling.
-"Days from Today" column replaces day headers in a case the Day Headers are 
+"Days from Today" column replaces day headers in a case the Day Headers are
 turned off. See [screenshots](https://github.com/plusonelabs/calendar-widget/issues/42#issuecomment-289261236).
 * Added: "Abbreviate dates" option allows to have shorter date format for both Widget and Day headers.
-* Added: "Lock time zone" option to show events in the same Time Zone when travelling to different time zones.
-* Added: "Show only the closest instance of a recurring event". You can set 
+* Added: "Lock time zone" option to show events in the same Time Zone when traveling to different time zones.
+* Added: "Show only the closest instance of a recurring event". You can set
 "Event Filters"->"Date range" to "One year", and your agenda won't be an endless list of the same events.
 * Improved: Use space or commas in "Hide based on keywords in a title". Place a text in single or
 double quotes in order to have space or comma in a filter.
