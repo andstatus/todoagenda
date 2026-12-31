@@ -4,7 +4,6 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import org.andstatus.todoagenda.prefs.AllSettings
@@ -94,16 +93,8 @@ class AppWidgetProvider : android.appwidget.AppWidgetProvider() {
                 Log.w(TAG, "$widgetId Unable to load settings after update", e)
                 null
             }?.let { settings ->
-                if (updated &&
-                    settings.isScrollableLayout &&
-                    Build.VERSION.SDK_INT < Build.VERSION_CODES.S
-                ) {
-                    appWidgetManager.notifyAppWidgetViewDataChanged(
-                        intArrayOf(widgetId),
-                        R.id.event_list,
-                    )
-                } else if (!updated) {
-                    Log.w(TAG, "$widgetId update failed; not notifying its collection")
+                if (!updated) {
+                    Log.w(TAG, "$widgetId update failed")
                 } else if (settings.isScrollableLayout) {
                     gotoTodayOnBootCompleted(settings)
                 }

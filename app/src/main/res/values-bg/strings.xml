@@ -57,7 +57,7 @@
     <string name="app_description_4000_chars_max_part13">Изключване на заглавието на приспособлението, заглавията за дните, иконите за събития, дните от днес и т.н., за да виждате само това, от което се нуждаете.</string>
     <string name="app_description_4000_chars_max_part16">Скриване на отказани събития</string>
     <string name="app_description_4000_chars_max_part17">Архивиране и възстановяване на настройки, клониране на приспособления на същите или различни устройства.</string>
-    <string name="app_description_4000_chars_max_part14">Поддържа Android 7+. Поддръжка на таблети с Android.</string>
+    <string name="app_description_4000_chars_max_part14">Поддържа Android 12+. Поддръжка на таблети с Android.</string>
     <!-- Preference frame: Layout -->
     <string name="compact_layout_title">Компактен изглед</string>
     <string name="compact_layout_off_desc">Нормално разстояние между елементите на уиджета</string>

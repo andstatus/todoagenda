@@ -106,9 +106,12 @@ class ColorThemeTest : AnnotationSpec() {
 
     @Test
     fun colorsOfADynamicThemeAreNotRestoredFromJson_SettingsAre() {
-        // Couldn't ignore it conditionally.
-        if (!ColorThemeType.TONAL_LIGHT.supportedByDevice) return
+        for (type in ColorThemeType.entries.filter { !it.manuallyDefinedColors && it.supportedByDevice }) {
+            assertDynamicThemeRestored(type)
+        }
+    }
 
+    private fun assertDynamicThemeRestored(type: ColorThemeType) {
         val json =
             buildJsonObject {
                 put(BackgroundColorPref.WIDGET_HEADER.colorPreferenceName, backgroundColor)
@@ -119,9 +122,9 @@ class ColorThemeTest : AnnotationSpec() {
                     ColorTheme.PREF_TIME_UNTIL_BACKGROUND_SOURCE,
                     TimeUntilBackgroundSource.BLACK.value,
                 )
-                put(PREF_COLOR_THEME_TYPE, ColorThemeType.SEMANTIC_LIGHT.value)
+                put(PREF_COLOR_THEME_TYPE, type.value)
             }
-        val restored = ColorTheme.fromJson(ColorThemeType.SEMANTIC_LIGHT, json)
+        val restored = ColorTheme.fromJson(type, json)
         restored.shouldBeInstanceOf<DynamicColorTheme>()
         restored.getBackgroundColor(BackgroundColorPref.WIDGET_HEADER) shouldBe
             BackgroundColorPref.WIDGET_HEADER.defaultColor
@@ -152,11 +155,9 @@ class ColorThemeTest : AnnotationSpec() {
         themes.manualColorTheme(ColorThemeType.LIGHT).textShadow shouldBe TextShadow.LIGHT_SHADOW
         themes.manualColorTheme(ColorThemeType.LIGHT).timeUntilBackgroundSource shouldBe
             TimeUntilBackgroundSource.BLACK
-        if (ColorThemeType.DARK.supportedByDevice) {
-            themes.manualColorTheme(ColorThemeType.DARK).textShadow shouldBe TextShadow.LIGHT_SHADOW
-            themes.manualColorTheme(ColorThemeType.DARK).timeUntilBackgroundSource shouldBe
-                TimeUntilBackgroundSource.BLACK
-        }
+        themes.manualColorTheme(ColorThemeType.DARK).textShadow shouldBe TextShadow.LIGHT_SHADOW
+        themes.manualColorTheme(ColorThemeType.DARK).timeUntilBackgroundSource shouldBe
+            TimeUntilBackgroundSource.BLACK
     }
 
     @Test
@@ -198,11 +199,9 @@ class ColorThemeTest : AnnotationSpec() {
         restored.manualColorTheme(ColorThemeType.LIGHT).textShadow shouldBe TextShadow.DARK_SHADOW
         restored.manualColorTheme(ColorThemeType.LIGHT).timeUntilBackgroundSource shouldBe
             TimeUntilBackgroundSource.YELLOW
-        if (ColorThemeType.DARK.supportedByDevice) {
-            restored.manualColorTheme(ColorThemeType.DARK).textShadow shouldBe TextShadow.LIGHT_SHADOW
-            restored.manualColorTheme(ColorThemeType.DARK).timeUntilBackgroundSource shouldBe
-                TimeUntilBackgroundSource.WHITE
-        }
+        restored.manualColorTheme(ColorThemeType.DARK).textShadow shouldBe TextShadow.LIGHT_SHADOW
+        restored.manualColorTheme(ColorThemeType.DARK).timeUntilBackgroundSource shouldBe
+            TimeUntilBackgroundSource.WHITE
     }
 
     @Test
@@ -226,14 +225,12 @@ class ColorThemeTest : AnnotationSpec() {
         ColorTheme
             .fromJson(ColorThemeType.DARK, buildJsonObject {})
             .shouldBeInstanceOf<ManualColorTheme>()
-        if (ColorThemeType.TONAL_LIGHT.supportedByDevice) {
-            ColorTheme
-                .fromJson(ColorThemeType.TONAL_LIGHT, buildJsonObject {})
-                .shouldBeInstanceOf<DynamicColorTheme>()
-            ColorTheme
-                .fromJson(ColorThemeType.TONAL_DARK, buildJsonObject {})
-                .shouldBeInstanceOf<DynamicColorTheme>()
-        }
+        ColorTheme
+            .fromJson(ColorThemeType.TONAL_LIGHT, buildJsonObject {})
+            .shouldBeInstanceOf<DynamicColorTheme>()
+        ColorTheme
+            .fromJson(ColorThemeType.TONAL_DARK, buildJsonObject {})
+            .shouldBeInstanceOf<DynamicColorTheme>()
         if (ColorThemeType.SEMANTIC_LIGHT.supportedByDevice) {
             ColorTheme
                 .fromJson(ColorThemeType.SEMANTIC_LIGHT, buildJsonObject {})

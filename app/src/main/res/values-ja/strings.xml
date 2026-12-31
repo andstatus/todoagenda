@@ -64,7 +64,7 @@
     <string name="app_description_4000_chars_max_part16">重複した予定を非表示にします。</string>
     <string name="app_description_4000_chars_max_part17">設定のバックアップと復元で、
          同じまたは異なるデバイスでウィジェットを複製します。</string>
-    <string name="app_description_4000_chars_max_part14">Android 4 以降をサポートしています。Android タブレットをサポートしています。</string>
+    <string name="app_description_4000_chars_max_part14">Android 12 以降をサポートしています。Android タブレットをサポートしています。</string>
     <!-- Preference frame: Layout -->
     <string name="compact_layout_title">コンパクトレイアウト</string>
     <string name="compact_layout_off_desc">ウィジェット要素の間隔は通常です</string>

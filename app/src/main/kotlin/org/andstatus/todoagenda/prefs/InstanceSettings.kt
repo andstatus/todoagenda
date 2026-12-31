@@ -757,7 +757,7 @@ data class InstanceSettings(
                             DarkLightTheme.fromValue(json.getString(PREF_DARK_LIGHT_THEME))
                         } else {
                             PREF_DARK_LIGHT_THEME_DEFAULT
-                        }.toSupportedByDevice(),
+                        },
                     colorThemes = ColorThemes.fromJson(json),
                     //
                     // ----------------------------------------------------------------------------------

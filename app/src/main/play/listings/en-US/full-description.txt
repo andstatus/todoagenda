@@ -14,4 +14,4 @@ Todo Agenda is home screen widgets for your Android device. Each widget has its 
     * Turn off Widget header, Day headers, event icons, Days from today, etc. and see only what you need.
     * Hide duplicate events.
     * Backup and restore settings, cloning widgets on the same or different devices.
-    * Android 7+ supported. Supports Android tablets.
+    * Android 12+ supported. Supports Android tablets.

@@ -62,7 +62,7 @@
     <string name="app_description_4000_chars_max_part16">Dölj duplicerade händelser.</string>
     <string name="app_description_4000_chars_max_part17">Säkerhetskopiera och återställ inställningar,
         klona widgetar till samma eller en annan enhet.</string>
-    <string name="app_description_4000_chars_max_part14">Android 7+ stöds. Stöder Android-surfplattor.</string>
+    <string name="app_description_4000_chars_max_part14">Android 12+ stöds. Stöder Android-surfplattor.</string>
     <string name="compact_layout_title">Kompakt layout</string>
     <string name="compact_layout_off_desc">Normalt avstånd mellan widgetdelar</string>
     <string name="compact_layout_on_desc">Minimalt avstånd mellan widgetdelar, tunna kanter</string>

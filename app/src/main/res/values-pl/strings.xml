@@ -52,7 +52,7 @@
     <string name="app_description_4000_chars_max_part13">Wyłączanie nagłówków widżetu, nagłówków dnia, ikon wydarzeń itp, aby wyświetlić tylko to co potrzebujesz.</string>
     <string name="app_description_4000_chars_max_part16">Ukryj wydarzenia cykliczne.</string>
     <string name="app_description_4000_chars_max_part17">Tworzenie kopii zapasowej ustawień, kopiowanie widżetu na to samo lub inne urządzenia.</string>
-    <string name="app_description_4000_chars_max_part14">Wsparcie dla Androida 7+. Wsparcie również dla tabletów z Androidem.</string>
+    <string name="app_description_4000_chars_max_part14">Wsparcie dla Androida 12+. Wsparcie również dla tabletów z Androidem.</string>
     <!-- Preference frame: Layout -->
     <string name="compact_layout_title">Układ kompaktowy</string>
     <string name="compact_layout_off_desc">Normalny odstęp między częściami widżetu</string>

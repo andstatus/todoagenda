@@ -24,7 +24,6 @@ import android.graphics.Path
 import android.graphics.PointF
 import android.graphics.Rect
 import android.graphics.RectF
-import android.os.Build
 import android.util.AttributeSet
 import android.view.MotionEvent
 
@@ -51,13 +50,6 @@ class HueSatView
             borderPath = Path()
             if (bitmap == null) {
                 bitmap = makeBitmap(optimalBitmapSize())
-            }
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.HONEYCOMB) {
-                // Need clipPath() and setLayerType()...
-                throw UnsupportedOperationException("Android API 10 and below is not supported.")
-            } else if (Build.VERSION.SDK_INT < Build.VERSION_CODES.JELLY_BEAN_MR2) {
-                // clipPath() is only supported on a software layer.
-                setLayerType(LAYER_TYPE_SOFTWARE, null)
             }
         }
 

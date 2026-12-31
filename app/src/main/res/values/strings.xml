@@ -67,7 +67,7 @@
     <string name="app_description_4000_chars_max_part16">Hide duplicated events.</string>
     <string name="app_description_4000_chars_max_part17">Backup and restore settings,
         cloning widgets on the same or different devices.</string>
-    <string name="app_description_4000_chars_max_part14">Android 7+ supported. Supports Android tablets.</string>
+    <string name="app_description_4000_chars_max_part14">Android 12+ supported. Supports Android tablets.</string>
 
     <!-- Preference frame: Layout -->
     <string name="compact_layout_title">Compact layout</string>

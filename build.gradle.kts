@@ -29,7 +29,7 @@ buildscript {
 
 extra["compileSdkVersion"] = 37
 extra["buildToolsVersion"] = "37.0.0"
-extra["minSdkVersion"] = 24
+extra["minSdkVersion"] = 31
 extra["targetSdkVersion"] = 37
 
 // Lookup the latest here: https://mvnrepository.com/

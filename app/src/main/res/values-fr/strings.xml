@@ -62,7 +62,7 @@
     <string name="app_description_4000_chars_max_part16">Masquer les événements en doublon.</string>
     <string name="app_description_4000_chars_max_part17">Sauvegardez et restaurez les paramètres,
         clonez des widgets sur des appareils différents ou identiques .</string>
-    <string name="app_description_4000_chars_max_part14">Compatible avec Android 7+. Compatible avec les tablettes Android.</string>
+    <string name="app_description_4000_chars_max_part14">Compatible avec Android 12+. Compatible avec les tablettes Android.</string>
     <!-- Preference frame: Layout -->
     <string name="compact_layout_title">Affichage compact</string>
     <string name="compact_layout_off_desc">Espacement normal des différents éléments du widget</string>

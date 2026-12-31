@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.res.Resources.NotFoundException
 import android.graphics.Color
 import android.graphics.Paint
-import android.os.Build
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.TypefaceSpan
@@ -96,13 +95,11 @@ object RemoteViewsUtil {
         rv: RemoteViews,
         viewId: Int,
     ) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val valuePixels = getDimension(settings.context, R.dimen.widget_header_button_size)
-            // density
-            val scaledValue = valuePixels * settings.widgetHeaderButtonsScale.scaleValue
-            rv.setViewLayoutWidth(viewId, scaledValue, TypedValue.COMPLEX_UNIT_DIP)
-            rv.setViewLayoutHeight(viewId, scaledValue, TypedValue.COMPLEX_UNIT_DIP)
-        }
+        val valuePixels = getDimension(settings.context, R.dimen.widget_header_button_size)
+        // density
+        val scaledValue = valuePixels * settings.widgetHeaderButtonsScale.scaleValue
+        rv.setViewLayoutWidth(viewId, scaledValue, TypedValue.COMPLEX_UNIT_DIP)
+        rv.setViewLayoutHeight(viewId, scaledValue, TypedValue.COMPLEX_UNIT_DIP)
     }
 
     fun setViewWidth(

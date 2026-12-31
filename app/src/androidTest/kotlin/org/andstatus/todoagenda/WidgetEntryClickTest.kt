@@ -9,7 +9,6 @@ import android.content.Intent
 import android.os.Build
 import android.provider.CalendarContract
 import androidx.core.net.toUri
-import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.runner.lifecycle.ActivityLifecycleCallback
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
@@ -40,7 +39,6 @@ import org.junit.Test
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
 
-@SdkSuppress(minSdkVersion = Build.VERSION_CODES.O)
 class WidgetEntryClickTest {
     @Test
     fun savedClicksOpenTheirOriginalTargetsAfterTheListChanges() {

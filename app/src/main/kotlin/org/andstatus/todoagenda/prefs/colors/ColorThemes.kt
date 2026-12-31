@@ -99,7 +99,7 @@ class ColorThemes(
                 .also {
                     colorThemeMap[it.colorThemeType] = it
                 }
-            if (ColorThemeType.DARK.supportedByDevice && json.has(PREF_DARK_THEME)) {
+            if (json.has(PREF_DARK_THEME)) {
                 // Use the settings stored at the widget level as defaults for the legacy dark theme.
                 val widgetDefaults = json.filterKeys {
                     it == ColorTheme.PREF_TEXT_SHADOW || it == ColorTheme.PREF_TIME_UNTIL_BACKGROUND_SOURCE

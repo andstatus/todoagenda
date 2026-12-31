@@ -94,11 +94,6 @@
                 <data android:host="com.android.calendar" />
             </intent-filter>
         </receiver>
-
-        <service
-            android:name="org.andstatus.todoagenda.RemoteViewsService"
-            android:exported="false"
-            android:permission="android.permission.BIND_REMOTEVIEWS" />
     </application>
 
 </manifest>

@@ -5,6 +5,8 @@ import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import io.kotest.matchers.types.shouldNotBeSameInstanceAs
 import org.andstatus.todoagenda.calendar.CalendarEvent
+import org.andstatus.todoagenda.prefs.EventSource
+import org.andstatus.todoagenda.prefs.OrderedEventSource
 import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.widget.CalendarEntry
 import org.joda.time.DateTime
@@ -15,10 +17,11 @@ import org.joda.time.DateTimeZone
  */
 class SingleEventTest : BaseWidgetTest() {
     private var eventId = 0L
+    private val calendar = OrderedEventSource(EventSource(EventProviderType.CALENDAR, 1, "Test calendar", "", 0, true), 1)
 
     @Test
     fun testEventAttributes() {
-        provider.settings = settings.copy(showCurrentTimeLine = false)
+        provider.settings = settings.copy(showCurrentTimeLine = false, activeEventSourcesIn = listOf(calendar))
         val today = settings.clock.now().withTimeAtStartOfDay()
         val event =
             CalendarEvent(
@@ -48,7 +51,7 @@ class SingleEventTest : BaseWidgetTest() {
 
     @Test
     fun testAlldayEventAttributes() {
-        provider.settings = settings.copy(showCurrentTimeLine = false)
+        provider.settings = settings.copy(showCurrentTimeLine = false, activeEventSourcesIn = listOf(calendar))
         val today = settings.clock.now().withTimeAtStartOfDay()
         val event =
             CalendarEvent(

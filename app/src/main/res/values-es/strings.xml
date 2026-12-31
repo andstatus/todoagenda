@@ -63,7 +63,7 @@
     <string name="app_description_4000_chars_max_part16">Ocultar eventos duplicados.</string>
     <string name="app_description_4000_chars_max_part17">Haz copias de seguridad y restaura ajustes,
         clonando widgets en el mismo o diferentes dispositivos.</string>
-    <string name="app_description_4000_chars_max_part14">Android 7+ compatible. Funciona en tabletas Android.</string>
+    <string name="app_description_4000_chars_max_part14">Android 12+ compatible. Funciona en tabletas Android.</string>
     <string name="compact_layout_title">Diseño compacto</string>
     <string name="compact_layout_off_desc">Espacio normal entre las partes de los artilugios.</string>
     <string name="compact_layout_on_desc">Espacio mínimo entre partes del artilugio, bordes delgados.</string>

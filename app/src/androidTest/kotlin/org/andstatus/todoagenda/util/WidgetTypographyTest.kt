@@ -45,7 +45,7 @@ class WidgetTypographyTest {
         val provider = FakeCalendarContentProvider.contentProvider
         try {
             provider.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.start_hour_of_day)
-            val factory = RemoteViewsFactory(context, provider.widgetId, false)
+            val factory = RemoteViewsFactory(context, provider.widgetId)
             val originalSettings = provider.settings
             val cases = listOf(
                 EntrySpacing.COMPACT to false,
@@ -61,7 +61,7 @@ class WidgetTypographyTest {
                     lastEntryAppearance = LastEntryAppearance.WITH_MESSAGE,
                 )
                 provider.updateAppSettings("WidgetTypographyTest")
-                factory.onDataSetChanged()
+                factory.reload()
                 val entries = factory.widgetEntries
                 assertTrue(entries.first() is DayHeader)
                 assertTrue(entries.any { it is CurrentTimeEntry })
@@ -71,7 +71,7 @@ class WidgetTypographyTest {
                 val inside = context.resources.getDimensionPixelSize(spacing.padding)
                 val outside = if (compactLayout) 0 else context.resources.getDimensionPixelSize(R.dimen.entry_top_bottom_padding)
                 for ((position, entry) in entries.withIndex()) {
-                    val row = checkNotNull(factory.getViewAt(position)).apply(context, null)
+                    val row = checkNotNull(factory.collectionRow(position)).apply(context, null)
                     assertEquals(entry.javaClass.simpleName, if (position == 0) outside else inside, row.paddingTop)
                     assertEquals(entry.javaClass.simpleName, if (position == entries.lastIndex) outside else inside, row.paddingBottom)
                 }
@@ -82,9 +82,9 @@ class WidgetTypographyTest {
                     showCurrentTimeLine = false,
                     lastEntryAppearance = LastEntryAppearance.HIDDEN,
                 )
-                factory.onDataSetChanged()
+                factory.reload()
                 assertTrue(factory.widgetEntries.single() is CalendarEntry)
-                val onlyRow = checkNotNull(factory.getViewAt(0)).apply(context, null)
+                val onlyRow = checkNotNull(factory.collectionRow(0)).apply(context, null)
                 assertEquals(outside, onlyRow.paddingTop)
                 assertEquals(outside, onlyRow.paddingBottom)
             }

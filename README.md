@@ -32,7 +32,7 @@ selected calendars and task lists.
 * Turn off Widget header, Day headers, event icons, Days from today, etc. and see only what you need.
 * Hide duplicated events.
 * Backup and restore settings, cloning widgets on the same or different devices.
-* Android 7+ supported. Supports Android tablets.
+* Android 12+ supported. Supports Android tablets.
 
 Note on Tasks support: There is no unified way to access tasks created in different applications, 
 so each application needs its own implementation. Currently supported:

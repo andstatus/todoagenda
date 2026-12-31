@@ -21,13 +21,13 @@ enum class ColorSettingsSource(
         value = "manual",
         titleResId = R.string.color_settings_source_two_manual,
         manuallyDefinedColors = true,
-        supportedByDevice = canHaveDifferentColorsForDark,
+        supportedByDevice = true,
     ),
     MATERIAL_YOU_TONAL(
         value = "tonal",
         titleResId = R.string.color_settings_source_tonal,
         manuallyDefinedColors = false,
-        supportedByDevice = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
+        supportedByDevice = true,
     ),
     MATERIAL_YOU_SEMANTIC(
         value = "semantic",

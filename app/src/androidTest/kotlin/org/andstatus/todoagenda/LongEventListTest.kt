@@ -1,7 +1,6 @@
 package org.andstatus.todoagenda
 
 import android.appwidget.AppWidgetManager
-import android.os.Build
 import android.os.TransactionTooLargeException
 import android.provider.CalendarContract
 import androidx.test.platform.app.InstrumentationRegistry
@@ -72,7 +71,7 @@ class LongEventListTest : BaseWidgetTest() {
         // Check the filtered list before the widget applies its separate size limit.
         settings.startOfTimeRange shouldBe rangeStart
         settings.endOfTimeRange shouldBe rangeEnd
-        factory1.onDataSetChanged()
+        factory1.reload()
         val events = factory1.widgetEntries.filterIsInstance<CalendarEntry>()
             .filter { it.source == source }
         events.map { it.entryDate } shouldBe expected.map { it.start }
@@ -130,16 +129,12 @@ class LongEventListTest : BaseWidgetTest() {
 
         if (provider.usesActualWidget) {
             RemoteViewsFactory.updateWidget(provider.context, provider.widgetId) shouldBe true
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                val displayed = factory.widgetEntries
-                factory.truncatedAtStart shouldBe true
-                factory.truncatedAtEnd shouldBe true
-                displayed.indexOfFirst { !it.entryDay.isBefore(today) } shouldBe displayed.size / 2
-            }
+            val displayed = factory.widgetEntries
+            factory.truncatedAtStart shouldBe true
+            factory.truncatedAtEnd shouldBe true
+            displayed.indexOfFirst { !it.entryDay.isBefore(today) } shouldBe displayed.size / 2
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            verifySmallerCollectionAfterSendFailure()
-        }
+        verifySmallerCollectionAfterSendFailure()
     }
 
     private fun verifySmallerCollectionAfterSendFailure() {
@@ -205,7 +200,7 @@ class LongEventListTest : BaseWidgetTest() {
         snapshot.getActiveEventSources(EventProviderType.LARGE_TEST_CALENDAR).single().source.id shouldBe calendarId
         try {
             provider.settings = snapshot
-            factory1.onDataSetChanged()
+            factory1.reload()
             val replayed = factory1.widgetEntries.filterIsInstance<CalendarEntry>()
                 .filter { it.source.source.providerType == EventProviderType.LARGE_TEST_CALENDAR }
             replayed.map { it.event } shouldBe liveEntries.map { it.event }

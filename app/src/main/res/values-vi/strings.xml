@@ -36,7 +36,7 @@
     <string name="app_description_4000_chars_max_part11">Báo hiệu cho các cảnh báo và các sự kiện định kỳ.</string>
     <string name="app_description_4000_chars_max_part12">Khóa múi giờ khi đi du lịch đến các múi giờ khác.</string>
     <string name="app_description_4000_chars_max_part13">Tắt Ngày tiêu đề và xem ngày trong cột \"Ngày từ hôm nay\".</string>
-    <string name="app_description_4000_chars_max_part14">Hỗ trợ Android 4 đến 7. Hỗ trợ máy tính bảng Android.</string>
+    <string name="app_description_4000_chars_max_part14">Hỗ trợ Android 12 trở lên. Hỗ trợ máy tính bảng Android.</string>
     <!-- Preference header: Calendars and Task Lists -->
     <string name="calendars_prefs">Lịch</string>
     <string name="calendars_prefs_desc">Chọn lịch để hiển thị</string>

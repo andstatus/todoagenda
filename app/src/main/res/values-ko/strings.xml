@@ -59,7 +59,7 @@
     <string name="app_description_4000_chars_max_part16">중복된 이벤트 숨기기</string>
     <string name="app_description_4000_chars_max_part17">백업 및 복원 설정,
         같은 장치 또는 다른 장치에 위젯을 복제합니다.</string>
-    <string name="app_description_4000_chars_max_part14">안드로이드 7 이상 지원, 안드로이드 타블렛 지원</string>
+    <string name="app_description_4000_chars_max_part14">안드로이드 12 이상 지원, 안드로이드 타블렛 지원</string>
     <string name="compact_layout_title">소형 레이아웃</string>
     <string name="compact_layout_off_desc">위젯 파트 간 간격 보통</string>
     <string name="compact_layout_on_desc">위젯 파트 간 간격 최소, 얇은 테두리</string>

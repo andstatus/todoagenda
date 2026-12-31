@@ -64,7 +64,7 @@
     <string name="app_description_4000_chars_max_part16">Piilota tapahtumien kaksoiskappaleet.</string>
     <string name="app_description_4000_chars_max_part17">Varmuuskopioi ja palauta asetukset,
         kopioi widgetit samalle tai eri laitteille.</string>
-    <string name="app_description_4000_chars_max_part14">Android 7+ tuettu. Toimii Android tableteissa.</string>
+    <string name="app_description_4000_chars_max_part14">Android 12+ tuettu. Toimii Android tableteissa.</string>
     <string name="compact_layout_title">Tiivis ulkoasu</string>
     <string name="compact_layout_off_desc">Normaali tila widgettien osien välillä</string>
     <string name="compact_layout_on_desc">Vähimmäistila widgettien osien välillä, ohuet reunukset</string>

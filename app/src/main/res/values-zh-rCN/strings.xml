@@ -57,7 +57,7 @@
     <string name="app_description_4000_chars_max_part16">隐藏重复事件。</string>
     <string name="app_description_4000_chars_max_part17">备份和恢复设置，
         在同一或不同的设备上的克隆部件。</string>
-    <string name="app_description_4000_chars_max_part14">支持Android 4+ 支持。支持 Android 桌面。</string>
+    <string name="app_description_4000_chars_max_part14">支持Android 12+ 支持。支持 Android 桌面。</string>
     <!-- Preference frame: Layout -->
     <string name="compact_layout_title">紧凑布局</string>
     <string name="compact_layout_off_desc">小部件之间的正常间隔</string>

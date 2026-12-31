@@ -64,7 +64,7 @@
     <string name="app_description_4000_chars_max_part16">Dubbele gebeurtenissen verbergen.</string>
     <string name="app_description_4000_chars_max_part17">Back-up en herstel instellingen,
         kopieer widgets op hetzelfde of andere apparaten.</string>
-    <string name="app_description_4000_chars_max_part14">Android 7+ ondersteund. Ondersteunt Android tablets.</string>
+    <string name="app_description_4000_chars_max_part14">Android 12+ ondersteund. Ondersteunt Android tablets.</string>
     <!-- Preference frame: Layout -->
     <string name="compact_layout_title">Compacte indeling</string>
     <string name="compact_layout_off_desc">Normale ruimte tussen widgetonderdelen</string>

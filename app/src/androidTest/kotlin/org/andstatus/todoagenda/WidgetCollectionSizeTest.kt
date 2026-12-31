@@ -1,11 +1,9 @@
 package org.andstatus.todoagenda
 
 import android.appwidget.AppWidgetHostView
-import android.os.Build
 import android.os.Parcel
 import android.widget.ListView
 import android.widget.RemoteViews
-import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
 import org.andstatus.todoagenda.RemoteViewsFactory.CollectionWindow
 import org.andstatus.todoagenda.RemoteViewsFactory.Companion.COLLECTION_BYTE_BUDGET
@@ -15,7 +13,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-@SdkSuppress(minSdkVersion = Build.VERSION_CODES.S)
 class WidgetCollectionSizeTest {
     @Test
     fun keepsTodayInTheMiddleOfTheLargestWindowThatFits() {
@@ -24,7 +21,9 @@ class WidgetCollectionSizeTest {
         val rowCount = 2057
         val todayIndex = 900
         val longTitle = "Calendar event ".repeat(128)
-        val (full, _) = fitCollectionToParcel(rowCount, todayIndex, COLLECTION_BYTE_BUDGET) { window ->
+        // RemoteViews parcel sizes vary across Android releases.
+        val fullCollectionSizeBytes = parcelSize(buildWidget(CollectionWindow(0, rowCount, rowCount), "Event"))
+        val (full, _) = fitCollectionToParcel(rowCount, todayIndex, fullCollectionSizeBytes) { window ->
             buildWidget(window, "Event")
         }
         val (trimmed, result) = fitCollectionToParcel(rowCount, todayIndex, COLLECTION_BYTE_BUDGET) { window ->

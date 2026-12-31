@@ -35,7 +35,7 @@ abstract class BaseWidgetTest : AnnotationSpec() {
     @Throws(Exception::class)
     open fun setUp() {
         provider = FakeCalendarContentProvider.contentProvider
-        factory1 = RemoteViewsFactory(provider.context, provider.widgetId, false)
+        factory1 = RemoteViewsFactory(provider.context, provider.widgetId)
     }
 
     @After
@@ -67,11 +67,11 @@ abstract class BaseWidgetTest : AnnotationSpec() {
             waitTillWidgetIsRedrawn(tag)
             mySleep(1000)
             if (InstanceState[provider.widgetId].listReloaded == 0L) {
-                Log.d(tag, provider.widgetId.toString() + " was not reloaded by a Launcher")
-                factory.onDataSetChanged()
+                Log.d(tag, provider.widgetId.toString() + " was not reloaded")
+                factory.reload()
             }
         } else {
-            factory.onDataSetChanged()
+            factory.reload()
         }
         factory.logWidgetEntries(tag)
         Log.d(tag, provider.widgetId.toString() + " playResults ended")

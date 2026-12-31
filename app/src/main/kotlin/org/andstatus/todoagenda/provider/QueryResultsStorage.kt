@@ -195,7 +195,7 @@ class QueryResultsStorage {
             resultsStorage = try {
                 setNeedToStoreResults(true, widgetId)
                 // Capturing all events must not replace the displayed widget window.
-                RemoteViewsFactory(context, widgetId, false).onDataSetChanged()
+                RemoteViewsFactory(context, widgetId).reload()
                 storage
             } finally {
                 setNeedToStoreResults(false, widgetId)

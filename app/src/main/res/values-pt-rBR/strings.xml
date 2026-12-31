@@ -60,7 +60,7 @@
     <string name="app_description_4000_chars_max_part16">Ocultar eventos duplicados.</string>
     <string name="app_description_4000_chars_max_part17">Backup e restauração das configurações,
         clonando widgets aqui ou em outro aparelho.</string>
-    <string name="app_description_4000_chars_max_part14">Suporte a Android 4+. Suporta tablets Android.</string>
+    <string name="app_description_4000_chars_max_part14">Suporte a Android 12+. Suporta tablets Android.</string>
     <!-- Preference frame: Layout -->
     <string name="compact_layout_title">Layout compacto</string>
     <string name="compact_layout_off_desc">Espaço normal entre partes do widget</string>

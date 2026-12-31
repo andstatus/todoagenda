@@ -60,7 +60,7 @@
     <string name="app_description_4000_chars_max_part13">Вимкніть заголовок віджета, заголовки днів, значки подій, дні з сьогоднішнього дня тощо та бачійте лише те, що вам потрібно.</string>
     <string name="app_description_4000_chars_max_part16">Приховати дублікати.</string>
     <string name="app_description_4000_chars_max_part17">Резервне копіювання та відновлення налаштувань, клонування віджетів на одному або різних пристроях.</string>
-    <string name="app_description_4000_chars_max_part14">Підтримка Android 7+. Підтримка планшетів Android.</string>
+    <string name="app_description_4000_chars_max_part14">Підтримка Android 12+. Підтримка планшетів Android.</string>
     <string name="compact_layout_title">Компактний вигляд</string>
     <string name="compact_layout_off_desc">Звичайний відступ між частинами віджета</string>
     <string name="compact_layout_on_desc">Мінімальний відступ між частинами віджета</string>

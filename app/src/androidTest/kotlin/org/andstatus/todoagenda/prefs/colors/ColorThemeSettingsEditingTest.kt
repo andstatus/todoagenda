@@ -89,7 +89,6 @@ class ColorThemeSettingsEditingTest : AnnotationSpec() {
 
     @Test
     fun switchingColorThemeKeepsSettingsOfBothThemes() {
-        if (!ColorSettingsSource.MATERIAL_YOU_TONAL.supportedByDevice) return
         provider.settings =
             provider.settings.copy(
                 colorSettingsSource = ColorSettingsSource.MATERIAL_YOU_TONAL,
@@ -151,7 +150,6 @@ class ColorThemeSettingsEditingTest : AnnotationSpec() {
 
     @Test
     fun changingColorSettingsSourceSavesPreviousThemeAndOpensNewTheme() {
-        if (!ColorSettingsSource.MATERIAL_YOU_TONAL.supportedByDevice) return
         val manualLightTheme =
             ManualColorTheme(
                 colorThemeType = ColorThemeType.LIGHT,
@@ -248,7 +246,6 @@ class ColorThemeSettingsEditingTest : AnnotationSpec() {
 
     @Test
     fun manualColorThemeCanBeSwitchedAndEditedWithoutChangingDeviceDarkTheme() {
-        if (!ColorSettingsSource.TWO_MANUAL.supportedByDevice) return
         provider.settings =
             provider.settings.copy(
                 colorSettingsSource = ColorSettingsSource.TWO_MANUAL,

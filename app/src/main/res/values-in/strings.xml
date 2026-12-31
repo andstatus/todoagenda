@@ -61,7 +61,7 @@
     <string name="app_description_4000_chars_max_part16">Sembunyikan acara yang ditolak</string>
     <string name="app_description_4000_chars_max_part17">Pengaturan pencadangan dan pemulihan,
         widget kloning pada perangkat yang sama atau berbeda.</string>
-    <string name="app_description_4000_chars_max_part14">Android 7+ didukung. Mendukung tablet Android.</string>
+    <string name="app_description_4000_chars_max_part14">Android 12+ didukung. Mendukung tablet Android.</string>
     <string name="compact_layout_title">Tata letak ringkas</string>
     <string name="compact_layout_off_desc">Jarak normal antar bagian widget</string>
     <string name="compact_layout_on_desc">Jarak minimum antar bagian widget, batas tipis</string>

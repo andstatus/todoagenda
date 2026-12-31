@@ -2,7 +2,6 @@ package org.andstatus.todoagenda.prefs
 
 import android.graphics.LightingColorFilter
 import android.graphics.drawable.Drawable
-import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import androidx.preference.CheckBoxPreference
@@ -150,12 +149,10 @@ class EventSourcesPreferencesFragment : MyPreferenceFragment() {
     }
 
     private fun loadSelectedInOtherInstances() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            for (fragment in requireActivity().supportFragmentManager.fragments) {
-                if (fragment is EventSourcesPreferencesFragment && fragment !== this) {
-                    Log.i(classTag, "$this\nFound loaded $fragment")
-                    fragment.loadActiveSources()
-                }
+        for (fragment in requireActivity().supportFragmentManager.fragments) {
+            if (fragment is EventSourcesPreferencesFragment && fragment !== this) {
+                Log.i(classTag, "$this\nFound loaded $fragment")
+                fragment.loadActiveSources()
             }
         }
     }

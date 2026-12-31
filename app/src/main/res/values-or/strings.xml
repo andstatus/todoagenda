@@ -15,7 +15,7 @@
     <string name="not_found">ମିଳିଲା ନାହି</string>
     <!-- Descriptions for app markets -->
     <string name="app_description_4000_chars_max_part02">ବୈଶିଷ୍ଟ୍ୟଗୁଡ଼ିକ</string>
-    <string name="app_description_4000_chars_max_part14">ଆଣ୍ଡ୍ରଏଡ୍ 7+ ସମର୍ଥିତ। ଆଣ୍ଡ୍ରଏଡ୍ ଟ୍ୟାବଲେଟଗୁଡ଼ିକୁ ସମର୍ଥନ କରେ।</string>
+    <string name="app_description_4000_chars_max_part14">ଆଣ୍ଡ୍ରଏଡ୍ 12+ ସମର୍ଥିତ। ଆଣ୍ଡ୍ରଏଡ୍ ଟ୍ୟାବଲେଟଗୁଡ଼ିକୁ ସମର୍ଥନ କରେ।</string>
     <!-- Preference frame: Layout -->
     <string name="layout_prefs_title">ଲେଆଉଟ୍‌</string>
     <string name="widget_header_layout">ୱିଜେଟ୍ ଶୀର୍ଷଲେଖ ଲେଆଉଟ୍</string>

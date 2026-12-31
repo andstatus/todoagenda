@@ -53,7 +53,7 @@
     <string name="app_description_4000_chars_max_part13">Выключите заголовок виджета, заголовки дней, иконки событий, количество дней и т.д., и виджет покажет Вам только то, что Вам нужно.</string>
     <string name="app_description_4000_chars_max_part16">Скрыть дубликаты событий.</string>
     <string name="app_description_4000_chars_max_part17">Резервное копирование и восстановление настроек, клонирование виджетов на том же или на других устройствах.</string>
-    <string name="app_description_4000_chars_max_part14">Поддержка Android версий 7+. Поддержка планшетов.</string>
+    <string name="app_description_4000_chars_max_part14">Поддержка Android версий 12+. Поддержка планшетов.</string>
     <!-- Preference frame: Layout -->
     <string name="compact_layout_title">Компактный макет</string>
     <string name="compact_layout_off_desc">Обычные промежутки между частями виджета</string>

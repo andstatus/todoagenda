@@ -60,7 +60,7 @@
     <string name="app_description_4000_chars_max_part16">Təkrarlanan tədbirləri gizlədin.</string>
     <string name="app_description_4000_chars_max_part17">Tənzimləmələri nüsxələmə və geri yükləmə,
         eyni və ya fərqli cihazlarda vicetləri klonlama.</string>
-    <string name="app_description_4000_chars_max_part14">Android 7+ dəstəklənir. Android planşetlərində dəstəklənir.</string>
+    <string name="app_description_4000_chars_max_part14">Android 12+ dəstəklənir. Android planşetlərində dəstəklənir.</string>
     <string name="compact_layout_title">Yığcam düzüm</string>
     <string name="compact_layout_off_desc">Vicet hissələri arasında normal boşluq</string>
     <string name="compact_layout_on_desc">Vicet hissələri arasında minimum boşluq, kiçik kənarlar</string>
