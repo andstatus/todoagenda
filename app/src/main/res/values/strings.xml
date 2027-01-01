@@ -37,6 +37,9 @@
     <string name="todays_events">Today\'s events</string>
     <string name="ongoing_events">Ongoing events</string>
     <string name="future_events">Future events</string>
+    <string name="provider_unavailable">Provider unavailable: %s</string>
+    <string name="calendar_not_found">Calendar not found: %s</string>
+    <string name="task_list_not_found">Task list not found: %s</string>
     <string name="not_found">Not found</string>
     <string name="day">Day</string>
 

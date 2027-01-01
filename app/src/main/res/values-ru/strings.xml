@@ -34,6 +34,9 @@
     <string name="todays_events">Сегодняшние события</string>
     <string name="ongoing_events">Текущие события</string>
     <string name="future_events">Будущие события</string>
+    <string name="provider_unavailable">Источник данных недоступен: %s</string>
+    <string name="calendar_not_found">Календарь не найден: %s</string>
+    <string name="task_list_not_found">Список задач не найден: %s</string>
     <string name="not_found">Не найдено</string>
     <string name="day">День</string>
     <!-- Descriptions for app markets -->

@@ -1,5 +1,6 @@
 package org.andstatus.todoagenda.prefs
 
+import android.content.Context
 import android.graphics.LightingColorFilter
 import android.graphics.drawable.Drawable
 import android.os.Bundle
@@ -27,17 +28,9 @@ class EventSourcesPreferencesFragment : MyPreferenceFragment() {
 
     private fun loadActiveSources() {
         val activeSourcesNew = ApplicationPreferences.getActiveEventSources(requireActivity())
-        if (savedActiveSources != activeSourcesNew) {
-            savedActiveSources = activeSourcesNew
-            Log.i(
-                classTag,
-                """
-                $this
-                Loaded ${savedActiveSources!!.size}
-                """.trimIndent(),
-            )
-            showAllSources(activeSourcesNew)
-        }
+        // Source equality ignores availability, which may have changed during a refresh.
+        savedActiveSources = activeSourcesNew
+        showAllSources(activeSourcesNew)
     }
 
     private fun showAllSources(activeSources: List<OrderedEventSource>?) {
@@ -66,12 +59,11 @@ class EventSourcesPreferencesFragment : MyPreferenceFragment() {
     }
 
     private fun addAsPreference(
-        source: EventSource?,
+        source: EventSource,
         isChecked: Boolean,
     ) {
         val checkboxPref = CheckBoxPreference(requireActivity())
-        checkboxPref.title =
-            (if (source!!.isAvailable) "" else getText(R.string.not_found).toString() + ": ") + source.title
+        checkboxPref.title = source.preferenceTitle(requireContext())
         checkboxPref.summary = source.summary
         checkboxPref.icon = getDrawable(source.providerType.isCalendar, source.color)
         checkboxPref.extras.putString(SOURCE_ID, source.toStoredString())
@@ -160,6 +152,7 @@ class EventSourcesPreferencesFragment : MyPreferenceFragment() {
     private fun sourceFromPreference(preference: Preference): EventSource {
         val key = preference.extras.getString(SOURCE_ID)
         return settings.availableEventSources.firstOrNull { it.source.toStoredString() == key }?.source
+            ?: savedActiveSources?.firstOrNull { it.source.toStoredString() == key }?.source
             ?: EventSource.fromStoredString(key)
     }
 
@@ -178,3 +171,11 @@ class EventSourcesPreferencesFragment : MyPreferenceFragment() {
         private val setLock = Any()
     }
 }
+
+internal fun EventSource.preferenceTitle(context: Context): String =
+    when {
+        isAvailable -> title
+        providerType.isUnavailable -> context.getString(R.string.provider_unavailable, title)
+        providerType.isCalendar -> context.getString(R.string.calendar_not_found, title)
+        else -> context.getString(R.string.task_list_not_found, title)
+    }

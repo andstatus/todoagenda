@@ -25,8 +25,10 @@ internal fun dispatchWidgetAction(
     val action =
         if (settings == null || intent.action.isNullOrBlank()) {
             RemoteViewsFactory.ACTION_REFRESH
-        } else if (PermissionsUtil.mustRequestPermissions(context)) {
-            // Recheck
+        } else if (PermissionsUtil.mustRequestPermissions(context) ||
+            (intent.action == RemoteViewsFactory.ACTION_REFRESH && settings.hasUnavailableSources)
+        ) {
+            // Rediscover providers and resolve the saved selections before rebuilding the widget.
             AllSettings.reInitialize(context)
             if (PermissionsUtil.mustRequestPermissions(context)) RemoteViewsFactory.ACTION_CONFIGURE else intent.action
         } else {

@@ -35,25 +35,14 @@ class MyContentResolver(val type: EventProviderType, val context: Context, val w
         var folded = identity
         try {
             queryAvailableSources(uri, projection).use { cursor ->
-                if (cursor != null) {
-                    for (i in 0 until cursor.count) {
-                        cursor.moveToPosition(i)
-                        folded = foldingFunction(folded)(cursor)
-                    }
+                checkNotNull(cursor) { "No cursor returned for $uri" }
+                for (i in 0 until cursor.count) {
+                    check(cursor.moveToPosition(i)) { "Cannot read source $i from $uri" }
+                    folded = foldingFunction(folded)(cursor)
                 }
             }
-        } catch (e: SecurityException) {
-            return Try.failure(e)
-        } catch (e: IllegalArgumentException) {
-            Log.d(type.name, widgetId.toString() + " " + e.message)
         } catch (e: Exception) {
-            Log.w(
-                type.name,
-                widgetId.toString() + " Failed to fetch available sources" +
-                    " uri:" + uri +
-                    ", projection:" + Arrays.toString(projection),
-                e
-            )
+            return Try.failure(e)
         }
         return Try.success(folded)
     }

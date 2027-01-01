@@ -80,6 +80,7 @@ enum class EventProviderType(
     },
     ;
 
+    val isUnavailable: Boolean get() = this in unavailableProviders
     val isPermissionNeeded: Boolean get() = neededPermissions.contains(permission)
 
     open fun getEventProvider(
@@ -105,6 +106,7 @@ enum class EventProviderType(
     companion object {
         private val TAG = EventProviderType::class.java.simpleName
         val availableSources: MutableList<OrderedEventSource> = CopyOnWriteArrayList()
+        private val unavailableProviders = CopyOnWriteArraySet<EventProviderType>()
         val neededPermissions: MutableSet<String> = CopyOnWriteArraySet()
 
         @Volatile
@@ -126,19 +128,12 @@ enum class EventProviderType(
                         Log.i(TAG, "provider " + type + ", " + (if (ss.isEmpty()) "no" else ss.size) + " sources")
                         availableSources.addAll(OrderedEventSource.fromSources(ss))
                     }.onFailure { e: Throwable ->
-                        if (PermissionsUtil.isPermissionGranted(context, type.permission)) {
-                            Log.i(
-                                TAG,
-                                "provider '$type' has granted permission ${type.permission}" +
-                                    ", initialization error: ${e.message}",
-                            )
-                        } else {
-                            Log.i(
-                                TAG,
-                                "provider '$type' needs permission ${type.permission}" +
-                                    ", initialization error: ${e.message}",
-                            )
+                        unavailableProviders.add(type)
+                        if (e is SecurityException && !PermissionsUtil.isPermissionGranted(context, type.permission)) {
                             neededPermissions.add(type.permission)
+                            Log.i(TAG, "provider '$type' needs permission ${type.permission}")
+                        } else {
+                            Log.i(TAG, "provider '$type' unavailable: $e")
                         }
                     }
             }
@@ -157,6 +152,7 @@ enum class EventProviderType(
 
         fun forget() {
             availableSources.clear()
+            unavailableProviders.clear()
             neededPermissions.clear()
             initialized = false
         }

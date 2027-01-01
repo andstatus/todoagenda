@@ -7,6 +7,9 @@
 * Tasks in the same time slot now appear in priority order, with unprioritized tasks last.
   [#50](https://github.com/andstatus/todoagenda/issues/50)
   [#202](https://github.com/andstatus/todoagenda/issues/202)
+* Tap Refresh to retry unavailable calendars and task lists. Settings now distinguish
+  an unavailable provider from a missing calendar or task list.
+  [#195](https://github.com/andstatus/todoagenda/issues/195)
 * Widgets now refresh automatically when Tasks.org reports changes.
 * Tasks.org checkmarks now use the task list color. If no list color is set, they keep the priority color.
   [#156](https://github.com/andstatus/todoagenda/issues/156)

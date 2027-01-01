@@ -165,6 +165,9 @@ data class InstanceSettings(
     val activeEventSources: List<OrderedEventSource>
         get() = activeEventSourcesIn.ifEmpty { availableEventSources } + snapshotActiveEventSources
 
+    internal val hasUnavailableSources: Boolean
+        get() = isLiveMode && activeEventSources.any { !it.source.isAvailable }
+
     internal val availableEventSources: List<OrderedEventSource>
         get() {
             val sources = EventProviderType.availableSources
