@@ -1,22 +1,20 @@
 package org.andstatus.todoagenda.widget
 
-import android.content.Context
 import android.view.ContextThemeWrapper
 import android.view.View
 import android.widget.RemoteViews
 import org.andstatus.todoagenda.R
 import org.andstatus.todoagenda.layout.WidgetLayout
+import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.MyLocale
 import org.andstatus.todoagenda.prefs.colors.TextColorPref
-import org.andstatus.todoagenda.provider.EventProvider
 import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.util.MyClock
 import org.andstatus.todoagenda.util.RemoteViewsUtil
 
 class DayHeaderVisualizer(
-    context: Context,
-    widgetId: Int,
-) : WidgetEntryVisualizer(EventProvider(EventProviderType.DAY_HEADER, context, widgetId)) {
+    settings: InstanceSettings,
+) : WidgetEntryVisualizer(EventProviderType.DAY_HEADER, settings) {
     private val alignment: Alignment
     private val horizontalLineBelowDayHeader: Boolean
 

@@ -6,9 +6,7 @@ import org.andstatus.todoagenda.R
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.colors.TextColorPref
 import org.andstatus.todoagenda.util.RemoteViewsUtil
-import org.andstatus.todoagenda.util.TimeUntil
 import org.andstatus.todoagenda.widget.CalendarEntry
-import org.andstatus.todoagenda.widget.EventEntryVisualizer
 import org.andstatus.todoagenda.widget.EventStatus
 import org.andstatus.todoagenda.widget.WidgetEntry
 
@@ -16,43 +14,46 @@ import org.andstatus.todoagenda.widget.WidgetEntry
  * @author yvolk@yurivolkov.com
  */
 abstract class EventEntryLayoutApplier(
-    val visualizer: EventEntryVisualizer,
+    protected val settings: InstanceSettings,
 ) {
     open fun apply(
         entry: WidgetEntry,
         rv: RemoteViews,
     ): RemoteViews {
-        visualizer.setIcon(entry, rv)
-        setTimeUntil(entry, rv)
-        setTitle(entry, rv)
+        val showTimeUntil = setTimeUntil(entry, rv)
+        setTitle(entry, rv, showTimeUntil)
         setDetails(entry, rv)
         setDate(entry, rv)
         setTime(entry, rv)
         setTextStrikethrough(entry, rv)
-        visualizer.setIndicators(entry, rv)
         setBackground(rv, entry)
         return rv
     }
 
-    open fun setTimeUntil(
-        entry: WidgetEntry,
-        rv: RemoteViews,
-    ) {
+    private fun setTimeUntil(entry: WidgetEntry, rv: RemoteViews): Boolean {
         val viewId = R.id.time_until
-        val timeUntil: TimeUntil? =
-            (entry.showTimeUntil && settings.showTimeUntilTag)
-                .takeIf { it == true }
-                ?.let { settings.clock.timeUntil(entry) }
-                ?.takeIf { it.days == null || it.days < 1000 }
-        if (timeUntil != null) {
-            val strTime = timeUntil.format(settings)
+        val strTime = if (entry.showTimeUntil && settings.showTimeUntilTag) {
+            settings.clock.timeUntil(entry)
+                .takeIf { it.days == null || it.days < 1000 }
+                ?.format(settings)
+                ?.takeIf { it.isNotEmpty() }
+        } else {
+            null
+        }
+        if (strTime != null) {
             RemoteViewsUtil.setText(settings, rv, viewId, strTime)
             RemoteViewsUtil.setTextSize(settings, rv, viewId, R.dimen.event_entry_title)
             val textColorPref = TextColorPref.forTitle(entry)
             val colors = settings.colors()
             colors.timeUntilBackgroundSource.textColor?.let { color ->
                 rv.setTextColor(viewId, color)
-            } ?: RemoteViewsUtil.setTextColor(settings, textColorPref, rv, viewId, R.attr.eventEntryTitle)
+            } ?: RemoteViewsUtil.setTextColor(
+                settings,
+                textColorPref,
+                rv,
+                viewId,
+                R.attr.eventEntryTitle
+            )
             val timeUntilBackgroundSource = colors.timeUntilBackgroundSource(textColorPref)
             timeUntilBackgroundSource.drawableResId?.let { resId ->
                 RemoteViewsUtil.setBackgroundResource(rv, viewId, resId)
@@ -61,12 +62,10 @@ abstract class EventEntryLayoutApplier(
         } else {
             rv.setViewVisibility(viewId, View.GONE)
         }
+        return strTime != null
     }
 
-    open fun setTitle(
-        entry: WidgetEntry,
-        rv: RemoteViews,
-    ) {
+    private fun setTitle(entry: WidgetEntry, rv: RemoteViews, showTimeUntil: Boolean) {
         val viewId = R.id.event_entry_title
         RemoteViewsUtil.setText(settings, rv, viewId, getTitleString(entry))
         RemoteViewsUtil.setTextSize(settings, rv, viewId, R.dimen.event_entry_title)
@@ -77,42 +76,37 @@ abstract class EventEntryLayoutApplier(
             viewId,
             R.attr.eventEntryTitle,
         )
-        RemoteViewsUtil.setMultiline(rv, viewId, settings.isMultilineTitle)
-        if (settings.isMultilineTitle) {
-            RemoteViewsUtil.setMaxLines(rv, viewId, settings.maxLinesTitle)
-        }
+        val lines = titleLines(entry, rv, showTimeUntil)
+        RemoteViewsUtil.setMultiline(rv, viewId, lines > 1)
+        if (lines > 1) RemoteViewsUtil.setMaxLines(rv, viewId, lines)
     }
+
+    protected open fun titleLines(
+        entry: WidgetEntry,
+        rv: RemoteViews,
+        showTimeUntil: Boolean
+    ): Int =
+        if (settings.isMultilineTitle) settings.maxLinesTitle else 1
 
     abstract fun getTitleString(event: WidgetEntry): CharSequence
 
-    abstract fun setDetails(
-        entry: WidgetEntry,
-        rv: RemoteViews,
-    )
+    abstract fun setDetails(entry: WidgetEntry, rv: RemoteViews)
 
-    abstract fun setDate(
-        entry: WidgetEntry,
-        rv: RemoteViews,
-    )
+    abstract fun setDate(entry: WidgetEntry, rv: RemoteViews)
 
-    abstract fun setTime(
-        entry: WidgetEntry,
-        rv: RemoteViews,
-    )
+    abstract fun setTime(entry: WidgetEntry, rv: RemoteViews)
 
-    open fun setTextStrikethrough(
-        entry: WidgetEntry,
-        rv: RemoteViews,
-    ) {
+    open fun setTextStrikethrough(entry: WidgetEntry, rv: RemoteViews) {
         val viewId = R.id.event_entry_title
         RemoteViewsUtil.setTextStrikethrough(rv, viewId, entry.status == EventStatus.CANCELED)
     }
 
-    open fun setBackground(
-        rv: RemoteViews,
-        entry: WidgetEntry,
-    ) {
-        RemoteViewsUtil.setBackgroundColor(rv, R.id.event_entry, settings.colors().getEntryBackgroundColor(entry))
+    open fun setBackground(rv: RemoteViews, entry: WidgetEntry) {
+        RemoteViewsUtil.setBackgroundColor(
+            rv,
+            R.id.event_entry,
+            settings.colors().getEntryBackgroundColor(entry)
+        )
     }
 
     fun dayXY(entry: WidgetEntry): String? =
@@ -124,9 +118,6 @@ abstract class EventEntryLayoutApplier(
         } else {
             null
         }
-
-    val settings: InstanceSettings
-        get() = visualizer.settings
 
     companion object {
         const val SPACE_PIPE_SPACE = "  |  "

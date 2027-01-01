@@ -62,7 +62,7 @@ internal fun dispatchWidgetAction(
                     .getFirstSource(true)
                     .source.providerType
                     .getEventProvider(context, widgetId)
-                    .addEventIntent
+                    ?.addEventIntent ?: MainActivity.intentToConfigure(context, widgetId)
             startActivity(context, addCalendarEvent, action, widgetId, "Add calendar event")
         }
 
@@ -72,7 +72,7 @@ internal fun dispatchWidgetAction(
                     .getFirstSource(false)
                     .source.providerType
                     .getEventProvider(context, widgetId)
-                    .addEventIntent
+                    ?.addEventIntent ?: MainActivity.intentToConfigure(context, widgetId)
             startActivity(context, addTask, action, widgetId, "Add task")
         }
 

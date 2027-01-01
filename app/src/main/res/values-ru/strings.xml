@@ -100,6 +100,7 @@
     <string name="day_header_date_format">Формат даты Заголовка дня</string>
     <string name="show_past_events_under_one_header_title">Заголовок для прошедших/просроченных событий</string>
     <string name="show_past_events_under_one_header_desc">Показать все предыдущие/просроченные события под одним заголовком \"Просроченные\"</string>
+    <string name="auto_size_columns_title">Автоматически подбирать ширину столбцов даты и времени</string>
     <string name="show_event_icon_title">Показывать значок события</string>
     <string name="show_event_icon_desc">Показать цветовую полоску календаря / значок задачи для события</string>
     <string name="entry_date_format">Формат даты элемента списка</string>

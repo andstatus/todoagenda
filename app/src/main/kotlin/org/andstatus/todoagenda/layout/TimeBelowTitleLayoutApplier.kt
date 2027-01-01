@@ -3,24 +3,19 @@ package org.andstatus.todoagenda.layout
 import android.view.View
 import android.widget.RemoteViews
 import org.andstatus.todoagenda.R
+import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.colors.TextColorPref
 import org.andstatus.todoagenda.util.MyStringBuilder
 import org.andstatus.todoagenda.util.RemoteViewsUtil
-import org.andstatus.todoagenda.widget.EventEntryVisualizer
 import org.andstatus.todoagenda.widget.WidgetEntry
 
 /**
  * @author yvolk@yurivolkov.com
  */
-class TimeBelowTitleLayoutApplier(
-    visualizer: EventEntryVisualizer,
-) : EventEntryLayoutApplier(visualizer) {
+class TimeBelowTitleLayoutApplier(settings: InstanceSettings) : EventEntryLayoutApplier(settings) {
     override fun getTitleString(event: WidgetEntry): CharSequence = event.title
 
-    override fun setDetails(
-        entry: WidgetEntry,
-        rv: RemoteViews,
-    ) {
+    override fun setDetails(entry: WidgetEntry, rv: RemoteViews) {
         val eventDetails: MyStringBuilder =
             MyStringBuilder
                 .of(entry.formatEntryDate())
@@ -49,15 +44,9 @@ class TimeBelowTitleLayoutApplier(
         }
     }
 
-    override fun setDate(
-        entry: WidgetEntry,
-        rv: RemoteViews,
-    ) {
+    override fun setDate(entry: WidgetEntry, rv: RemoteViews) {
     }
 
-    override fun setTime(
-        entry: WidgetEntry,
-        rv: RemoteViews,
-    ) {
+    override fun setTime(entry: WidgetEntry, rv: RemoteViews) {
     }
 }

@@ -132,7 +132,7 @@ class CalendarEntry private constructor(
     }
 
     companion object {
-        private const val ARROW = "→"
+        internal const val ARROW = "→"
         private const val SPACE = " "
         const val SPACE_DASH_SPACE = " - "
 

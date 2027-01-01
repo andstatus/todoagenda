@@ -29,6 +29,7 @@ import android.util.Log
 import androidx.core.database.getStringOrNull
 import io.vavr.control.Try
 import org.andstatus.todoagenda.RemoteViewsFactory
+import org.andstatus.todoagenda.layout.EventEntryLayoutApplier
 import org.andstatus.todoagenda.prefs.EventSource
 import org.andstatus.todoagenda.prefs.FilterMode
 import org.andstatus.todoagenda.prefs.OrderedEventSource
@@ -36,6 +37,7 @@ import org.andstatus.todoagenda.provider.EventProvider
 import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.util.CalendarIntentUtil
 import org.andstatus.todoagenda.util.MyClock
+import org.andstatus.todoagenda.widget.CalendarEntry
 import org.andstatus.todoagenda.widget.EventStatus
 import org.joda.time.DateTime
 import java.util.function.Function
@@ -46,6 +48,99 @@ class CalendarEventProvider(
     context: Context,
     widgetId: Int,
 ) : EventProvider(type, context, widgetId) {
+    override fun getVisualizer(layout: EventEntryLayoutApplier) = CalendarEventVisualizer(this, layout)
+
+    override fun queryEventEntries(): List<CalendarEntry> {
+        val entryList = mutableListOf<CalendarEntry>()
+        queryEvents().forEach { event ->
+            val firstDayEntry = getFirstDayEntry(event)
+            if (firstDayEntry.entryDay.isBefore(settings.clock.thisDay()) || settings.fillAllDayEvents) {
+                val oneEventEntries = allEventEntries(firstDayEntry)
+                if (settings.fillAllDayEvents || oneEventEntries.size < 2) {
+                    entryList.addAll(oneEventEntries)
+                } else {
+                    // Decide, which one entry to add
+                    val best: CalendarEntry =
+                        oneEventEntries
+                            .drop(1)
+                            .fold(oneEventEntries.first()) { acc, entry ->
+                                if (abs(settings.clock.minutesTo(entry.entryClosestTime)) <
+                                    abs(settings.clock.minutesTo(acc.entryClosestTime))
+                                ) {
+                                    entry
+                                } else {
+                                    acc
+                                }
+                            }
+                    entryList.add(best)
+                }
+            } else {
+                entryList.add(firstDayEntry)
+                if (settings.logEvents) {
+                    Log.i(
+                        "toCalendarEntryList",
+                        "Only one entry for event: $event\nentry: $firstDayEntry"
+                    )
+                }
+            }
+        }
+        if (settings.logEvents) {
+            entryList.forEachIndexed<CalendarEntry> { index, entry ->
+                Log.i("toCalendarEntryLAll", "${index + 1}. $entry")
+            }
+        }
+        return entryList
+    }
+
+    private fun getFirstDayEntry(event: CalendarEvent): CalendarEntry {
+        var firstDate = event.startDate
+        val today = settings.clock.startOfToday()
+        if (event.isOngoing && firstDate.isBefore(today)) {
+            firstDate = today
+        } else {
+            val timeRangeStartDay = settings.clock.dayOf(startOfTimeRange)
+            if (firstDate.isBefore(timeRangeStartDay) && event.endDate.isAfter(timeRangeStartDay)) {
+                firstDate = timeRangeStartDay
+            }
+        }
+        return CalendarEntry.fromEvent(settings, event, firstDate)
+    }
+
+    private fun allEventEntries(firstDayEntry: CalendarEntry): List<CalendarEntry> {
+        val entries = mutableListOf(firstDayEntry)
+        val endDay =
+            if (firstDayEntry.event.endDate.isAfter(endOfTimeRange)) {
+                endOfTimeRange
+            } else {
+                firstDayEntry.event.endDate
+            }.let {
+                firstDayEntry.calcEntryDay(it.minusSeconds(1))
+            }
+        var nextDay = firstDayEntry.entryDay.plusDays(1)
+        var i = 1
+        if (settings.logEvents) {
+            Log.i(
+                "addEntriesToFillAllEventDays",
+                "$i. endDay: $endDay, thisDay: $nextDay, $firstDayEntry"
+            )
+        }
+        while (!nextDay.isAfter(endDay)) {
+            val nextEntry: CalendarEntry =
+                CalendarEntry.fromEvent(
+                    settings,
+                    firstDayEntry.event,
+                    entryDate = settings.clock.withTimeAtStartHourOfDay(nextDay),
+                )
+            if (settings.logEvents) {
+                i++
+                Log.i("addEntriesToFillAllEventDays", "$i. thisDay: $nextDay, $nextEntry")
+            }
+            entries.add(nextEntry)
+            nextDay = nextDay.plusDays(1)
+        }
+        return entries
+    }
+
     fun queryEvents(): List<CalendarEvent> {
         initialiseParameters()
         myContentResolver.onQueryEvents()

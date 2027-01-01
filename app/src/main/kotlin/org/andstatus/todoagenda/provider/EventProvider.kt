@@ -5,16 +5,17 @@ import android.content.Intent
 import android.database.Cursor
 import android.graphics.Color
 import io.vavr.control.Try
-import org.andstatus.todoagenda.MainActivity
+import org.andstatus.todoagenda.layout.EventEntryLayoutApplier
 import org.andstatus.todoagenda.prefs.EventSource
 import org.andstatus.todoagenda.prefs.FilterMode
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.KeywordsFilter
+import org.andstatus.todoagenda.widget.WidgetEntry
+import org.andstatus.todoagenda.widget.WidgetEntryVisualizer
 import org.joda.time.DateTime
 import java.util.Optional
 
-/** Implementation of Empty event provider  */
-open class EventProvider(val type: EventProviderType, val context: Context, val widgetId: Int) {
+abstract class EventProvider(val type: EventProviderType, val context: Context, val widgetId: Int) {
     protected val myContentResolver: MyContentResolver = MyContentResolver(type, context, widgetId)
 
     // Below are parameters, which may change in settings
@@ -37,14 +38,15 @@ open class EventProvider(val type: EventProviderType, val context: Context, val 
         return Color.argb(255, Color.red(color), Color.green(color), Color.blue(color))
     }
 
-    open fun fetchAvailableSources(): Try<MutableList<EventSource>> {
-        return Try.success(mutableListOf())
-    }
+    abstract fun queryEventEntries(): List<WidgetEntry>
+
+    abstract fun getVisualizer(layout: EventEntryLayoutApplier): WidgetEntryVisualizer
+
+    abstract fun fetchAvailableSources(): Try<MutableList<EventSource>>
 
     protected val filterMode: FilterMode
         get() = settings.filterMode
-    open val addEventIntent: Intent?
-        get() = MainActivity.intentToConfigure(context, widgetId)
+    abstract val addEventIntent: Intent
 
     companion object {
         const val OPEN_BRACKET = "( "

@@ -65,6 +65,7 @@ data class InstanceSettings(
     val horizontalLineBelowDayHeader: Boolean = false,
     val showDaysWithoutEvents: Boolean = false,
     val eventEntryLayout: EventEntryLayout = EventEntryLayout.TIME_BELOW_TITLE,
+    val autoSizeColumns: Boolean = true,
     val showEventIcon: Boolean = true,
     val entryDateFormat: DateFormatValue = PREF_ENTRY_DATE_FORMAT_DEFAULT,
     val isMultilineTitle: Boolean = PREF_MULTILINE_TITLE_DEFAULT,
@@ -258,6 +259,7 @@ data class InstanceSettings(
             put(PREF_HORIZONTAL_LINE_BELOW_DAY_HEADER, horizontalLineBelowDayHeader)
             put(PREF_SHOW_DAYS_WITHOUT_EVENTS, showDaysWithoutEvents)
             put(PREF_EVENT_ENTRY_LAYOUT, eventEntryLayout.value)
+            if (autoSizeColumns != EMPTY.autoSizeColumns) put(PREF_AUTO_SIZE_COLUMNS, autoSizeColumns)
             put(PREF_SHOW_EVENT_ICON, showEventIcon)
             put(PREF_ENTRY_DATE_FORMAT, entryDateFormat.save())
             put(PREF_MULTILINE_TITLE, isMultilineTitle)
@@ -473,6 +475,7 @@ data class InstanceSettings(
         const val PREF_HORIZONTAL_LINE_BELOW_DAY_HEADER = "horizontalLineBelowDayHeader"
         const val PREF_SHOW_DAYS_WITHOUT_EVENTS = "showDaysWithoutEvents"
         const val PREF_EVENT_ENTRY_LAYOUT = "eventEntryLayout"
+        const val PREF_AUTO_SIZE_COLUMNS = "autoSizeColumns"
         const val PREF_SHOW_EVENT_ICON = "showEventIcon"
         const val PREF_ENTRY_DATE_FORMAT = "entryDateFormat"
         val PREF_ENTRY_DATE_FORMAT_DEFAULT: DateFormatValue = DateFormatType.HIDDEN.defaultValue
@@ -701,6 +704,11 @@ data class InstanceSettings(
                             EMPTY.showDaysWithoutEvents
                         },
                     eventEntryLayout = eventEntryLayout,
+                    autoSizeColumns = if (json.has(PREF_AUTO_SIZE_COLUMNS)) {
+                        json.getBoolean(PREF_AUTO_SIZE_COLUMNS)
+                    } else {
+                        EMPTY.autoSizeColumns
+                    },
                     showEventIcon =
                         if (json.has(PREF_SHOW_EVENT_ICON)) {
                             json.getBoolean(PREF_SHOW_EVENT_ICON)
@@ -1024,6 +1032,7 @@ data class InstanceSettings(
                         ),
                     showDaysWithoutEvents = ApplicationPreferences.getShowDaysWithoutEvents(context),
                     eventEntryLayout = ApplicationPreferences.getEventEntryLayout(context),
+                    autoSizeColumns = ApplicationPreferences.getBoolean(context, PREF_AUTO_SIZE_COLUMNS, EMPTY.autoSizeColumns),
                     showEventIcon = ApplicationPreferences.getShowEventIcon(context),
                     entryDateFormat = ApplicationPreferences.getEntryDateFormat(context),
                     isMultilineTitle = ApplicationPreferences.isMultilineTitle(context),

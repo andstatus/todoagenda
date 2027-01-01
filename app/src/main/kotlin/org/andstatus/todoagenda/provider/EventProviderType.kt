@@ -8,17 +8,14 @@ import android.os.Build
 import android.util.Log
 import org.andstatus.todoagenda.EnvironmentChangedReceiver
 import org.andstatus.todoagenda.calendar.CalendarEventProvider
-import org.andstatus.todoagenda.calendar.CalendarEventVisualizer
 import org.andstatus.todoagenda.prefs.ApplicationPreferences
 import org.andstatus.todoagenda.prefs.EventSource
 import org.andstatus.todoagenda.prefs.OrderedEventSource
-import org.andstatus.todoagenda.task.TaskVisualizer
 import org.andstatus.todoagenda.task.astrid.AstridCloneTasksProvider
 import org.andstatus.todoagenda.task.dmfs.DmfsOpenTasksContract
 import org.andstatus.todoagenda.task.dmfs.DmfsOpenTasksProvider
 import org.andstatus.todoagenda.task.samsung.SamsungTasksProvider
 import org.andstatus.todoagenda.util.PermissionsUtil
-import org.andstatus.todoagenda.widget.WidgetEntryVisualizer
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CopyOnWriteArraySet
 import kotlin.concurrent.Volatile
@@ -87,18 +84,7 @@ enum class EventProviderType(
     val isUnavailable: Boolean get() = this in unavailableProviders
     val isPermissionNeeded: Boolean get() = neededPermissions.contains(permission)
 
-    open fun getEventProvider(
-        context: Context,
-        widgetId: Int,
-    ): EventProvider = EventProvider(this, context, widgetId)
-
-    fun getVisualizer(
-        context: Context,
-        widgetId: Int,
-    ): WidgetEntryVisualizer {
-        val eventProvider = getEventProvider(context, widgetId)
-        return if (isCalendar) CalendarEventVisualizer(eventProvider) else TaskVisualizer(eventProvider)
-    }
+    open fun getEventProvider(context: Context, widgetId: Int): EventProvider? = null
 
     fun hasEventSources(): Boolean {
         for (orderedSource in availableSources) {
@@ -125,7 +111,7 @@ enum class EventProviderType(
             for (type in entries) {
                 if (type == FAKE_CALENDAR || type == FAKE_TASKS) continue
 
-                val provider = type.getEventProvider(context, 0)
+                val provider = type.getEventProvider(context, 0) ?: continue
                 provider
                     .fetchAvailableSources()
                     .onSuccess { ss: List<EventSource> ->

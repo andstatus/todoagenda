@@ -91,6 +91,7 @@ object ApplicationPreferences {
                 InstanceSettings.PREF_EVENT_ENTRY_LAYOUT,
                 settings.eventEntryLayout.value,
             )
+            setBoolean(context, InstanceSettings.PREF_AUTO_SIZE_COLUMNS, settings.autoSizeColumns)
             setShowEventIcon(context, settings.showEventIcon)
             setDateFormat(
                 context,

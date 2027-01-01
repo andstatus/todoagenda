@@ -107,6 +107,11 @@
             android:title="@string/pref_event_entry_layout_title" />
 
         <org.andstatus.todoagenda.prefs.MultilineCheckBoxPreference
+            android:key="autoSizeColumns"
+            android:defaultValue="true"
+            android:title="@string/auto_size_columns_title" />
+
+        <org.andstatus.todoagenda.prefs.MultilineCheckBoxPreference
             android:key="showEventIcon"
             android:defaultValue="true"
             android:summary="@string/show_event_icon_desc"

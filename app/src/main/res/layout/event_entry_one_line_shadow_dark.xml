@@ -46,61 +46,75 @@
             android:layout_toStartOf="@+id/event_entry_indicator_layout_ref"
             android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/time_until"
-                style="@style/TimeUntil"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/time_until_horizontal_margin"
-                android:paddingStart="@dimen/time_until_horizontal_padding"
-                android:paddingEnd="@dimen/time_until_horizontal_padding"
-                tools:background="@drawable/time_until_black"
-                tools:text="in 00:45" />
-
-            <TextView
-                android:id="@+id/event_entry_days"
-                style="@style/EventEntryDetails"
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="top"
-                android:layout_marginRight="4dp"
-                android:shadowColor="@color/text_shadow_dark"
-                android:shadowDx="1"
-                android:shadowDy="1"
-                android:shadowRadius="1"
-                tools:ignore="SelectableText"
-                tools:text="@string/today" />
+                android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/event_entry_days_right"
-                style="@style/EventEntryDetails"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="top"
-                android:layout_marginRight="8dp"
-                android:gravity="end"
-                android:shadowColor="@color/text_shadow_dark"
-                android:shadowDx="1"
-                android:shadowDy="1"
-                android:shadowRadius="1"
-                android:textAlignment="gravity"
-                tools:ignore="SelectableText"
-                tools:text="-325" />
+                <TextView
+                    android:id="@+id/time_until"
+                    style="@style/TimeUntil"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/time_until_horizontal_margin"
+                    android:paddingStart="@dimen/time_until_horizontal_padding"
+                    android:paddingEnd="@dimen/time_until_horizontal_padding"
+                    tools:background="@drawable/time_until_black"
+                    tools:text="in 00:45" />
 
-            <TextView
-                android:id="@+id/event_entry_time"
-                style="@style/EventEntryDetails"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="top"
-                android:layout_marginRight="4dp"
-                android:shadowColor="@color/text_shadow_dark"
-                android:shadowDx="1"
-                android:shadowDy="1"
-                android:shadowRadius="1"
-                tools:ignore="SelectableText"
-                tools:singleLine="false"
-                tools:text="13:40" />
+                <LinearLayout
+                    android:id="@+id/date_time_columns"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/event_entry_days"
+                        style="@style/EventEntryDetails"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top"
+                        android:layout_marginRight="4dp"
+                        android:shadowColor="@color/text_shadow_dark"
+                        android:shadowDx="1"
+                        android:shadowDy="1"
+                        android:shadowRadius="1"
+                        tools:ignore="SelectableText"
+                        tools:text="@string/today" />
+
+                    <TextView
+                        android:id="@+id/event_entry_days_right"
+                        style="@style/EventEntryDetails"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top"
+                        android:layout_marginRight="8dp"
+                        android:gravity="end"
+                        android:shadowColor="@color/text_shadow_dark"
+                        android:shadowDx="1"
+                        android:shadowDy="1"
+                        android:shadowRadius="1"
+                        android:textAlignment="gravity"
+                        tools:ignore="SelectableText"
+                        tools:text="-325" />
+
+                    <TextView
+                        android:id="@+id/event_entry_time"
+                        style="@style/EventEntryDetails"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top"
+                        android:layout_marginRight="4dp"
+                        android:shadowColor="@color/text_shadow_dark"
+                        android:shadowDx="1"
+                        android:shadowDy="1"
+                        android:shadowRadius="1"
+                        tools:ignore="SelectableText"
+                        tools:singleLine="false"
+                        tools:text="13:40" />
+                </LinearLayout>
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/event_entry_title"

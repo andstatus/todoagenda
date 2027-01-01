@@ -1,21 +1,19 @@
 package org.andstatus.todoagenda.widget
 
-import android.content.Context
 import android.util.Log
 import android.widget.RemoteViews
 import org.andstatus.todoagenda.R
+import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.LastEntryAppearance
 import org.andstatus.todoagenda.prefs.colors.TextColorPref
-import org.andstatus.todoagenda.provider.EventProvider
 import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.util.RemoteViewsUtil
 
 /** @author yvolk@yurivolkov.com
  */
 class LastEntryVisualizer(
-    context: Context,
-    widgetId: Int,
-) : WidgetEntryVisualizer(EventProvider(EventProviderType.LAST_ENTRY, context, widgetId)) {
+    settings: InstanceSettings,
+) : WidgetEntryVisualizer(EventProviderType.LAST_ENTRY, settings) {
     override fun getRemoteViews(
         eventEntry: WidgetEntry,
         position: Int,

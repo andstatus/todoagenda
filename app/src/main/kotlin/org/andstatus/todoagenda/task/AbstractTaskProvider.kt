@@ -2,10 +2,12 @@ package org.andstatus.todoagenda.task
 
 import android.content.Context
 import android.content.Intent
+import org.andstatus.todoagenda.layout.EventEntryLayoutApplier
 import org.andstatus.todoagenda.prefs.FilterMode
 import org.andstatus.todoagenda.prefs.TaskScheduling
 import org.andstatus.todoagenda.provider.EventProvider
 import org.andstatus.todoagenda.provider.EventProviderType
+import org.andstatus.todoagenda.widget.TaskEntry
 import org.joda.time.DateTime
 
 abstract class AbstractTaskProvider(type: EventProviderType, context: Context, widgetId: Int) :
@@ -15,6 +17,10 @@ abstract class AbstractTaskProvider(type: EventProviderType, context: Context, w
         super.initialiseParameters()
         now = settings.clock.now()
     }
+
+    override fun getVisualizer(layout: EventEntryLayoutApplier) = TaskVisualizer(this, layout)
+
+    override fun queryEventEntries(): List<TaskEntry> = queryEvents().map { TaskEntry.fromEvent(settings, it) }
 
     fun queryEvents(): List<TaskEvent> {
         initialiseParameters()

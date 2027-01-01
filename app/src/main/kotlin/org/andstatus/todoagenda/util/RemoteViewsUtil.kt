@@ -108,8 +108,9 @@ object RemoteViewsUtil {
         rv: RemoteViews,
         viewId: Int,
         dimenId: Int,
+        widthPx: Int?,
     ) {
-        rv.setInt(viewId, METHOD_SET_WIDTH, getScaledValueInPixels(settings, dimenId))
+        rv.setInt(viewId, METHOD_SET_WIDTH, widthPx ?: getScaledValueInPixels(settings, dimenId))
     }
 
     fun setViewMinWidth(
@@ -118,6 +119,8 @@ object RemoteViewsUtil {
         viewId: Int,
         dimenId: Int,
     ) {
+        // setWidth on a previously rendered row also set its maximum.
+        rv.setInt(viewId, "setMaxWidth", Int.MAX_VALUE)
         rv.setInt(viewId, METHOD_SET_MIN_WIDTH, getScaledValueInPixels(settings, dimenId))
     }
 
@@ -182,7 +185,7 @@ object RemoteViewsUtil {
         return Math.round(resValue * settings.textSizeScale.scaleValue)
     }
 
-    private fun getScaledValueInScaledPixels(settings: InstanceSettings, dimenId: Int): Float {
+    internal fun getScaledValueInScaledPixels(settings: InstanceSettings, dimenId: Int): Float {
         val resValue = getDimension(settings.context, dimenId)
         val density = settings.context.resources.displayMetrics.density
         return resValue * settings.textSizeScale.scaleValue / density

@@ -63,10 +63,11 @@ class LayoutPreferencesFragment : PreferenceFragmentCompat(), OnSharedPreference
         preferenceManager.sharedPreferences!!.registerOnSharedPreferenceChangeListener(this)
     }
 
-    private fun showEventEntryLayout() =
-        findPreference<Preference>(InstanceSettings.PREF_EVENT_ENTRY_LAYOUT)?.apply {
-            setSummary(ApplicationPreferences.getEventEntryLayout(requireActivity()).summaryResId)
-        }
+    private fun showEventEntryLayout() {
+        val layout = ApplicationPreferences.getEventEntryLayout(requireActivity())
+        findPreference<Preference>(InstanceSettings.PREF_EVENT_ENTRY_LAYOUT)?.setSummary(layout.summaryResId)
+        findPreference<Preference>(InstanceSettings.PREF_AUTO_SIZE_COLUMNS)?.isVisible = layout.supportsAutoSizeColumns
+    }
 
     private fun showWidgetHeaderLayout() =
         findPreference<Preference>(InstanceSettings.PREF_WIDGET_HEADER_LAYOUT)?.apply {

@@ -3,19 +3,18 @@ package org.andstatus.todoagenda.task
 import android.view.View
 import android.widget.RemoteViews
 import org.andstatus.todoagenda.R
+import org.andstatus.todoagenda.layout.EventEntryLayoutApplier
 import org.andstatus.todoagenda.provider.EventProvider
 import org.andstatus.todoagenda.widget.AlarmIndicatorScaled
 import org.andstatus.todoagenda.widget.EventEntryVisualizer
 import org.andstatus.todoagenda.widget.RecurringIndicatorScaled
 import org.andstatus.todoagenda.widget.TaskEntry
-import org.andstatus.todoagenda.widget.TaskEntry.Companion
 import org.andstatus.todoagenda.widget.WidgetEntry
 
 class TaskVisualizer(
     eventProvider: EventProvider,
-) : EventEntryVisualizer(eventProvider) {
-    private val taskProvider: AbstractTaskProvider
-        get() = super.eventProvider as AbstractTaskProvider
+    layout: EventEntryLayoutApplier,
+) : EventEntryVisualizer(eventProvider, layout) {
 
     override fun setIndicators(
         entry: WidgetEntry?,
@@ -41,6 +40,4 @@ class TaskVisualizer(
         }
         rv.setViewVisibility(R.id.event_entry_color, View.GONE)
     }
-
-    override fun queryEventEntries(): List<WidgetEntry> = taskProvider.queryEvents().map { Companion.fromEvent(settings, it) }
 }

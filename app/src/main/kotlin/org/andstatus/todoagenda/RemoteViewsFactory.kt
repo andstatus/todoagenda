@@ -23,6 +23,7 @@ import org.andstatus.todoagenda.prefs.OrderedEventSource
 import org.andstatus.todoagenda.prefs.colors.BackgroundColorPref
 import org.andstatus.todoagenda.prefs.colors.Shading
 import org.andstatus.todoagenda.prefs.colors.TextColorPref
+import org.andstatus.todoagenda.provider.EventProvider
 import org.andstatus.todoagenda.util.InstanceId
 import org.andstatus.todoagenda.util.MyClock
 import org.andstatus.todoagenda.util.RemoteViewsUtil
@@ -99,39 +100,40 @@ class RemoteViewsFactory(val context: Context, private val widgetId: Int) {
 
     fun reload() {
         val settings = this.settings
+        val providers = settings.typesOfActiveEventProviders.mapNotNull { it.getEventProvider(settings.context, widgetId) }
+        val events = queryEventEntries(settings, providers)
+        val layout = settings.eventEntryLayout.applier(settings, events)
         val visualizers = buildList {
-            add(DayHeaderVisualizer(settings.context, widgetId))
-            for (type in settings.typesOfActiveEventProviders) {
-                add(type.getVisualizer(settings.context, widgetId))
-            }
-            add(CurrentTimeVisualizer(context, widgetId))
-            add(LastEntryVisualizer(context, widgetId))
+            add(DayHeaderVisualizer(settings))
+            providers.mapTo(this) { it.getVisualizer(layout) }
+            add(CurrentTimeVisualizer(settings))
+            add(LastEntryVisualizer(settings))
         }
-        val entries = queryWidgetEntries(settings, visualizers)
+        val entries = addWidgetRows(settings, events)
         snapshot.set(Snapshot(entries, visualizers))
         InstanceState.listReloaded(widgetId)
         logEvent("reload, visualizers:" + visualizers.size + ", entries:" + entries.size)
     }
 
-    private fun queryWidgetEntries(
+    private fun queryEventEntries(
         settings: InstanceSettings,
-        visualizers: List<WidgetEntryVisualizer>,
+        providers: List<EventProvider>
     ): List<WidgetEntry> {
         val eventEntries: MutableList<WidgetEntry> = ArrayList()
-        for (visualizer in visualizers) {
-            visualizer.queryEventEntries().let {
+        for (provider in providers) {
+            provider.queryEventEntries().let {
                 eventEntries.addAll(it)
                 if (settings.logEvents) {
-                    Log.i("visualizer_query", "$visualizer")
+                    Log.i("provider_query", "$provider")
                     it.forEachIndexed { index, entry ->
-                        Log.i("visualizer_query", "${index + 1}. $entry")
+                        Log.i("provider_query", "${index + 1}. $entry")
                     }
                 }
             }
         }
         if (settings.logEvents) {
             eventEntries.forEachIndexed { index, entry ->
-                Log.i("queryWidgetEntries", "${index + 1}. $entry")
+                Log.i("queryEventEntries", "${index + 1}. $entry")
             }
         }
         eventEntries.sort()
@@ -150,11 +152,18 @@ class RemoteViewsFactory(val context: Context, private val widgetId: Int) {
                 break
             }
         }
+        return limited
+    }
+
+    private fun addWidgetRows(
+        settings: InstanceSettings,
+        events: List<WidgetEntry>
+    ): List<WidgetEntry> {
         val withCurrentTime =
-            if (settings.showCurrentTimeLine && limited.isNotEmpty()) {
-                (limited + CurrentTimeEntry(settings)).sorted()
+            if (settings.showCurrentTimeLine && events.isNotEmpty()) {
+                (events + CurrentTimeEntry(settings)).sorted()
             } else {
-                limited
+                events
             }
         val withDayHeaders =
             if (settings.showDayHeaders) addDayHeaders(withCurrentTime) else withCurrentTime
