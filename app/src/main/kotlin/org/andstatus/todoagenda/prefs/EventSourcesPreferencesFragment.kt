@@ -62,7 +62,7 @@ class EventSourcesPreferencesFragment : MyPreferenceFragment() {
         source: EventSource,
         isChecked: Boolean,
     ) {
-        val checkboxPref = CheckBoxPreference(requireActivity())
+        val checkboxPref = MultilineCheckBoxPreference(requireActivity())
         checkboxPref.title = source.preferenceTitle(requireContext())
         checkboxPref.summary = source.summary
         checkboxPref.icon = getDrawable(source.providerType.isCalendar, source.color)

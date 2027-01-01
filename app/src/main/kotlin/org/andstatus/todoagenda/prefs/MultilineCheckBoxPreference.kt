@@ -20,9 +20,7 @@ class MultilineCheckBoxPreference : CheckBoxPreference {
 
     override fun onBindViewHolder(viewHolder: PreferenceViewHolder) {
         super.onBindViewHolder(viewHolder)
-        val textView = viewHolder.findViewById(android.R.id.title) as? TextView
-        if (textView != null) {
-            textView.isSingleLine = false
-        }
+        (viewHolder.findViewById(android.R.id.title) as? TextView)?.isSingleLine = false
+        (viewHolder.findViewById(android.R.id.summary) as? TextView)?.isSingleLine = false
     }
 }
