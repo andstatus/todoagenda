@@ -318,6 +318,9 @@
     <string name="backup_settings_desc">То же самое, что \"Поделиться событиями и настройками для отладки\", только без событий</string>
     <string name="restore_settings_title">Восстановить настройки из резервной копии</string>
     <string name="restore_settings_desc">Настройки каждого виджета ToDo Agenda должны быть восстановлены отдельно</string>
-    <string name="large_test_calendar">Большой тестовый календарь</string>
-    <string name="large_test_calendar_summary">Сгенерированные тестовые события</string>
+    <string name="test_calendar">Тестовый календарь</string>
+    <string name="test_calendar_summary">Сгенерированные тестовые события календаря</string>
+    <string name="test_task_list">Тестовый список задач</string>
+    <string name="test_task_list_summary">Сгенерированные тестовые задачи</string>
+    <string name="event_debug_details">Данные события для отладки</string>
 </resources>

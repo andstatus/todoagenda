@@ -8,7 +8,7 @@ import org.joda.time.Minutes
 import kotlin.random.Random
 
 /** A reproducible nine-month calendar on either side of the given UTC date. */
-internal class LargeTestCalendar private constructor(private val date: LocalDate) {
+internal class FakeCalendar private constructor(private val date: LocalDate) {
     val today: DateTime = date.toDateTimeAtStartOfDay(DateTimeZone.UTC)
     val snapshot: DateTime = today.plusHours(12)
     private val pastDays = Days.daysBetween(today.minusMonths(MONTHS_ON_EACH_SIDE), today).days
@@ -27,6 +27,41 @@ internal class LargeTestCalendar private constructor(private val date: LocalDate
         val hasReminder: Boolean,
         val recurrenceRule: String?,
     )
+
+    // The five occurrences from filter_tasks_308_no_filters, relative to the same local day as FakeTasks.
+    fun eventsFor(now: DateTime): List<Event> {
+        // Place recorded IDs after the generated events and their two recurring series.
+        val idOffset = 2L * EVENTS_ON_EACH_SIDE + 2
+        fun timed(id: Long, title: String, hour: Int, minute: Int, duration: Int): Event {
+            val start = now.withTime(hour, minute, 0, 0)
+            return Event(
+                idOffset + id, title, start, start.plusMinutes(duration), false, -6644481,
+                description = null, location = "", hasReminder = true, recurrenceRule = null,
+            )
+        }
+
+        // CalendarContract stores all-day dates at midnight UTC.
+        val allDay = now.toLocalDate().plusDays(2).toDateTimeAtStartOfDay(DateTimeZone.UTC)
+        val recorded = listOf(
+            timed(578, "a Today's event at midnight", 0, 0, 60),
+            timed(577, "Today's event at 4AM", 4, 0, 5),
+            timed(575, "Today's event at 8:05", 8, 5, 15),
+            timed(576, "Today's event later at 9:05PM", 21, 5, 60),
+            Event(
+                id = idOffset + 525,
+                title = "Test event that is a recurring all day event and has a reminder",
+                start = allDay,
+                end = allDay.plusDays(1),
+                isAllDay = true,
+                color = -8722497,
+                description = null,
+                location = "Secret cafe, Rhodyho, 4220 Bardejov, Slovakia",
+                hasReminder = true,
+                recurrenceRule = "FREQ=MONTHLY;WKST=SU",
+            ),
+        )
+        return (events + recorded).sortedBy(Event::start)
+    }
 
     private fun generateEvents(): List<Event> {
         val yesterdayTimes = listOf(6 * 60 + 30, 9 * 60 + 45, 13 * 60 + 20, 17 * 60 + 10, 21 * 60 + 40)
@@ -166,12 +201,12 @@ internal class LargeTestCalendar private constructor(private val date: LocalDate
     }
 
     companion object {
-        private var cached: LargeTestCalendar? = null
+        private var cached: FakeCalendar? = null
 
         @Synchronized
-        fun current(): LargeTestCalendar {
+        fun current(): FakeCalendar {
             val date = LocalDate.now(DateTimeZone.UTC)
-            return cached?.takeIf { it.date == date } ?: LargeTestCalendar(date).also { cached = it }
+            return cached?.takeIf { it.date == date } ?: FakeCalendar(date).also { cached = it }
         }
 
         private const val MONTHS_ON_EACH_SIDE = 9

@@ -74,9 +74,13 @@ enum class EventProviderType(
     DAY_HEADER(6, true, "", ""),
     LAST_ENTRY(7, true, "", ""),
     CURRENT_TIME(8, true, "", ""),
-    LARGE_TEST_CALENDAR(9, true, "", "") {
+    FAKE_CALENDAR(9, true, "", "") {
         override fun getEventProvider(context: Context, widgetId: Int): EventProvider =
             CalendarEventProvider(this, context, widgetId)
+    },
+    FAKE_TASKS(10, false, "", "") {
+        override fun getEventProvider(context: Context, widgetId: Int): EventProvider =
+            AstridCloneTasksProvider.newTasksProvider(this, context, widgetId)
     },
     ;
 
@@ -119,7 +123,7 @@ enum class EventProviderType(
             if (initialized && !reInitialize) return
             forget()
             for (type in entries) {
-                if (type == LARGE_TEST_CALENDAR) continue
+                if (type == FAKE_CALENDAR || type == FAKE_TASKS) continue
 
                 val provider = type.getEventProvider(context, 0)
                 provider

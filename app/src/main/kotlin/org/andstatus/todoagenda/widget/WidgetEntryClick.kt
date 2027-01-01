@@ -9,23 +9,38 @@ import kotlinx.serialization.json.put
 import org.andstatus.todoagenda.RemoteViewsFactory
 import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.util.getString
+import org.andstatus.todoagenda.util.optInt
+import org.andstatus.todoagenda.util.optString
 
 /** The part of a rendered widget entry needed to handle its click. */
 internal sealed interface WidgetEntryClick {
+    sealed interface Event : WidgetEntryClick {
+        val providerType: EventProviderType
+        val sourceId: Int
+        val eventId: Long
+    }
+
     data class CalendarOccurrence(
-        val eventId: Long,
+        override val eventId: Long,
         val startMillis: Long,
         val endMillis: Long,
-    ) : WidgetEntryClick
+        override val providerType: EventProviderType,
+        override val sourceId: Int,
+    ) : Event
 
     data class Task(
-        val providerType: EventProviderType,
-        val eventId: Long,
-    ) : WidgetEntryClick
+        override val providerType: EventProviderType,
+        override val eventId: Long,
+        override val sourceId: Int,
+    ) : Event
 
     data class CalendarDay(val timeMillis: Long) : WidgetEntryClick
 
     fun toJson(): JsonObject = buildJsonObject {
+        if (this@WidgetEntryClick is Event) {
+            put(KEY_PROVIDER_TYPE, providerType.name)
+            put(KEY_SOURCE_ID, sourceId)
+        }
         when (val click = this@WidgetEntryClick) {
             is CalendarOccurrence -> {
                 put(KEY_TYPE, CALENDAR_OCCURRENCE)
@@ -36,7 +51,6 @@ internal sealed interface WidgetEntryClick {
 
             is Task -> {
                 put(KEY_TYPE, TASK)
-                put(KEY_PROVIDER_TYPE, click.providerType.name)
                 put(KEY_EVENT_ID, click.eventId)
             }
 
@@ -49,6 +63,7 @@ internal sealed interface WidgetEntryClick {
 
     companion object {
         const val EXTRA = RemoteViewsFactory.PACKAGE + ".extra.WIDGET_ENTRY"
+        private const val KEY_SOURCE_ID = "sourceId"
         private const val KEY_TYPE = "type"
         private const val KEY_EVENT_ID = "eventId"
         private const val KEY_START_MILLIS = "startMillis"
@@ -59,32 +74,36 @@ internal sealed interface WidgetEntryClick {
         private const val TASK = "task"
         private const val CALENDAR_DAY = "calendarDay"
 
-        fun fromJson(json: JsonObject): WidgetEntryClick = when (json.getString(KEY_TYPE)) {
-            CALENDAR_OCCURRENCE -> CalendarOccurrence(
-                json.requireLong(KEY_EVENT_ID),
-                json.requireLong(KEY_START_MILLIS),
-                json.requireLong(KEY_END_MILLIS),
-            )
-
-            TASK -> {
-                val providerName = json.getString(KEY_PROVIDER_TYPE)
-                val providerType = EventProviderType.entries.firstOrNull { it.name == providerName }
-                    ?: throw SerializationException("Unknown task provider")
-                Task(providerType, json.requireLong(KEY_EVENT_ID))
+        fun fromJson(json: JsonObject): WidgetEntryClick {
+            val type = json.getString(KEY_TYPE)
+            if (type == CALENDAR_DAY) return CalendarDay(json.requireLong(KEY_TIME_MILLIS))
+            val provider = EventProviderType.entries.firstOrNull { it.name == json.optString(KEY_PROVIDER_TYPE) }
+                ?: EventProviderType.EMPTY
+            val sourceId = json.optInt(KEY_SOURCE_ID)
+            val eventId = json.requireLong(KEY_EVENT_ID)
+            return when (type) {
+                CALENDAR_OCCURRENCE -> CalendarOccurrence(
+                    eventId, json.requireLong(KEY_START_MILLIS), json.requireLong(KEY_END_MILLIS),
+                    provider, sourceId,
+                )
+                TASK -> Task(provider, eventId, sourceId)
+                else -> throw SerializationException("Unknown widget entry click type")
             }
-
-            CALENDAR_DAY -> CalendarDay(json.requireLong(KEY_TIME_MILLIS))
-            else -> throw SerializationException("Unknown widget entry click type")
         }
 
         private fun JsonObject.requireLong(key: String): Long =
             (this[key] as? JsonPrimitive)?.takeUnless { it.isString }?.longOrNull
                 ?: throw SerializationException("Expected a long for '$key'")
 
-        fun fromEntry(entry: WidgetEntry): WidgetEntryClick = when (entry) {
-            is CalendarEntry -> entry.event.let { CalendarOccurrence(it.eventId, it.startMillis, it.endMillis) }
-            is TaskEntry -> Task(entry.source.source.providerType, entry.event.eventId)
-            else -> CalendarDay(entry.entryDate.millis)
+        fun fromEntry(entry: WidgetEntry): WidgetEntryClick {
+            val source = entry.source.source
+            return when (entry) {
+                is CalendarEntry -> entry.event.let {
+                    CalendarOccurrence(it.eventId, it.startMillis, it.endMillis, source.providerType, source.id)
+                }
+                is TaskEntry -> Task(source.providerType, entry.event.eventId, source.id)
+                else -> CalendarDay(entry.entryDate.millis)
+            }
         }
     }
 }

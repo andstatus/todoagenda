@@ -45,7 +45,10 @@ class WidgetEntryClickTest {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val context = instrumentation.targetContext
         AllSettings.ensureLoadedFromFiles(context)
+        val sources = listOf(EventProviderType.CALENDAR, EventProviderType.SAMSUNG_TASKS, EventProviderType.DMFS_OPEN_TASKS)
+            .map(::eventSource)
         val settings = InstanceSettings(
+            activeEventSourcesIn = sources,
             contextIn = context,
             widgetId = Int.MAX_VALUE - 1,
             lockedTimeZoneIdIn = "America/New_York",
@@ -89,10 +92,17 @@ class WidgetEntryClickTest {
                 return Instrumentation.ActivityResult(Activity.RESULT_CANCELED, null)
             }
         }
+        val previousSources = EventProviderType.availableSources.toList()
+        EventProviderType.availableSources.addAll(sources)
         AllSettings.loadedInstances[settings.widgetId] = settings
         instrumentation.addMonitor(monitor)
         lifecycleMonitor.addLifecycleCallback(lifecycleCallback)
         try {
+            val fakeCalendar = event.copy(eventSource = eventSource(EventProviderType.FAKE_CALENDAR))
+            val debugEntries = listOf(
+                CalendarEntry.fromEvent(settings, fakeCalendar, fakeCalendar.startDate),
+                taskEntry(settings, EventProviderType.FAKE_TASKS, event.eventId),
+            )
             val directClicks = entries.map { RemoteViewsFactory.getActionPendingIntent(settings, ACTION_VIEW_ENTRY, it) }
             val template = RemoteViewsFactory.getActionPendingIntent(settings, ACTION_VIEW_ENTRY)
             val fillIns = entries.map(WidgetEntry::newOnClickFillInIntent)
@@ -107,22 +117,46 @@ class WidgetEntryClickTest {
             } else {
                 null
             }
-            fun assertClick(entry: WidgetEntry, pendingIntent: PendingIntent, fillIn: Intent? = null) {
+            fun assertClick(entry: WidgetEntry, pendingIntent: PendingIntent, fillIn: Intent? = null, debug: Boolean = false) {
                 pendingIntent.send(context, 0, fillIn, null, null, null, options)
                 val target = checkNotNull(outgoing.poll(5, TimeUnit.SECONDS)) { "No click for $entry" }
                 // Wait for the transparent activity to leave the task before sending the next click.
                 checkNotNull(finished.poll(5, TimeUnit.SECONDS)) { "Click activity did not finish" }
-                assertTarget(entry, target)
+                if (debug) {
+                    assertEquals(EventDebugActivity::class.java.name, target.component?.className)
+                    assertEquals(intentToWidgetEntry(entry.newOnClickFillInIntent()), intentToWidgetEntry(target))
+                } else {
+                    assertTarget(entry, target)
+                }
             }
             entries.forEachIndexed { index, entry ->
                 assertClick(entry, directClicks[index])
                 assertClick(entry, template, fillIns[index])
             }
+            debugEntries.forEach { entry ->
+                assertClick(entry, RemoteViewsFactory.getActionPendingIntent(settings, ACTION_VIEW_ENTRY, entry), debug = true)
+                assertClick(entry, template, entry.newOnClickFillInIntent(), debug = true)
+            }
+            // The very same saved clicks must follow changes in availability.
+            EventProviderType.availableSources.clear()
+            assertClick(entries[0], directClicks[0], debug = true)
+            assertClick(entries[2], template, fillIns[2], debug = true)
+            EventProviderType.availableSources.addAll(sources)
+            AllSettings.loadedInstances[settings.widgetId] = settings.copy(
+                activeEventSourcesIn = sources.map {
+                    val type = it.source.providerType
+                    OrderedEventSource(EventSource(type, it.source.id, type.name, null, 0, false), it.order)
+                },
+            )
+            assertClick(entries[1], template, fillIns[1], debug = true)
+            assertClick(entries[3], directClicks[3], debug = true)
         } finally {
             instrumentation.waitForIdleSync()
             lifecycleMonitor.removeLifecycleCallback(lifecycleCallback)
             instrumentation.removeMonitor(monitor)
             AllSettings.loadedInstances.remove(settings.widgetId)
+            EventProviderType.availableSources.clear()
+            EventProviderType.availableSources.addAll(previousSources)
             InstanceState.clear(settings.widgetId)
         }
     }

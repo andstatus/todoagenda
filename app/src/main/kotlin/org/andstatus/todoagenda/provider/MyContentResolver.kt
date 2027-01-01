@@ -113,8 +113,10 @@ class MyContentResolver(val type: EventProviderType, val context: Context, val w
             settings.resultsStorage!!.getResult(type, requestsCounter.incrementAndGet() - 1)
                 .map { it.query(projection) }
                 .orElse(null)
-        } else if (type == EventProviderType.LARGE_TEST_CALENDAR) {
-            LargeTestCalendarSource.query(settings, uri, requireNotNull(projection), selection)
+        } else if (type == EventProviderType.FAKE_CALENDAR) {
+            FakeCalendarSource.query(settings, uri, requireNotNull(projection), selection)
+        } else if (type == EventProviderType.FAKE_TASKS) {
+            FakeTasksSource.query(settings)
         } else {
             context.contentResolver.query(uri, projection, selection, selectionArgs, sortOrder)
         }

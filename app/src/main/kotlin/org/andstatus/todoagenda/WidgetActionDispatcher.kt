@@ -7,6 +7,7 @@ import android.util.Log
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import org.andstatus.todoagenda.prefs.AllSettings
+import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.task.AbstractTaskProvider
 import org.andstatus.todoagenda.util.CalendarIntentUtil
 import org.andstatus.todoagenda.util.PermissionsUtil
@@ -25,6 +26,9 @@ internal fun dispatchWidgetAction(
     val action =
         if (settings == null || intent.action.isNullOrBlank()) {
             RemoteViewsFactory.ACTION_REFRESH
+        } else if (intent.action == RemoteViewsFactory.ACTION_VIEW_ENTRY) {
+            // Saved rows can still be inspected when the provider permission is gone.
+            intent.action
         } else if (PermissionsUtil.mustRequestPermissions(context) ||
             (intent.action == RemoteViewsFactory.ACTION_REFRESH && settings.hasUnavailableSources)
         ) {
@@ -46,7 +50,6 @@ internal fun dispatchWidgetAction(
 
         RemoteViewsFactory.ACTION_VIEW_ENTRY -> {
             viewEntry(context, intent, action, widgetId)
-            updateWidget(context, widgetId)
         }
 
         RemoteViewsFactory.ACTION_GOTO_TODAY -> {
@@ -91,7 +94,14 @@ private fun viewEntry(
     widgetId: Int,
 ) {
     val entry = intentToWidgetEntry(intent) ?: return
-    val activityIntent = when (entry) {
+    val debug = entry is WidgetEntryClick.Event && !hasAvailableSource(context, widgetId, entry)
+    val activityIntent = if (debug) {
+        Intent(context, EventDebugActivity::class.java)
+            .setAction(Intent.ACTION_VIEW)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId)
+            .putExtra(WidgetEntryClick.EXTRA, entry.toJson().toString())
+    } else when (entry) {
         is WidgetEntryClick.CalendarDay -> CalendarIntentUtil.newOpenCalendarAtDayIntent(entry.timeMillis)
         is WidgetEntryClick.CalendarOccurrence ->
             CalendarIntentUtil.newViewEventIntent(entry.eventId, entry.startMillis, entry.endMillis)
@@ -107,9 +117,23 @@ private fun viewEntry(
         widgetId,
         "View entry",
     )
+    // Keep the rendered row available until the debug screen has read it.
+    if (!debug) updateWidget(context, widgetId)
 }
 
-private fun intentToWidgetEntry(intent: Intent): WidgetEntryClick? {
+private fun hasAvailableSource(context: Context, widgetId: Int, click: WidgetEntryClick.Event): Boolean {
+    val type = click.providerType
+    if (type == EventProviderType.FAKE_CALENDAR || type == EventProviderType.FAKE_TASKS ||
+        !PermissionsUtil.isPermissionGranted(context, type.permission)
+    ) return false
+
+    val settings = AllSettings.loadedInstances[widgetId] ?: return false
+    val source = settings.getActiveEventSources(type).firstOrNull { it.source.id == click.sourceId }?.source
+        ?: return false
+    return source.isAvailable && EventProviderType.availableSources.any { it.source == source && it.source.isAvailable }
+}
+
+internal fun intentToWidgetEntry(intent: Intent): WidgetEntryClick? {
     val json = intent.getStringExtra(WidgetEntryClick.EXTRA) ?: return null
     return try {
         WidgetEntryClick.fromJson(Json.decodeFromString(json))

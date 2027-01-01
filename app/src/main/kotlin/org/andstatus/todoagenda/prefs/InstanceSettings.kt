@@ -17,7 +17,8 @@ import org.andstatus.todoagenda.prefs.dateformat.DateFormatType
 import org.andstatus.todoagenda.prefs.dateformat.DateFormatValue
 import org.andstatus.todoagenda.prefs.dateformat.DateFormatter
 import org.andstatus.todoagenda.provider.EventProviderType
-import org.andstatus.todoagenda.provider.LargeTestCalendarSource
+import org.andstatus.todoagenda.provider.FakeCalendarSource
+import org.andstatus.todoagenda.provider.FakeTasksSource
 import org.andstatus.todoagenda.provider.QueryResultsStorage
 import org.andstatus.todoagenda.provider.hasResults
 import org.andstatus.todoagenda.util.DateUtil
@@ -161,9 +162,25 @@ data class InstanceSettings(
             filterModeIn
         }
 
+    // Saved sources are normally resolved against global discovery, which excludes test providers.
+    private val selectedSources = if (isForTestsReplaying && activeEventSourcesIn.isNotEmpty()) {
+        val available = availableEventSources
+        activeEventSourcesIn.map { saved ->
+            val type = saved.source.providerType
+            if (type == EventProviderType.FAKE_TASKS || type == EventProviderType.FAKE_CALENDAR) {
+                val current = available.firstOrNull { it.source == saved.source }
+                if (current == null) saved else OrderedEventSource(current.source, saved.order)
+            } else {
+                saved
+            }
+        }
+    } else {
+        activeEventSourcesIn
+    }
+
     val snapshotActiveEventSources: MutableList<OrderedEventSource> = CopyOnWriteArrayList()
     val activeEventSources: List<OrderedEventSource>
-        get() = activeEventSourcesIn.ifEmpty { availableEventSources } + snapshotActiveEventSources
+        get() = selectedSources.ifEmpty { availableEventSources } + snapshotActiveEventSources
 
     internal val hasUnavailableSources: Boolean
         get() = isLiveMode && activeEventSources.any { !it.source.isAvailable }
@@ -172,7 +189,10 @@ data class InstanceSettings(
         get() {
             val sources = EventProviderType.availableSources
             return if (isForTestsReplaying) {
-                sources + OrderedEventSource(LargeTestCalendarSource.source(context), sources.size + 1)
+                sources + listOf(
+                    OrderedEventSource(FakeCalendarSource.source(context), sources.size + 1),
+                    OrderedEventSource(FakeTasksSource.source(context), sources.size + 2),
+                )
             } else {
                 sources
             }

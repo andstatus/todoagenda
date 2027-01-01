@@ -11,11 +11,11 @@ import org.andstatus.todoagenda.prefs.FilterMode
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.SnapshotMode
 import org.andstatus.todoagenda.provider.EventProviderType
-import org.andstatus.todoagenda.provider.LargeTestCalendar
-import org.andstatus.todoagenda.provider.LargeTestCalendar.Companion.EVENTS_ON_EACH_SIDE
-import org.andstatus.todoagenda.provider.LargeTestCalendar.Companion.EVENTS_WITH_EACH_DETAIL
-import org.andstatus.todoagenda.provider.LargeTestCalendar.Companion.MAX_EVENTS_PER_DAY
-import org.andstatus.todoagenda.provider.LargeTestCalendarSource
+import org.andstatus.todoagenda.provider.FakeCalendar
+import org.andstatus.todoagenda.provider.FakeCalendar.Companion.EVENTS_ON_EACH_SIDE
+import org.andstatus.todoagenda.provider.FakeCalendar.Companion.EVENTS_WITH_EACH_DETAIL
+import org.andstatus.todoagenda.provider.FakeCalendar.Companion.MAX_EVENTS_PER_DAY
+import org.andstatus.todoagenda.provider.FakeCalendarSource
 import org.andstatus.todoagenda.provider.QueryResultsStorage
 import org.andstatus.todoagenda.provider.WidgetData
 import org.andstatus.todoagenda.widget.CalendarEntry
@@ -27,11 +27,11 @@ import org.joda.time.Minutes
 class LongEventListTest : BaseWidgetTest() {
     @Test
     fun filtersNineMonthsOfEventsToSixMonthsOnBothSidesOfToday() {
-        EventProviderType.LARGE_TEST_CALENDAR.hasEventSources() shouldBe false
-        val calendar = LargeTestCalendar.current()
+        EventProviderType.FAKE_CALENDAR.hasEventSources() shouldBe false
+        val calendar = FakeCalendar.current()
         val today = calendar.today
-        (LargeTestCalendar.current() === calendar) shouldBe true
-        val type = EventProviderType.LARGE_TEST_CALENDAR
+        (FakeCalendar.current() === calendar) shouldBe true
+        val type = EventProviderType.FAKE_CALENDAR
         val source = settings.availableEventSources.single { it.source.providerType == type }
         settings.getActiveEventSources(type) shouldBe listOf(source)
 
@@ -72,8 +72,25 @@ class LongEventListTest : BaseWidgetTest() {
         settings.startOfTimeRange shouldBe rangeStart
         settings.endOfTimeRange shouldBe rangeEnd
         factory1.reload()
-        val events = factory1.widgetEntries.filterIsInstance<CalendarEntry>()
+        val allEntries = factory1.widgetEntries.filterIsInstance<CalendarEntry>()
             .filter { it.source == source }
+        val recordedIds = listOf(578L, 577L, 575L, 576L, 525L).map { 2 * EVENTS_ON_EACH_SIDE + 2 + it }
+        val (recorded, events) = allEntries.partition { it.event.eventId in recordedIds }
+        recorded.map { it.event.eventId } shouldBe recordedIds
+        recorded.map { it.title } shouldBe listOf(
+            "a Today's event at midnight",
+            "Today's event at 4AM",
+            "Today's event at 8:05",
+            "Today's event later at 9:05PM",
+            "Test event that is a recurring all day event and has a reminder",
+        )
+        recorded.map { Minutes.minutesBetween(it.event.startDate, it.event.endDate).minutes } shouldBe
+            listOf(60, 5, 15, 60, 1440)
+        recorded.map { it.color } shouldBe listOf(-6644481, -6644481, -6644481, -6644481, -8722497)
+        recorded.all { it.isAlarmActive } shouldBe true
+        recorded.last().allDay shouldBe true
+        recorded.last().isRecurring shouldBe true
+        recorded.last().location shouldBe "Secret cafe, Rhodyho, 4220 Bardejov, Slovakia"
         events.map { it.entryDate } shouldBe expected.map { it.start }
         events.map { it.source.source }.distinct() shouldBe listOf(source.source)
         events.map { it.event.endDate } shouldBe expected.map { it.end }
@@ -125,7 +142,7 @@ class LongEventListTest : BaseWidgetTest() {
         (distantCounts.max() <= MAX_EVENTS_PER_DAY) shouldBe true
         (distantCounts.distinct().size > 1) shouldBe true
 
-        verifySnapshot(events, source.source.id)
+        verifySnapshot(allEntries, source.source.id)
 
         if (provider.usesActualWidget) {
             RemoteViewsFactory.updateWidget(provider.context, provider.widgetId) shouldBe true
@@ -165,14 +182,14 @@ class LongEventListTest : BaseWidgetTest() {
         }
     }
 
-    private fun verifySharedCalendar(calendar: LargeTestCalendar) {
+    private fun verifySharedCalendar(calendar: FakeCalendar) {
         val uri = CalendarContract.Instances.CONTENT_URI.buildUpon()
             .appendPath(calendar.events.first().start.millis.toString())
             .appendPath(calendar.events.last().end.millis.toString())
             .build()
         val projection = arrayOf(CalendarContract.Instances.BEGIN)
         fun queryStarts(widget: InstanceSettings, selection: String? = null): List<Long> =
-            LargeTestCalendarSource.query(widget, uri, projection, selection).use { cursor ->
+            FakeCalendarSource.query(widget, uri, projection, selection).use { cursor ->
                 buildList {
                     while (cursor.moveToNext()) add(cursor.getLong(0))
                 }
@@ -180,12 +197,19 @@ class LongEventListTest : BaseWidgetTest() {
 
         val expected = calendar.events.map { it.start.millis }
         for (zone in listOf("Pacific/Kiritimati", "Pacific/Honolulu")) {
-            queryStarts(settings.copy(lockedTimeZoneIdIn = zone)) shouldBe expected
+            val widget = settings.copy(lockedTimeZoneIdIn = zone)
+            val date = widget.clock.now().toLocalDate()
+            val midnight = date.toDateTimeAtStartOfDay(widget.timeZone)
+            val recorded = listOf(
+                midnight, midnight.plusHours(4), midnight.plusHours(8).plusMinutes(5),
+                midnight.plusHours(21).plusMinutes(5), date.plusDays(2).toDateTimeAtStartOfDay(DateTimeZone.UTC),
+            )
+            queryStarts(widget) shouldBe (expected + recorded.map { it.millis }).sorted()
         }
 
         val defaultColorSelection =
             "${CalendarContract.Instances.DISPLAY_COLOR} = ${CalendarContract.Instances.CALENDAR_COLOR}"
-        val expectedDefaultColors = calendar.events.filter { it.color == LargeTestCalendar.CALENDAR_COLOR }
+        val expectedDefaultColors = calendar.events.filter { it.color == FakeCalendar.CALENDAR_COLOR }
         queryStarts(settings, defaultColorSelection) shouldBe expectedDefaultColors.map { it.start.millis }
     }
 
@@ -197,12 +221,12 @@ class LongEventListTest : BaseWidgetTest() {
         val json = captured.toJson(context, widgetId, withSettings = true)
         val snapshot = WidgetData.fromJson(json).getSettingsForWidget(context, liveSettings, widgetId)
             .copy(snapshotModeIn = SnapshotMode.SNAPSHOT_TIME)
-        snapshot.getActiveEventSources(EventProviderType.LARGE_TEST_CALENDAR).single().source.id shouldBe calendarId
+        snapshot.getActiveEventSources(EventProviderType.FAKE_CALENDAR).single().source.id shouldBe calendarId
         try {
             provider.settings = snapshot
             factory1.reload()
             val replayed = factory1.widgetEntries.filterIsInstance<CalendarEntry>()
-                .filter { it.source.source.providerType == EventProviderType.LARGE_TEST_CALENDAR }
+                .filter { it.source.source.providerType == EventProviderType.FAKE_CALENDAR }
             replayed.map { it.event } shouldBe liveEntries.map { it.event }
             replayed.map { it.title to it.event.color } shouldBe liveEntries.map { it.title to it.event.color }
         } finally {

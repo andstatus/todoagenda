@@ -11,8 +11,8 @@ import org.andstatus.todoagenda.prefs.EventSource
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import kotlin.random.Random
 
-internal object LargeTestCalendarSource {
-    private const val ID_KEY = "largeTestCalendarId"
+internal object FakeCalendarSource {
+    private const val ID_KEY = "testCalendarId"
 
     @Synchronized
     private fun persistentId(context: Context): Int {
@@ -26,11 +26,11 @@ internal object LargeTestCalendarSource {
     }
 
     fun source(context: Context): EventSource = EventSource(
-        EventProviderType.LARGE_TEST_CALENDAR,
+        EventProviderType.FAKE_CALENDAR,
         persistentId(context),
-        context.getString(R.string.large_test_calendar),
-        context.getString(R.string.large_test_calendar_summary),
-        LargeTestCalendar.CALENDAR_COLOR,
+        context.getString(R.string.test_calendar),
+        context.getString(R.string.test_calendar_summary),
+        FakeCalendar.CALENDAR_COLOR,
         true,
     )
 
@@ -41,7 +41,7 @@ internal object LargeTestCalendarSource {
         selection: String? = null,
     ): MatrixCursor {
         val cursor = MatrixCursor(projection)
-        val calendarId = settings.getActiveEventSources(EventProviderType.LARGE_TEST_CALENDAR)
+        val calendarId = settings.getActiveEventSources(EventProviderType.FAKE_CALENDAR)
             .firstOrNull()?.source?.id ?: return cursor
         val segments = uri.pathSegments
         val start = segments.getOrNull(segments.lastIndex - 1)?.toLongOrNull() ?: return cursor
@@ -49,9 +49,9 @@ internal object LargeTestCalendarSource {
         val defaultColorCondition =
             CalendarContract.Instances.DISPLAY_COLOR + EventProvider.EQUALS + CalendarContract.Instances.CALENDAR_COLOR
         val onlyDefaultColor = selection?.contains(defaultColorCondition) == true
-        for (event in LargeTestCalendar.current().events) {
+        for (event in FakeCalendar.current().eventsFor(settings.clock.now())) {
             if (event.end.millis <= start || event.start.millis >= end) continue
-            if (onlyDefaultColor && event.color != LargeTestCalendar.CALENDAR_COLOR) continue
+            if (onlyDefaultColor && event.color != FakeCalendar.CALENDAR_COLOR) continue
             cursor.addRow(
                 projection.map { column ->
                     when (column) {
@@ -62,7 +62,7 @@ internal object LargeTestCalendarSource {
                         CalendarContract.Instances.END -> event.end.millis
                         CalendarContract.Instances.ALL_DAY -> if (event.isAllDay) 1 else 0
                         CalendarContract.Instances.DISPLAY_COLOR -> event.color
-                        CalendarContract.Instances.CALENDAR_COLOR -> LargeTestCalendar.CALENDAR_COLOR
+                        CalendarContract.Instances.CALENDAR_COLOR -> FakeCalendar.CALENDAR_COLOR
                         CalendarContract.Instances.DESCRIPTION -> event.description
                         CalendarContract.Instances.EVENT_LOCATION -> event.location
                         CalendarContract.Instances.HAS_ALARM -> if (event.hasReminder) 1 else 0

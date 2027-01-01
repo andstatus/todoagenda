@@ -12,6 +12,7 @@ import androidx.core.database.getIntOrNull
 import androidx.core.database.getStringOrNull
 import io.vavr.control.Try
 import org.andstatus.todoagenda.BuildConfig
+import org.andstatus.todoagenda.MainActivity
 import org.andstatus.todoagenda.R
 import org.andstatus.todoagenda.prefs.EventSource
 import org.andstatus.todoagenda.prefs.FilterMode
@@ -19,6 +20,7 @@ import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.task.AbstractTaskProvider
 import org.andstatus.todoagenda.task.Priority.Companion.priority
 import org.andstatus.todoagenda.task.TaskEvent
+import org.andstatus.todoagenda.task.TaskStatus
 import org.andstatus.todoagenda.util.IntentUtil
 import java.util.function.Function
 
@@ -98,6 +100,11 @@ class AstridCloneTasksProvider private constructor(
             priority = astridPriority(importance),
             isAllDay = taskSource.isAllDay(dueMillisRaw),
             color = getAsOpaque(listColor ?: context.getColor(priorityToColor(importance))),
+            status = when {
+                cursor.getColumnIndex(TASKS_COLUMN_COMPLETED) < 0 -> TaskStatus.UNKNOWN
+                getPositiveLongOrNull(cursor, TASKS_COLUMN_COMPLETED) != null -> TaskStatus.COMPLETED
+                else -> TaskStatus.NEEDS_ACTION
+            },
         )
     }
 
@@ -143,12 +150,13 @@ class AstridCloneTasksProvider private constructor(
     }
 
     override fun newViewEventIntent(eventId: Long): Intent {
+        if (type == EventProviderType.FAKE_TASKS) return MainActivity.intentToConfigure(context, widgetId)
         return IntentUtil.newViewIntent()
             .setData(ContentUris.withAppendedId(TASKS_URI, eventId))
     }
 
     override val addEventIntent: Intent
-        get() = ADD_TASK_INTENT
+        get() = if (type == EventProviderType.FAKE_TASKS) MainActivity.intentToConfigure(context, widgetId) else ADD_TASK_INTENT
 
     companion object {
         const val AUTHORITY = BuildConfig.ORG_TASKS_AUTHORITY
@@ -160,12 +168,12 @@ class AstridCloneTasksProvider private constructor(
         private val TODOAGENDA_URI: Uri = Uri.parse("$CONTENT_URI_STRING/todoagenda")
         private val ADD_TASK_INTENT = IntentUtil.newViewIntent()
             .setData(ContentUris.withAppendedId(TASKS_URI, 0))
-        private const val TASKS_COLUMN_ID = "_id"
-        private const val TASKS_COLUMN_TITLE = "title"
-        private const val TASKS_COLUMN_DUE_DATE = "dueDate"
-        private const val TASKS_COLUMN_START_DATE = "hideUntil"
-        private const val TASKS_COLUMN_IMPORTANCE = "importance"
-        private const val TASKS_COLUMN_COMPLETED = "completed"
+        internal const val TASKS_COLUMN_ID = "_id"
+        internal const val TASKS_COLUMN_TITLE = "title"
+        internal const val TASKS_COLUMN_DUE_DATE = "dueDate"
+        internal const val TASKS_COLUMN_START_DATE = "hideUntil"
+        internal const val TASKS_COLUMN_IMPORTANCE = "importance"
+        internal const val TASKS_COLUMN_COMPLETED = "completed"
 
         fun newTasksProvider(type: EventProviderType, context: Context, widgetId: Int): AstridCloneTasksProvider {
             return AstridCloneTasksProvider(type, context, widgetId, AstridCloneTaskSource.ASTRID_TASKS)
