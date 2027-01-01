@@ -4,6 +4,7 @@ import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
 import org.andstatus.todoagenda.prefs.FilterMode
 import org.andstatus.todoagenda.prefs.TasksWithoutDates
+import org.andstatus.todoagenda.widget.TaskEntry
 import org.andstatus.todoagenda.widget.WidgetEntry
 import org.andstatus.todoagenda.widget.WidgetEntryPosition
 
@@ -11,6 +12,22 @@ import org.andstatus.todoagenda.widget.WidgetEntryPosition
  * @author yvolk@yurivolkov.com
  */
 class RealTasksTest : BaseWidgetTest() {
+    @Test
+    fun taskListColorOverridesPriority() {
+        provider.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.all_day_tasks)
+        playResults("taskListColorOverridesPriority")
+        val task = factory.widgetEntries.filterIsInstance<TaskEntry>().first { it.title == "Task at noon" }
+        task.event.color shouldBe 0xFF607D8B.toInt()
+    }
+
+    @Test
+    fun unsetListColorKeepsPriorityColor() {
+        provider.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.multi_day_ongoing)
+        playResults("unsetListColorKeepsPriorityColor")
+        val task = factory.widgetEntries.filterIsInstance<TaskEntry>().first { it.title == "My first task for Sunday morning" }
+        task.event.color shouldBe provider.context.getColor(R.color.tasks_priority_low)
+    }
+
     @Test
     fun testTasksWithoutStartAndDueDates() {
         val method = "testTasksWithoutStartAndDueDates"

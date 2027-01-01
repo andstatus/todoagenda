@@ -7,6 +7,7 @@ import kotlinx.serialization.json.JsonObject
 import org.andstatus.todoagenda.AppWidgetProvider
 import org.andstatus.todoagenda.EnvironmentChangedReceiver
 import org.andstatus.todoagenda.R
+import org.andstatus.todoagenda.TasksChangedJobService
 import org.andstatus.todoagenda.prefs.MyLocale.setLocale
 import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.provider.WidgetData
@@ -121,6 +122,7 @@ object AllSettings {
         ensureLoadedFromFiles(context)
         synchronized(instances) {
             instances.remove(widgetId)
+            TasksChangedJobService.sync(context, instances.values)
             SettingsStorage.delete(context, getStorageKey(widgetId))
             if (ApplicationPreferences.getWidgetId(context) == widgetId) {
                 ApplicationPreferences.setWidgetId(context, 0)

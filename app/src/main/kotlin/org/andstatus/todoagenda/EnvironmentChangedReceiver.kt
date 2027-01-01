@@ -58,6 +58,7 @@ class EnvironmentChangedReceiver : BroadcastReceiver() {
                 oldReceiver?.unRegister(context)
                 scheduleStartOfDayAlarms(context, instances)
                 schedulePeriodicAlarms(context, instances)
+                TasksChangedJobService.sync(context, instances.values)
                 Log.i(TAG, "Receivers are registered")
             }
         }

@@ -61,6 +61,11 @@
             android:finishOnTaskLaunch="true"
             android:theme="@style/AppTheme" />
 
+        <service
+            android:name=".TasksChangedJobService"
+            android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
         <receiver
             android:name="org.andstatus.todoagenda.AppWidgetProvider"
             android:exported="true"

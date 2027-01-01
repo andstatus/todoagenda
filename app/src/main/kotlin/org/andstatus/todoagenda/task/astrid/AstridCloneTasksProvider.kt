@@ -81,6 +81,10 @@ class AstridCloneTasksProvider private constructor(
     private fun newTask(cursor: Cursor): TaskEvent {
         val dueMillisRaw = getPositiveLongOrNull(cursor, TASKS_COLUMN_DUE_DATE)
         val importance = cursor.getIntOrNull(cursor.getColumnIndex(TASKS_COLUMN_IMPORTANCE))
+        val listColor = cursor.getColumnIndex(taskSource.listColumnListColor)
+            .takeIf { it >= 0 }
+            ?.let { cursor.getIntOrNull(it) }
+            ?.takeIf { it != 0 }
         return TaskEvent.fromMillis(
             eventSource = settings.getActiveEventSource(
                 type,
@@ -93,7 +97,7 @@ class AstridCloneTasksProvider private constructor(
             dueMillis = taskSource.toDueMillis(dueMillisRaw, settings.timeZone),
             priority = astridPriority(importance),
             isAllDay = taskSource.isAllDay(dueMillisRaw),
-            color = getAsOpaque(context.getColor(priorityToColor(importance))),
+            color = getAsOpaque(listColor ?: context.getColor(priorityToColor(importance))),
         )
     }
 

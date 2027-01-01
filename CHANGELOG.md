@@ -7,6 +7,9 @@
 * Tasks in the same time slot now appear in priority order, with unprioritized tasks last.
   [#50](https://github.com/andstatus/todoagenda/issues/50)
   [#202](https://github.com/andstatus/todoagenda/issues/202)
+* Widgets now refresh automatically when Tasks.org reports changes.
+* Tasks.org checkmarks now use the task list color. If no list color is set, they keep the priority color.
+  [#156](https://github.com/andstatus/todoagenda/issues/156)
 * Fixed a bug that left deleted calendar events visible in the widget.
   [#186](https://github.com/andstatus/todoagenda/issues/186)
 * Fixed time zone handling when traveling. The widget now follows the device’s time zone
