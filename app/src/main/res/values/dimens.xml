@@ -31,4 +31,12 @@
     <dimen name="activity_horizontal_margin">16dp</dimen>
     <dimen name="activity_vertical_margin">16dp</dimen>
 
+    <!-- Clean event entry layout -->
+    <dimen name="clean_color_bar_width">6dp</dimen>
+    <dimen name="clean_color_bar_gap">10dp</dimen>
+    <dimen name="clean_pin_size">12dp</dimen>
+    <dimen name="clean_pin_top">3dp</dimen>
+    <dimen name="clean_title">18dp</dimen>
+    <dimen name="clean_time">14dp</dimen>
+    <dimen name="clean_location">13dp</dimen>
 </resources>

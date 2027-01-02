@@ -29,6 +29,7 @@ enum class WidgetLayout(
         R.layout.event_entry_one_line_shadow_dark,
         R.layout.event_entry_one_line_shadow_light,
     ),
+    EVENT_ENTRY_CLEAN(R.layout.event_entry_clean),
     ENTRY_LAST(R.layout.entry_last, R.layout.entry_last_shadow_dark, R.layout.entry_last_shadow_light),
 
     ;

@@ -37,10 +37,12 @@
     <string-array name="pref_event_entry_layout_entries">
         <item>@string/default_multiline_layout</item>
         <item>@string/single_line_layout</item>
+        <item>@string/clean_layout</item>
     </string-array>
     <string-array name="pref_event_entry_layout_values" tools:ignore="MissingTranslation">
         <item>DEFAULT</item>
         <item>ONE_LINE</item>
+        <item>CLEAN</item>
     </string-array>
 
     <string-array name="pref_last_entry_entries">

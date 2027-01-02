@@ -28,6 +28,12 @@ enum class EventEntryLayout(
         supportsAutoSizeColumns = true,
         applier = ::OneLineLayoutApplier,
     ),
+    CLEAN(
+        widgetLayout = WidgetLayout.EVENT_ENTRY_CLEAN,
+        value = "CLEAN",
+        summaryResId = R.string.clean_layout,
+        applier = ::CleanLayoutApplier,
+    ),
     ;
 
     companion object {
