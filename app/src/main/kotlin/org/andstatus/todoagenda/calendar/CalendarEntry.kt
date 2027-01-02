@@ -1,14 +1,14 @@
-package org.andstatus.todoagenda.widget
+package org.andstatus.todoagenda.calendar
 
 import android.content.Context
 import android.text.TextUtils
 import org.andstatus.todoagenda.R
-import org.andstatus.todoagenda.calendar.CalendarEvent
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.OrderedEventSource
 import org.andstatus.todoagenda.util.DateUtil
 import org.andstatus.todoagenda.util.MyClock
 import org.andstatus.todoagenda.util.StringUtil
+import org.andstatus.todoagenda.widget.WidgetEntry
 import org.joda.time.DateTime
 
 class CalendarEntry private constructor(

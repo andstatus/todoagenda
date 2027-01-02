@@ -2,7 +2,8 @@ package org.andstatus.todoagenda
 
 import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
-import org.andstatus.todoagenda.prefs.TestLocale
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.TestLocale
 import org.andstatus.todoagenda.widget.DayHeader
 
 /**
@@ -12,7 +13,7 @@ class DayHeadersShiftTest : BaseWidgetTest() {
     @Test
     fun testDayHeadersShift() {
         val method = "testDayHeadersShift"
-        provider.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.day_headers_shift)
+        testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.day_headers_shift)
         playResults(method)
         val dayHeader0 = factory.widgetEntries[0] as DayHeader
         withClue("First day header should be Jan 8 ${factory.widgetEntries}") {

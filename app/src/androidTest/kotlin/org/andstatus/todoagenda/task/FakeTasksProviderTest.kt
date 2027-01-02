@@ -2,21 +2,21 @@ package org.andstatus.todoagenda.task
 
 import android.graphics.Color
 import io.kotest.matchers.shouldBe
-import org.andstatus.todoagenda.BaseWidgetTest
 import org.andstatus.todoagenda.R
 import org.andstatus.todoagenda.prefs.FilterMode
 import org.andstatus.todoagenda.prefs.SnapshotMode
 import org.andstatus.todoagenda.prefs.TaskScheduling
 import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.task.astrid.AstridCloneTasksProvider
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 
 class FakeTasksProviderTest : BaseWidgetTest() {
     private val type = EventProviderType.FAKE_TASKS
 
     @Test
     fun matchesOriginalRecordingBeforeAstridEncoding() {
-        provider.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.filter_tasks_308_no_filters)
-        provider.settings = settings.copy(filterModeIn = FilterMode.NO_FILTERING, snapshotModeIn = SnapshotMode.SNAPSHOT_TIME)
+        testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.filter_tasks_308_no_filters)
+        testRig.settings = settings.copy(filterModeIn = FilterMode.NO_FILTERING, snapshotModeIn = SnapshotMode.SNAPSHOT_TIME)
         val original = EventProviderType.DMFS_OPEN_TASKS.getEventProvider(settings)
         val taskProvider = original as AbstractTaskProvider
         val recorded = taskProvider.queryEvents()
@@ -54,7 +54,7 @@ class FakeTasksProviderTest : BaseWidgetTest() {
             actual.eventSource shouldBe source
             actual.title shouldBe task.title
             actual.priority shouldBe task.priority
-            actual.color shouldBe provider.context.getColor(colors.getValue(task.priority.value))
+            actual.color shouldBe testRig.context.getColor(colors.getValue(task.priority.value))
             actual.status shouldBe if (task.completed) TaskStatus.COMPLETED else TaskStatus.NEEDS_ACTION
             actual.isAllDay shouldBe false
             actual.startDate shouldBe task.start?.plusSeconds(1)

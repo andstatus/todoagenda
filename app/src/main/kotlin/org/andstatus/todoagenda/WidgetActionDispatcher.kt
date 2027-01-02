@@ -6,11 +6,11 @@ import android.content.Intent
 import android.util.Log
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import org.andstatus.todoagenda.calendar.CalendarIntentUtil
 import org.andstatus.todoagenda.prefs.AllSettings
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.task.AbstractTaskProvider
-import org.andstatus.todoagenda.util.CalendarIntentUtil
 import org.andstatus.todoagenda.util.PermissionsUtil
 import org.andstatus.todoagenda.widget.WidgetEntryClick
 import org.joda.time.DateTime

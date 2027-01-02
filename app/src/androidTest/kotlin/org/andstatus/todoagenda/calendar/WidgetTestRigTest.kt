@@ -5,12 +5,12 @@ import android.provider.CalendarContract
 import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldNotBeSameInstanceAs
-import org.andstatus.todoagenda.BaseWidgetTest
 import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.provider.MyContentResolver
 import org.andstatus.todoagenda.provider.QueryResult
 import org.andstatus.todoagenda.provider.QueryResultsStorage
 import org.andstatus.todoagenda.provider.QueryRow
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 import org.andstatus.todoagenda.util.PermissionsUtil
 
 /**
@@ -18,7 +18,7 @@ import org.andstatus.todoagenda.util.PermissionsUtil
  *
  * @author yvolk@yurivolkov.com
  */
-class FakeCalendarContentProviderTest : BaseWidgetTest() {
+class WidgetTestRigTest : BaseWidgetTest() {
     private val projection = CalendarEventProvider.projection
     private val sortOrder = CalendarEventProvider.EVENT_SORT_ORDER
     private var eventId: Long = 0
@@ -50,12 +50,12 @@ class FakeCalendarContentProviderTest : BaseWidgetTest() {
         results.addResult(input1)
         val input2 = newResult("SOMETHING=1")
         results.addResult(input2)
-        provider.addResults(results)
-        provider.updateAppSettings(TAG)
-        QueryResultsStorage.setNeedToStoreResults(true, provider.widgetId)
+        testRig.addResults(results)
+        testRig.updateAppSettings(TAG)
+        QueryResultsStorage.setNeedToStoreResults(true, testRig.widgetId)
         val resolver = MyContentResolver(EventProviderType.CALENDAR, settings)
         val result1 = queryList(resolver, input1.uri, input1.selection)
-        val stored1 = QueryResultsStorage.storage!!.getResults(EventProviderType.CALENDAR, provider.widgetId)
+        val stored1 = QueryResultsStorage.storage!!.getResults(EventProviderType.CALENDAR, testRig.widgetId)
         result1 shouldBe input1
         input1 shouldBe result1
         withClue("Results 1 size\n$stored1") {
@@ -63,7 +63,7 @@ class FakeCalendarContentProviderTest : BaseWidgetTest() {
         }
         stored1[0] shouldBe input1
         val result2 = queryList(resolver, input2.uri, input2.selection)
-        val stored2 = QueryResultsStorage.storage!!.getResults(EventProviderType.CALENDAR, provider.widgetId)
+        val stored2 = QueryResultsStorage.storage!!.getResults(EventProviderType.CALENDAR, testRig.widgetId)
         result2 shouldBe input2
         input2 shouldBe result2
         withClue("Results 2 size\n$stored2") {
@@ -118,13 +118,13 @@ class FakeCalendarContentProviderTest : BaseWidgetTest() {
 
     @Test
     fun testJsonToAndFrom() {
-        val inputs1 = provider.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.birthday)
-        val jsonOutput = inputs1.toJson(provider.context, provider.widgetId, true)
-        val inputs2 = QueryResultsStorage.fromJson(provider.widgetId, jsonOutput)
+        val inputs1 = testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.birthday)
+        val jsonOutput = inputs1.toJson(testRig.context, testRig.widgetId, true)
+        val inputs2 = QueryResultsStorage.fromJson(testRig.widgetId, jsonOutput)
         inputs2 shouldBe inputs1
     }
 
     companion object {
-        private val TAG = FakeCalendarContentProviderTest::class.java.simpleName
+        private val TAG = WidgetTestRigTest::class.java.simpleName
     }
 }

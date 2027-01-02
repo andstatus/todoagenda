@@ -1,4 +1,4 @@
-package org.andstatus.todoagenda.widget
+package org.andstatus.todoagenda.calendar
 
 /** The event status  */
 enum class EventStatus(

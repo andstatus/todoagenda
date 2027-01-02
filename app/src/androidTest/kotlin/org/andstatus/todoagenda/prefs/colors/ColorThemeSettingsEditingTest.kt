@@ -16,12 +16,12 @@ import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import io.kotest.runner.junit4.KotestTestRunner
 import org.andstatus.todoagenda.WidgetConfigurationActivity
-import org.andstatus.todoagenda.calendar.FakeCalendarContentProvider
 import org.andstatus.todoagenda.layout.TextShadow
 import org.andstatus.todoagenda.prefs.AllSettings
 import org.andstatus.todoagenda.prefs.ApplicationPreferences
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.InstanceSettings.Companion.PREF_COLOR_SETTINGS_SOURCE
+import org.andstatus.todoagenda.testsupport.WidgetTestRig
 import org.junit.runner.RunWith
 import java.util.concurrent.CopyOnWriteArrayList
 
@@ -36,7 +36,7 @@ class ColorThemeSettingsEditingTest : AnnotationSpec() {
     private val activities = CopyOnWriteArrayList<Activity>()
     private val resumedActivities = CopyOnWriteArrayList<Activity>()
     private lateinit var application: Application
-    private lateinit var provider: FakeCalendarContentProvider
+    private lateinit var testRig: WidgetTestRig
 
     private val lifecycleCallbacks =
         object : Application.ActivityLifecycleCallbacks {
@@ -72,7 +72,7 @@ class ColorThemeSettingsEditingTest : AnnotationSpec() {
     fun setUp() {
         activities.clear()
         resumedActivities.clear()
-        provider = FakeCalendarContentProvider.contentProvider
+        testRig = WidgetTestRig.create()
         application = context.applicationContext as Application
         application.registerActivityLifecycleCallbacks(lifecycleCallbacks)
     }
@@ -84,13 +84,13 @@ class ColorThemeSettingsEditingTest : AnnotationSpec() {
         if (::application.isInitialized) {
             application.unregisterActivityLifecycleCallbacks(lifecycleCallbacks)
         }
-        FakeCalendarContentProvider.tearDown()
+        WidgetTestRig.tearDown()
     }
 
     @Test
     fun switchingColorThemeKeepsSettingsOfBothThemes() {
-        provider.settings =
-            provider.settings.copy(
+        testRig.settings =
+            testRig.settings.copy(
                 colorSettingsSource = ColorSettingsSource.MATERIAL_YOU_TONAL,
                 darkLightTheme = DarkLightTheme.LIGHT,
                 colorThemes =
@@ -162,8 +162,8 @@ class ColorThemeSettingsEditingTest : AnnotationSpec() {
                 TextShadow.LIGHT_SHADOW,
                 TimeUntilBackgroundSource.WHITE,
             )
-        provider.settings =
-            provider.settings.copy(
+        testRig.settings =
+            testRig.settings.copy(
                 colorSettingsSource = ColorSettingsSource.SINGLE_MANUAL,
                 darkLightTheme = DarkLightTheme.LIGHT,
                 colorThemes = ColorThemes() + manualLightTheme + tonalLightTheme,
@@ -246,8 +246,8 @@ class ColorThemeSettingsEditingTest : AnnotationSpec() {
 
     @Test
     fun manualColorThemeCanBeSwitchedAndEditedWithoutChangingDeviceDarkTheme() {
-        provider.settings =
-            provider.settings.copy(
+        testRig.settings =
+            testRig.settings.copy(
                 colorSettingsSource = ColorSettingsSource.TWO_MANUAL,
                 darkLightTheme = DarkLightTheme.LIGHT,
                 colorThemes =
@@ -310,7 +310,7 @@ class ColorThemeSettingsEditingTest : AnnotationSpec() {
     private fun launchSettings(): ActivityScenario<WidgetConfigurationActivity> {
         val intent =
             WidgetConfigurationActivity
-                .intentToStartMe(context, provider.widgetId)
+                .intentToStartMe(context, testRig.widgetId)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 .putExtra(
                     WidgetConfigurationActivity.EXTRA_GOTO_PREFERENCES_SECTION,
@@ -380,7 +380,7 @@ class ColorThemeSettingsEditingTest : AnnotationSpec() {
         instrumentation.waitForIdleSync()
     }
 
-    private fun savedSettings(): InstanceSettings = AllSettings.instanceFromId(context, provider.widgetId)
+    private fun savedSettings(): InstanceSettings = AllSettings.instanceFromId(context, testRig.widgetId)
 
     private fun savedTheme(
         colorSettingsSource: ColorSettingsSource,

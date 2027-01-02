@@ -1,4 +1,4 @@
-package org.andstatus.todoagenda.prefs
+package org.andstatus.todoagenda.tools
 
 import android.content.Context
 import android.content.res.Configuration

@@ -3,11 +3,11 @@ package org.andstatus.todoagenda.layout
 import android.view.View
 import android.widget.RemoteViews
 import org.andstatus.todoagenda.R
+import org.andstatus.todoagenda.calendar.CalendarEntry
+import org.andstatus.todoagenda.calendar.EventStatus
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.colors.TextColorPref
 import org.andstatus.todoagenda.util.RemoteViewsUtil
-import org.andstatus.todoagenda.widget.CalendarEntry
-import org.andstatus.todoagenda.widget.EventStatus
 import org.andstatus.todoagenda.widget.WidgetEntry
 
 /**

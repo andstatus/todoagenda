@@ -1,4 +1,4 @@
-package org.andstatus.todoagenda
+package org.andstatus.todoagenda.widget
 
 import android.app.Activity
 import android.app.ActivityOptions
@@ -13,24 +13,23 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.runner.lifecycle.ActivityLifecycleCallback
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
 import androidx.test.runner.lifecycle.Stage
+import org.andstatus.todoagenda.EventDebugActivity
+import org.andstatus.todoagenda.InstanceState
+import org.andstatus.todoagenda.RemoteViewsFactory
 import org.andstatus.todoagenda.RemoteViewsFactory.Companion.ACTION_VIEW_ENTRY
+import org.andstatus.todoagenda.WidgetClickActivity
+import org.andstatus.todoagenda.calendar.CalendarEntry
 import org.andstatus.todoagenda.calendar.CalendarEvent
+import org.andstatus.todoagenda.intentToWidgetEntry
 import org.andstatus.todoagenda.prefs.AllSettings
 import org.andstatus.todoagenda.prefs.EventSource
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.LastEntryAppearance
 import org.andstatus.todoagenda.prefs.OrderedEventSource
 import org.andstatus.todoagenda.provider.EventProviderType
+import org.andstatus.todoagenda.task.TaskEntry
 import org.andstatus.todoagenda.task.TaskEvent
 import org.andstatus.todoagenda.task.samsung.SamsungTasksContract
-import org.andstatus.todoagenda.widget.CalendarEntry
-import org.andstatus.todoagenda.widget.CurrentTimeEntry
-import org.andstatus.todoagenda.widget.DayHeader
-import org.andstatus.todoagenda.widget.LastEntry
-import org.andstatus.todoagenda.widget.LastEntryType
-import org.andstatus.todoagenda.widget.TaskEntry
-import org.andstatus.todoagenda.widget.WidgetEntry
-import org.andstatus.todoagenda.widget.WidgetEntryPosition
 import org.joda.time.DateTime
 import org.joda.time.DateTimeZone
 import org.junit.Assert.assertEquals

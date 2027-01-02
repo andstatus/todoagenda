@@ -1,12 +1,12 @@
-package org.andstatus.todoagenda.widget
+package org.andstatus.todoagenda.task
 
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.OrderedEventSource
 import org.andstatus.todoagenda.prefs.TaskScheduling
-import org.andstatus.todoagenda.task.Priority
-import org.andstatus.todoagenda.task.TaskEvent
 import org.andstatus.todoagenda.util.DateUtil
 import org.andstatus.todoagenda.util.MyClock
+import org.andstatus.todoagenda.widget.WidgetEntry
+import org.andstatus.todoagenda.widget.WidgetEntryPosition
 import org.joda.time.DateTime
 
 class TaskEntry private constructor(

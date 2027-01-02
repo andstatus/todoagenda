@@ -5,7 +5,6 @@ import android.util.Log
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.OrderedEventSource
 import org.andstatus.todoagenda.util.StringUtil
-import org.andstatus.todoagenda.widget.EventStatus
 import org.andstatus.todoagenda.widget.WidgetEvent
 import org.joda.time.DateTime
 import org.joda.time.DateTimeZone

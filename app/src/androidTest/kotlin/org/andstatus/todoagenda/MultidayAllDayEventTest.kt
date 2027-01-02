@@ -3,8 +3,9 @@ package org.andstatus.todoagenda
 import io.kotest.assertions.fail
 import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
+import org.andstatus.todoagenda.calendar.CalendarEntry
 import org.andstatus.todoagenda.test.R
-import org.andstatus.todoagenda.widget.CalendarEntry
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 import org.andstatus.todoagenda.widget.DayHeader
 import org.andstatus.todoagenda.widget.LastEntry
 import org.andstatus.todoagenda.widget.LastEntryType
@@ -16,11 +17,11 @@ class MultidayAllDayEventTest : BaseWidgetTest() {
     @Test
     fun testInsidePeriod() {
         val method = "testInsidePeriod"
-        provider.loadResultsAndSettings(R.raw.multi_day)
+        testRig.loadResultsAndSettings(R.raw.multi_day)
         val dateRange = 30
-        provider.settings = settings.copy(eventRange = dateRange)
+        testRig.settings = settings.copy(eventRange = dateRange)
         playResults(method)
-        val today = provider.executedAt.withTimeAtStartOfDay()
+        val today = testRig.executedAt.withTimeAtStartOfDay()
         val endOfRangeTime = today.plusDays(dateRange)
         var dayOfEventEntryPrev = 0
         var dayOfHeaderPrev = 0

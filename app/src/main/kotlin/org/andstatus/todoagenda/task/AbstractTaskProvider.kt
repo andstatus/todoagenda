@@ -9,7 +9,6 @@ import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.TaskScheduling
 import org.andstatus.todoagenda.provider.EventProvider
 import org.andstatus.todoagenda.provider.EventProviderType
-import org.andstatus.todoagenda.widget.TaskEntry
 
 abstract class AbstractTaskProvider(
     type: EventProviderType,

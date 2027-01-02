@@ -1,4 +1,4 @@
-package org.andstatus.todoagenda.util
+package org.andstatus.todoagenda.layout
 
 import android.os.Parcel
 import android.text.Spanned
@@ -13,20 +13,20 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import org.andstatus.todoagenda.R
 import org.andstatus.todoagenda.RemoteViewsFactory
+import org.andstatus.todoagenda.calendar.CalendarEntry
 import org.andstatus.todoagenda.calendar.CalendarEvent
-import org.andstatus.todoagenda.calendar.FakeCalendarContentProvider
-import org.andstatus.todoagenda.layout.EventEntryLayout
 import org.andstatus.todoagenda.prefs.AllSettings
 import org.andstatus.todoagenda.prefs.EntrySpacing
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.LastEntryAppearance
 import org.andstatus.todoagenda.prefs.dateformat.DateFormatType
 import org.andstatus.todoagenda.provider.EventProviderType
-import org.andstatus.todoagenda.widget.CalendarEntry
+import org.andstatus.todoagenda.task.TaskEntry
+import org.andstatus.todoagenda.testsupport.WidgetTestRig
+import org.andstatus.todoagenda.util.RemoteViewsUtil
 import org.andstatus.todoagenda.widget.CurrentTimeEntry
 import org.andstatus.todoagenda.widget.DayHeader
 import org.andstatus.todoagenda.widget.LastEntry
-import org.andstatus.todoagenda.widget.TaskEntry
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -201,25 +201,25 @@ class WidgetTypographyTest {
 
     @Test
     fun spacingAppliesToAllRowsAndCompactLayoutControlsListEdges() {
-        val provider = FakeCalendarContentProvider.contentProvider
+        val testRig = WidgetTestRig.create()
         try {
-            provider.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.start_hour_of_day)
-            val factory = RemoteViewsFactory(context, provider.widgetId)
-            val originalSettings = provider.settings
+            testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.start_hour_of_day)
+            val factory = RemoteViewsFactory(context, testRig.widgetId)
+            val originalSettings = testRig.settings
             val cases = listOf(
                 EntrySpacing.COMPACT to false,
                 EntrySpacing.LOOSE to false,
                 EntrySpacing.LOOSE to true,
             )
             for ((spacing, compactLayout) in cases) {
-                provider.settings = originalSettings.copy(
+                testRig.settings = originalSettings.copy(
                     entrySpacing = spacing,
                     isCompactLayout = compactLayout,
                     showDayHeaders = true,
                     showCurrentTimeLine = true,
                     lastEntryAppearance = LastEntryAppearance.WITH_MESSAGE,
                 )
-                provider.updateAppSettings("WidgetTypographyTest")
+                testRig.updateAppSettings("WidgetTypographyTest")
                 factory.reload()
                 val entries = factory.widgetEntries
                 assertTrue(entries.first() is DayHeader)
@@ -235,7 +235,7 @@ class WidgetTypographyTest {
                     assertEquals(entry.javaClass.simpleName, if (position == entries.lastIndex) outside else inside, row.paddingBottom)
                 }
 
-                provider.settings = provider.settings.copy(
+                testRig.settings = testRig.settings.copy(
                     maxNumberOfEventsIn = 1,
                     showDayHeaders = false,
                     showCurrentTimeLine = false,
@@ -248,7 +248,7 @@ class WidgetTypographyTest {
                 assertEquals(outside, onlyRow.paddingBottom)
             }
         } finally {
-            FakeCalendarContentProvider.tearDown()
+            WidgetTestRig.tearDown()
         }
     }
 

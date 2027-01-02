@@ -2,10 +2,11 @@ package org.andstatus.todoagenda
 
 import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
+import org.andstatus.todoagenda.task.TaskEntry
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 import org.andstatus.todoagenda.util.MyClock
 import org.andstatus.todoagenda.widget.LastEntry
 import org.andstatus.todoagenda.widget.LastEntryType
-import org.andstatus.todoagenda.widget.TaskEntry
 import org.andstatus.todoagenda.widget.WidgetEntryPosition
 
 /**
@@ -18,8 +19,8 @@ class PastDueHeaderWithTasksTest : BaseWidgetTest() {
     @Test
     fun testPastDueHeaderWithTasks() {
         val method = "testPastDueHeaderWithTasks"
-        provider.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.past_due_header_with_tasks)
-        provider.settings = settings.copy(showCurrentTimeLine = false)
+        testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.past_due_header_with_tasks)
+        testRig.settings = settings.copy(showCurrentTimeLine = false)
         playResults(method)
         withClue("Past and Due header") {
             factory.widgetEntries[0].entryDate shouldBe MyClock.DATETIME_MIN

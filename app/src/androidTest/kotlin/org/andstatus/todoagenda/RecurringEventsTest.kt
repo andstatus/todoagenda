@@ -2,8 +2,9 @@ package org.andstatus.todoagenda
 
 import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
+import org.andstatus.todoagenda.calendar.CalendarEntry
 import org.andstatus.todoagenda.provider.QueryRow
-import org.andstatus.todoagenda.widget.CalendarEntry
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 import java.util.concurrent.TimeUnit
 
 /**
@@ -22,7 +23,7 @@ class RecurringEventsTest : BaseWidgetTest() {
         withClue("Entries: " + factory.widgetEntries.size) {
             countCalendarEntries() shouldBe 15
         }
-        provider.settings =
+        testRig.settings =
             settings.copy(
                 showOnlyClosestInstanceOfRecurringEvent = true,
             )
@@ -43,13 +44,13 @@ class RecurringEventsTest : BaseWidgetTest() {
     }
 
     fun generateEventInstances() {
-        provider.clear()
+        testRig.clear()
         val date = settings.clock.now().withTimeAtStartOfDay()
         var millis = date.millis + TimeUnit.HOURS.toMillis(10)
         eventId++
         for (ind in 0..14) {
             millis += TimeUnit.DAYS.toMillis(1)
-            provider.addRow(
+            testRig.addRow(
                 QueryRow()
                     .setEventId(eventId)
                     .setTitle("Work each day")

@@ -4,8 +4,9 @@ import io.kotest.assertions.withClue
 import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
+import org.andstatus.todoagenda.calendar.CalendarEntry
 import org.andstatus.todoagenda.calendar.CalendarEvent
-import org.andstatus.todoagenda.widget.CalendarEntry
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 import org.joda.time.DateTime
 
 /**
@@ -23,16 +24,16 @@ class MultidayEventTest : BaseWidgetTest() {
         val event =
             CalendarEvent(
                 settings = settings,
-                context = provider.context,
+                context = testRig.context,
                 isAllDay = false,
-                eventSource = provider.firstActiveEventSource,
+                eventSource = testRig.firstActiveEventSource,
                 eventId = ++eventId,
                 title = "Event that carry over to the next day, show as ending midnight",
                 startDateIn = today.plusHours(19),
                 endDateIn = today.plusDays(1).plusHours(7),
             )
-        provider.setExecutedAt(today.plusHours(10).plusMinutes(33))
-        provider.addRow(event)
+        testRig.setExecutedAt(today.plusHours(10).plusMinutes(33))
+        testRig.addRow(event)
         playResults(TAG)
         var entry1: CalendarEntry? = null
         var entry2: CalendarEntry? = null
@@ -104,9 +105,9 @@ class MultidayEventTest : BaseWidgetTest() {
         val event =
             CalendarEvent(
                 settings = settings,
-                context = provider.context,
+                context = testRig.context,
                 isAllDay = false,
-                eventSource = provider.firstActiveEventSource,
+                eventSource = testRig.firstActiveEventSource,
                 eventId = ++eventId,
                 title = "Leader's weekend",
                 startDateIn = friday.plusHours(19),
@@ -140,9 +141,9 @@ class MultidayEventTest : BaseWidgetTest() {
         event: CalendarEvent,
         currentDateTime: DateTime,
     ): CalendarEntry? {
-        provider.clear()
-        provider.setExecutedAt(currentDateTime)
-        provider.addRow(event)
+        testRig.clear()
+        testRig.setExecutedAt(currentDateTime)
+        testRig.addRow(event)
         playResults(TAG)
         var sundayEntry: CalendarEntry? = null
         for (item in factory.widgetEntries) {

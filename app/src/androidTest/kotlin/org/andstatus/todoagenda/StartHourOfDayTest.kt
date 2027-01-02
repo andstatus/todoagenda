@@ -2,9 +2,10 @@ package org.andstatus.todoagenda
 
 import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
+import org.andstatus.todoagenda.calendar.CalendarEntry
 import org.andstatus.todoagenda.prefs.EndedSomeTimeAgo
 import org.andstatus.todoagenda.provider.QueryResultsStorage
-import org.andstatus.todoagenda.widget.CalendarEntry
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 import org.andstatus.todoagenda.widget.DayHeader
 import org.joda.time.DateTime
 import org.joda.time.DateTimeZone
@@ -16,15 +17,15 @@ class StartHourOfDayTest : BaseWidgetTest() {
     @Test
     fun startHourOfDayTest() {
         val method = "startHourOfDayTest"
-        provider.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.start_hour_of_day)
+        testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.start_hour_of_day)
 
         assertSplitEvent(method, DateTime(2024, 12, 22, 23, 30, DateTimeZone.UTC))
 
         val startHourOfDay = 4
-        provider.settings = settings.copy(startHourOfDayIn = startHourOfDay)
+        testRig.settings = settings.copy(startHourOfDayIn = startHourOfDay)
         assertSplitEvent(method, DateTime(2024, 12, 23, 3, 30, DateTimeZone.UTC))
 
-        provider.settings = settings.copy(eventsEnded = EndedSomeTimeAgo.TODAY)
+        testRig.settings = settings.copy(eventsEnded = EndedSomeTimeAgo.TODAY)
         assertSplitEvent(method, DateTime(2024, 12, 23, 3, 30, DateTimeZone.UTC))
 
         val thisDay: DateTime =

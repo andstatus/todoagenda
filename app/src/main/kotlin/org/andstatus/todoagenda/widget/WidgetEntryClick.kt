@@ -7,7 +7,9 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.longOrNull
 import kotlinx.serialization.json.put
 import org.andstatus.todoagenda.RemoteViewsFactory
+import org.andstatus.todoagenda.calendar.CalendarEntry
 import org.andstatus.todoagenda.provider.EventProviderType
+import org.andstatus.todoagenda.task.TaskEntry
 import org.andstatus.todoagenda.util.getString
 import org.andstatus.todoagenda.util.optInt
 import org.andstatus.todoagenda.util.optString

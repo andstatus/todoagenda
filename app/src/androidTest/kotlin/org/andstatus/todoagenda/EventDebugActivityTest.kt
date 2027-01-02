@@ -6,14 +6,15 @@ import androidx.test.core.app.ActivityScenario
 import io.kotest.matchers.shouldBe
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
+import org.andstatus.todoagenda.calendar.CalendarEntry
 import org.andstatus.todoagenda.calendar.CalendarEventProvider
 import org.andstatus.todoagenda.prefs.FilterMode
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.SnapshotMode
 import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.task.AbstractTaskProvider
-import org.andstatus.todoagenda.widget.CalendarEntry
-import org.andstatus.todoagenda.widget.TaskEntry
+import org.andstatus.todoagenda.task.TaskEntry
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 import org.andstatus.todoagenda.widget.WidgetEntry
 import org.andstatus.todoagenda.widget.WidgetEntryClick
 
@@ -22,7 +23,7 @@ class EventDebugActivityTest : BaseWidgetTest() {
     fun loadsGeneratedDetailsFromIdentifiers() {
         val calendar = EventProviderType.FAKE_CALENDAR
         val tasks = EventProviderType.FAKE_TASKS
-        provider.settings = settings.copy(
+        testRig.settings = settings.copy(
             activeEventSourcesIn = settings.availableEventSources.filter { it.source.providerType in listOf(calendar, tasks) },
             snapshotModeIn = SnapshotMode.LIVE_DATA,
             filterModeIn = FilterMode.NO_FILTERING,
@@ -40,7 +41,7 @@ class EventDebugActivityTest : BaseWidgetTest() {
         val saved = Json.decodeFromString<JsonObject>(
             """
             {
-                "widgetInstanceName": "Saved ${provider.widgetId} Test replay",
+                "widgetInstanceName": "Saved ${testRig.widgetId} Test replay",
                 "activeSources": [{
                     "providerType": 10, "id": -10, "title": "Test tasks",
                     "summary": "Generated sample tasks", "color": -26624, "isAvailable": false
@@ -48,7 +49,7 @@ class EventDebugActivityTest : BaseWidgetTest() {
             }
             """.trimIndent(),
         )
-        provider.settings = InstanceSettings.fromJson(provider.context, settings, provider.widgetId, saved)
+        testRig.settings = InstanceSettings.fromJson(testRig.context, settings, testRig.widgetId, saved)
             .copy(filterModeIn = FilterMode.NO_FILTERING)
         val type = EventProviderType.FAKE_TASKS
         val current = settings.availableEventSources.single { it.source.providerType == type }.source
@@ -61,8 +62,8 @@ class EventDebugActivityTest : BaseWidgetTest() {
 
     private fun checkDetails(entry: WidgetEntry, date: String) {
         val intent = entry.newOnClickFillInIntent()
-            .setClass(provider.context, EventDebugActivity::class.java)
-            .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, provider.widgetId)
+            .setClass(testRig.context, EventDebugActivity::class.java)
+            .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, testRig.widgetId)
         val payload = requireNotNull(intent.getStringExtra(WidgetEntryClick.EXTRA))
         payload.contains(entry.title) shouldBe false
         payload.contains("isAvailable") shouldBe false

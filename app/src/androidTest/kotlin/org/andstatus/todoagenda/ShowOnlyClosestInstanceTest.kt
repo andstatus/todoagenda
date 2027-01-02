@@ -3,7 +3,8 @@ package org.andstatus.todoagenda
 import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
-import org.andstatus.todoagenda.widget.CalendarEntry
+import org.andstatus.todoagenda.calendar.CalendarEntry
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 import org.andstatus.todoagenda.widget.WidgetEntry
 import java.util.stream.Collectors
 
@@ -14,7 +15,7 @@ class ShowOnlyClosestInstanceTest : BaseWidgetTest() {
     @Test
     fun testShowOnlyClosestInstance() {
         val method = "testShowOnlyClosestInstance"
-        provider.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.closest_event)
+        testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.closest_event)
         playResults(method)
         withClue("SnaphotDate") {
             settings.clock.now().withTimeAtStartOfDay() shouldBe dateTime(2020, 2, 15)

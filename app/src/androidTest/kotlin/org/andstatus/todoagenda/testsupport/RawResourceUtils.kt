@@ -2,7 +2,7 @@
  * Based on the example:
  * http://stackoverflow.com/questions/4087674/android-read-text-raw-resource-file
  */
-package org.andstatus.todoagenda.util
+package org.andstatus.todoagenda.testsupport
 
 import android.content.Context
 import java.io.ByteArrayOutputStream

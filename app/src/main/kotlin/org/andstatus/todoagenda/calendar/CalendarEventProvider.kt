@@ -34,10 +34,7 @@ import org.andstatus.todoagenda.prefs.FilterMode
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.provider.EventProvider
 import org.andstatus.todoagenda.provider.EventProviderType
-import org.andstatus.todoagenda.util.CalendarIntentUtil
 import org.andstatus.todoagenda.util.MyClock
-import org.andstatus.todoagenda.widget.CalendarEntry
-import org.andstatus.todoagenda.widget.EventStatus
 import org.joda.time.DateTime
 import kotlin.math.abs
 

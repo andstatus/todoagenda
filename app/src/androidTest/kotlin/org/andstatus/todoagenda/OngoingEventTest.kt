@@ -3,9 +3,10 @@ package org.andstatus.todoagenda
 import io.kotest.assertions.withClue
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
+import org.andstatus.todoagenda.calendar.CalendarEntry
 import org.andstatus.todoagenda.calendar.CalendarEvent
 import org.andstatus.todoagenda.test.R
-import org.andstatus.todoagenda.widget.CalendarEntry
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 import org.andstatus.todoagenda.widget.WidgetEntry
 
 /**
@@ -23,16 +24,16 @@ class OngoingEventTest : BaseWidgetTest() {
         val event =
             CalendarEvent(
                 settings = settings,
-                context = provider.context,
+                context = testRig.context,
                 isAllDay = false,
-                eventSource = provider.firstActiveEventSource,
+                eventSource = testRig.firstActiveEventSource,
                 eventId = ++eventId,
                 title = "Ongoing event shows original start time",
                 startDateIn = today.plusHours(9),
                 endDateIn = today.plusHours(12),
             )
-        provider.setExecutedAt(today.plusHours(10).plusMinutes(33))
-        provider.addRow(event)
+        testRig.setExecutedAt(today.plusHours(10).plusMinutes(33))
+        testRig.addRow(event)
         playResults(TAG)
         var entry: CalendarEntry? = null
         for (item in factory.widgetEntries) {
@@ -64,16 +65,16 @@ class OngoingEventTest : BaseWidgetTest() {
         val event =
             CalendarEvent(
                 settings = settings,
-                context = provider.context,
+                context = testRig.context,
                 isAllDay = false,
-                eventSource = provider.firstActiveEventSource,
+                eventSource = testRig.firstActiveEventSource,
                 eventId = ++eventId,
                 title = "Ongoing event, which started yesterday, shows no start time",
                 startDateIn = today.minusDays(1).plusHours(9),
                 endDateIn = today.plusHours(12),
             )
-        provider.setExecutedAt(today.plusHours(10).plusMinutes(33))
-        provider.addRow(event)
+        testRig.setExecutedAt(today.plusHours(10).plusMinutes(33))
+        testRig.addRow(event)
         playResults(TAG)
         var entry: CalendarEntry? = null
         for (item in factory.widgetEntries) {
@@ -108,16 +109,16 @@ class OngoingEventTest : BaseWidgetTest() {
         val event =
             CalendarEvent(
                 settings = settings,
-                context = provider.context,
+                context = testRig.context,
                 isAllDay = false,
-                eventSource = provider.firstActiveEventSource,
+                eventSource = testRig.firstActiveEventSource,
                 eventId = ++eventId,
                 title = "Event that carry over to the next day, show as ending midnight",
                 startDateIn = today.plusHours(19),
                 endDateIn = today.plusDays(1).plusHours(7),
             )
-        provider.setExecutedAt(today.plusHours(20).plusMinutes(33))
-        provider.addRow(event)
+        testRig.setExecutedAt(today.plusHours(20).plusMinutes(33))
+        testRig.addRow(event)
         playResults(TAG)
         var entry: CalendarEntry? = null
         for (item in factory.widgetEntries) {
@@ -150,9 +151,9 @@ class OngoingEventTest : BaseWidgetTest() {
     @Test
     fun testMultiDayOngoingEvents() {
         val method = "testMultiDayOngoingEvents"
-        provider.loadResultsAndSettings(R.raw.multi_day_ongoing)
+        testRig.loadResultsAndSettings(R.raw.multi_day_ongoing)
         playResults(method)
-        val thisDay = settings.clock.dayOf(provider.executedAt)
+        val thisDay = settings.clock.dayOf(testRig.executedAt)
         thisDay shouldBe settings.clock.dayOf(2025, 2, 8)
         settings.startHourOfDay shouldBe 2
         val title = "Event that lasts till next week"

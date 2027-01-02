@@ -3,6 +3,7 @@ package org.andstatus.todoagenda
 import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
 import org.andstatus.todoagenda.test.R
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 import org.andstatus.todoagenda.widget.WidgetEntry
 
 /**
@@ -12,15 +13,15 @@ class ClosestEntriesTest : BaseWidgetTest() {
     @Test
     fun testClosestAllDayDailyEvent() {
         val method = "testClosestAllDayDailyEvent"
-        provider.loadResultsAndSettings(R.raw.daily_all_day_event)
-        provider.settings = settings.copy(showOnlyClosestInstanceOfRecurringEvent = true)
+        testRig.loadResultsAndSettings(R.raw.daily_all_day_event)
+        testRig.settings = settings.copy(showOnlyClosestInstanceOfRecurringEvent = true)
         playResults(method)
         val title = "Daily all day event"
         val entries: List<WidgetEntry> = factory.widgetEntries.filter { it.title == title }
         withClue("Only closest event") {
             entries.size shouldBe 1
         }
-        val today = settings.clock.dayOf(provider.executedAt)
+        val today = settings.clock.dayOf(testRig.executedAt)
         entries[0].shouldBeCalendarEntry.entryDay shouldBe today
 
         val firstEntry = factory.widgetEntries.first()
@@ -34,8 +35,8 @@ class ClosestEntriesTest : BaseWidgetTest() {
     @Test
     fun testClosestEntryOfNotFilledMultiDayEvent() {
         val method = "testClosestEntryOfNotFilledMultiDayEvent"
-        provider.loadResultsAndSettings(R.raw.daily_all_day_event)
-        provider.settings = settings.copy(fillAllDayEvents = false)
+        testRig.loadResultsAndSettings(R.raw.daily_all_day_event)
+        testRig.settings = settings.copy(fillAllDayEvents = false)
         playResults(method)
         val title = "Monday's one week event"
         val entries: List<WidgetEntry> = factory.widgetEntries.filter { it.title == title }

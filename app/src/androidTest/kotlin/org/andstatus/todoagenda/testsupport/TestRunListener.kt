@@ -1,10 +1,10 @@
-package org.andstatus.todoagenda
+package org.andstatus.todoagenda.testsupport
 
 import android.util.Log
-import org.andstatus.todoagenda.BaseWidgetTest.Companion.mySleep
-import org.andstatus.todoagenda.calendar.FakeCalendarContentProvider
+import org.andstatus.todoagenda.EnvironmentChangedReceiver
 import org.andstatus.todoagenda.prefs.AllSettings
 import org.andstatus.todoagenda.provider.EventProviderType
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest.Companion.mySleep
 import org.junit.runner.Description
 import org.junit.runner.notification.RunListener
 
@@ -27,7 +27,7 @@ class TestRunListener : RunListener() {
     private fun restoreApp() {
         Log.i(TAG, "On restore app")
         mySleep(2000)
-        FakeCalendarContentProvider.Companion.tearDown()
+        WidgetTestRig.tearDown()
         AllSettings.forget()
         EventProviderType.forget()
         EnvironmentChangedReceiver.forget()

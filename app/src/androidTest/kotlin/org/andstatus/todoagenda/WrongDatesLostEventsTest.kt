@@ -2,7 +2,8 @@ package org.andstatus.todoagenda
 
 import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
-import org.andstatus.todoagenda.widget.CalendarEntry
+import org.andstatus.todoagenda.calendar.CalendarEntry
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 
 /**
  * @author yvolk@yurivolkov.com
@@ -14,8 +15,8 @@ class WrongDatesLostEventsTest : BaseWidgetTest() {
     @Test
     fun testIssue205() {
         val method = "testIssue205"
-        provider.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.wrong_dates_lost_events)
-        provider.settings = settings.copy(showCurrentTimeLine = false)
+        testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.wrong_dates_lost_events)
+        testRig.settings = settings.copy(showCurrentTimeLine = false)
         playResults(method)
         withClue("Number of entries") {
             factory.widgetEntries.size shouldBe 11

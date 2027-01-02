@@ -1,5 +1,6 @@
 package org.andstatus.todoagenda
 
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 import org.andstatus.todoagenda.widget.LastEntryType
 import org.andstatus.todoagenda.widget.WidgetEntryPosition
 
@@ -10,8 +11,8 @@ class WeirdDayHeaderTest : BaseWidgetTest() {
     @Test
     fun testWeirdDayHeader() {
         val method = "testWeirdDayHeader"
-        provider.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.weird_day_header)
-        provider.settings = settings.copy(showCurrentTimeLine = false)
+        testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.weird_day_header)
+        testRig.settings = settings.copy(showCurrentTimeLine = false)
         playResults(method)
         assertPosition(0, WidgetEntryPosition.END_OF_LIST_HEADER)
         assertPosition(1, WidgetEntryPosition.END_OF_LIST)

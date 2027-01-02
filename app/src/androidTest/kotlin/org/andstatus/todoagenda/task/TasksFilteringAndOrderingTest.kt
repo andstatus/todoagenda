@@ -1,4 +1,4 @@
-package org.andstatus.todoagenda
+package org.andstatus.todoagenda.task
 
 import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
@@ -10,8 +10,7 @@ import org.andstatus.todoagenda.prefs.OrderedEventSource
 import org.andstatus.todoagenda.prefs.TaskScheduling
 import org.andstatus.todoagenda.prefs.TasksWithoutDates
 import org.andstatus.todoagenda.task.Priority.Companion.priority
-import org.andstatus.todoagenda.task.TaskEvent
-import org.andstatus.todoagenda.widget.TaskEntry
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 import org.andstatus.todoagenda.widget.WidgetEntryPosition
 import java.util.function.UnaryOperator
 
@@ -387,7 +386,7 @@ class TasksFilteringAndOrderingTest : BaseWidgetTest() {
         setter: UnaryOperator<InstanceSettings>,
         names: List<String>,
     ) {
-        provider.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.filter_tasks_308_no_filters)
+        testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.filter_tasks_308_no_filters)
         oneCaseSettings(method, setter, names)
         oneCaseSettings(
             method,
@@ -405,7 +404,7 @@ class TasksFilteringAndOrderingTest : BaseWidgetTest() {
         setter: UnaryOperator<InstanceSettings>,
         names: List<String>,
     ) {
-        provider.settings =
+        testRig.settings =
             setter
                 .apply(settings)
                 .copy(showCurrentTimeLine = false)

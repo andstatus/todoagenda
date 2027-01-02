@@ -1,6 +1,8 @@
 package org.andstatus.todoagenda.widget
 
 import android.content.Intent
+import org.andstatus.todoagenda.calendar.CalendarEntry
+import org.andstatus.todoagenda.calendar.EventStatus
 import org.andstatus.todoagenda.layout.TimeSection
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.OrderedEventSource

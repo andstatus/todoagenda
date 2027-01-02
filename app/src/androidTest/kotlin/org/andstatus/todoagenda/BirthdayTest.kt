@@ -7,13 +7,14 @@ import io.kotest.core.spec.TestDefinition
 import io.kotest.core.spec.TestDefinitionBuilder
 import io.kotest.core.test.TestType
 import io.kotest.matchers.shouldBe
+import org.andstatus.todoagenda.calendar.CalendarEntry
 import org.andstatus.todoagenda.prefs.AllDayEventsPlacement
 import org.andstatus.todoagenda.prefs.EndedSomeTimeAgo
 import org.andstatus.todoagenda.prefs.LastEntryAppearance
 import org.andstatus.todoagenda.prefs.WidgetFonts
 import org.andstatus.todoagenda.prefs.dateformat.DateFormatType
 import org.andstatus.todoagenda.prefs.dateformat.DateFormatValue
-import org.andstatus.todoagenda.widget.CalendarEntry
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 import org.andstatus.todoagenda.widget.LastEntryType
 import org.andstatus.todoagenda.widget.LastEntryType.END_OF_LIST
 import org.andstatus.todoagenda.widget.LastEntryType.NO_EVENTS
@@ -205,8 +206,8 @@ class BirthdayTest : BaseWidgetTest() {
         }
 
     private fun testBirthdayOneDayOnly(case: Case) {
-        provider.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.birthday)
-        provider.settings =
+        testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.birthday)
+        testRig.settings =
             settings.copy(
                 fontFamily = case.fontFamily,
                 widgetHeaderDateFormat = DateFormatValue.of(DateFormatType.CUSTOM, "YYYY-MM-dd"),
@@ -217,7 +218,7 @@ class BirthdayTest : BaseWidgetTest() {
                 eventRange = 30,
                 showCurrentTimeLine = false,
             )
-        provider.setExecutedAt(case.now.toDateTime(settings.timeZone))
+        testRig.setExecutedAt(case.now.toDateTime(settings.timeZone))
         playResults(TAG)
         assertSoftly {
             factory.widgetEntries.size shouldBe

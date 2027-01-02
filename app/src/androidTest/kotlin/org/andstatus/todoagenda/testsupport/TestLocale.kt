@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.andstatus.todoagenda.prefs
+package org.andstatus.todoagenda.testsupport
 
 import android.content.Context
 import android.content.ContextWrapper
@@ -21,6 +21,7 @@ import android.content.res.Configuration
 import android.os.LocaleList
 import android.text.TextUtils
 import androidx.test.platform.app.InstrumentationRegistry
+import org.andstatus.todoagenda.prefs.MyLocale
 import java.util.Locale
 import kotlin.concurrent.Volatile
 

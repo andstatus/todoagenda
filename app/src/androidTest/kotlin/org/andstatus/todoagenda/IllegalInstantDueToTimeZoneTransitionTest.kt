@@ -8,6 +8,7 @@ import org.andstatus.todoagenda.calendar.CalendarEvent
 import org.andstatus.todoagenda.prefs.MyLocale.APP_DEFAULT_LOCALE
 import org.andstatus.todoagenda.prefs.OrderedEventSource
 import org.andstatus.todoagenda.provider.QueryRow
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 import org.andstatus.todoagenda.util.DateUtil
 import org.andstatus.todoagenda.util.MyClock
 import org.andstatus.todoagenda.util.toPrettyJson
@@ -42,15 +43,15 @@ class IllegalInstantDueToTimeZoneTransitionTest : BaseWidgetTest() {
         oneTimeDst("2015-10-25T00:00:00+00:00")
         oneTimeDst("2011-03-27T00:00:00+00:00")
         oneTimeDst("1980-04-06T00:00:00+00:00")
-        if (provider.firstActiveEventSource === OrderedEventSource.EMPTY) {
+        if (testRig.firstActiveEventSource === OrderedEventSource.EMPTY) {
             Log.e(TAG, settings.toJson().toPrettyJson())
             fail("No active event sources")
         }
-        provider.addRow(
+        testRig.addRow(
             CalendarEvent(
                 settings = settings,
-                context = provider.context,
-                eventSource = provider.firstActiveEventSource,
+                context = testRig.context,
+                eventSource = testRig.firstActiveEventSource,
                 isAllDay = false,
                 startDateIn = settings.clock.startOfTomorrow(),
                 title = "This will be the only event that will be shown",
@@ -64,7 +65,7 @@ class IllegalInstantDueToTimeZoneTransitionTest : BaseWidgetTest() {
         val millis = toMillis(iso8601time)
         val title = "DST"
         for (ind in -25..25) {
-            provider.addRow(
+            testRig.addRow(
                 QueryRow()
                     .setEventId(++eventId)
                     .setTitle("$title $ind")

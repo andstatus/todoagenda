@@ -9,7 +9,6 @@ import org.andstatus.todoagenda.prefs.colors.TextColorPref
 import org.andstatus.todoagenda.provider.EventProvider
 import org.andstatus.todoagenda.util.RemoteViewsUtil
 import org.andstatus.todoagenda.widget.AlarmIndicatorScaled
-import org.andstatus.todoagenda.widget.CalendarEntry
 import org.andstatus.todoagenda.widget.EventEntryVisualizer
 import org.andstatus.todoagenda.widget.RecurringIndicatorScaled
 import org.andstatus.todoagenda.widget.WidgetEntry

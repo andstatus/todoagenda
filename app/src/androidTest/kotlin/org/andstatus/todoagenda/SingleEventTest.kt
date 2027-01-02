@@ -4,11 +4,12 @@ import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import io.kotest.matchers.types.shouldNotBeSameInstanceAs
+import org.andstatus.todoagenda.calendar.CalendarEntry
 import org.andstatus.todoagenda.calendar.CalendarEvent
 import org.andstatus.todoagenda.prefs.EventSource
 import org.andstatus.todoagenda.prefs.OrderedEventSource
 import org.andstatus.todoagenda.provider.EventProviderType
-import org.andstatus.todoagenda.widget.CalendarEntry
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 import org.joda.time.DateTime
 import org.joda.time.DateTimeZone
 
@@ -21,14 +22,14 @@ class SingleEventTest : BaseWidgetTest() {
 
     @Test
     fun testEventAttributes() {
-        provider.settings = settings.copy(showCurrentTimeLine = false, activeEventSourcesIn = listOf(calendar))
+        testRig.settings = settings.copy(showCurrentTimeLine = false, activeEventSourcesIn = listOf(calendar))
         val today = settings.clock.now().withTimeAtStartOfDay()
         val event =
             CalendarEvent(
                 settings = settings,
-                context = provider.context,
+                context = testRig.context,
                 isAllDay = false,
-                eventSource = provider.firstActiveEventSource,
+                eventSource = testRig.firstActiveEventSource,
                 eventId = ++eventId,
                 title = "Single Event today with all known attributes",
                 startDateIn = today.plusHours(12),
@@ -51,14 +52,14 @@ class SingleEventTest : BaseWidgetTest() {
 
     @Test
     fun testAlldayEventAttributes() {
-        provider.settings = settings.copy(showCurrentTimeLine = false, activeEventSourcesIn = listOf(calendar))
+        testRig.settings = settings.copy(showCurrentTimeLine = false, activeEventSourcesIn = listOf(calendar))
         val today = settings.clock.now().withTimeAtStartOfDay()
         val event =
             CalendarEvent(
                 settings = settings,
-                context = provider.context,
+                context = testRig.context,
                 isAllDay = true,
-                eventSource = provider.firstActiveEventSource,
+                eventSource = testRig.firstActiveEventSource,
                 eventId = ++eventId,
                 title = "Single AllDay event today with all known attributes",
                 startDateIn = today.minusDays(1),
@@ -82,9 +83,9 @@ class SingleEventTest : BaseWidgetTest() {
         val event =
             CalendarEvent(
                 settings = settings,
-                context = provider.context,
+                context = testRig.context,
                 isAllDay = true,
-                eventSource = provider.firstActiveEventSource,
+                eventSource = testRig.firstActiveEventSource,
                 eventId = ++eventId,
                 title = "Single All day event from millis",
                 startMillisIn = today.millis,
@@ -102,14 +103,14 @@ class SingleEventTest : BaseWidgetTest() {
         event: CalendarEvent,
         equal: Boolean,
     ) {
-        provider.clear()
-        provider.setExecutedAt(executedAt)
-        provider.addRow(event)
+        testRig.clear()
+        testRig.setExecutedAt(executedAt)
+        testRig.addRow(event)
         playResults(TAG)
         withClue(settings.toString()) {
             settings.getActiveEventSources(EventProviderType.CALENDAR).isEmpty() shouldBe false
         }
-        val source = provider.firstActiveEventSource
+        val source = testRig.firstActiveEventSource
         withClue(source.toString()) {
             source.source.isAvailable shouldBe true
         }

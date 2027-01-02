@@ -5,6 +5,7 @@ import android.os.TransactionTooLargeException
 import android.provider.CalendarContract
 import androidx.test.platform.app.InstrumentationRegistry
 import io.kotest.matchers.shouldBe
+import org.andstatus.todoagenda.calendar.CalendarEntry
 import org.andstatus.todoagenda.calendar.FakeCalendar
 import org.andstatus.todoagenda.calendar.FakeCalendar.Companion.EVENTS_ON_EACH_SIDE
 import org.andstatus.todoagenda.calendar.FakeCalendar.Companion.EVENTS_WITH_EACH_DETAIL
@@ -18,7 +19,7 @@ import org.andstatus.todoagenda.prefs.SnapshotMode
 import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.provider.QueryResultsStorage
 import org.andstatus.todoagenda.provider.WidgetData
-import org.andstatus.todoagenda.widget.CalendarEntry
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 import org.andstatus.todoagenda.widget.WidgetEntryClick
 import org.joda.time.DateTimeZone
 import org.joda.time.Days
@@ -39,7 +40,7 @@ class LongEventListTest : BaseWidgetTest() {
         ordinaryWidget.availableEventSources.none { it.source.providerType == type } shouldBe true
         ordinaryWidget.getActiveEventSources(type).isEmpty() shouldBe true
         (source.source.id < 0) shouldBe true
-        provider.settings = settings.copy(
+        testRig.settings = settings.copy(
             lockedTimeZoneIdIn = DateTimeZone.UTC.id,
             isScrollableLayout = true,
             filterModeIn = FilterMode.NORMAL_FILTER,
@@ -144,8 +145,8 @@ class LongEventListTest : BaseWidgetTest() {
 
         verifySnapshot(allEntries, source.source.id)
 
-        if (provider.usesActualWidget) {
-            RemoteViewsFactory.updateWidget(provider.context, provider.widgetId) shouldBe true
+        if (testRig.usesActualWidget) {
+            RemoteViewsFactory.updateWidget(testRig.context, testRig.widgetId) shouldBe true
             val displayed = factory.widgetEntries
             factory.truncatedAtStart shouldBe true
             factory.truncatedAtEnd shouldBe true
@@ -157,7 +158,7 @@ class LongEventListTest : BaseWidgetTest() {
     private fun verifySmallerCollectionAfterSendFailure() {
         val widgetSettings = settings
         val widgetId = widgetSettings.widgetId
-        val manager = AppWidgetManager.getInstance(provider.context)
+        val manager = AppWidgetManager.getInstance(testRig.context)
         val parcelSizes = mutableListOf<Int>()
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
             val previousEntries = factory.widgetEntries
@@ -167,7 +168,7 @@ class LongEventListTest : BaseWidgetTest() {
                 (factory.widgetEntries === previousEntries) shouldBe true
                 (InstanceState[widgetId].listReloaded - reloadsBefore) shouldBe 1L
                 if (parcelSizes.size == 1) throw TransactionTooLargeException("Simulated first widget update failure")
-                if (provider.usesActualWidget) manager.updateAppWidget(widgetId, views)
+                if (testRig.usesActualWidget) manager.updateAppWidget(widgetId, views)
             }
             (InstanceState[widgetId].listReloaded - reloadsBefore) shouldBe 1L
             parcelSizes.size shouldBe 2
@@ -177,7 +178,7 @@ class LongEventListTest : BaseWidgetTest() {
             factory.truncatedAtEnd shouldBe true
             val displayed = factory.widgetEntries
             displayed.indexOfFirst { !it.entryDay.isBefore(settings.clock.thisDay()) } shouldBe displayed.size / 2
-            requireNotNull(QueryResultsStorage.getNewResults(provider.context, widgetId))
+            requireNotNull(QueryResultsStorage.getNewResults(testRig.context, widgetId))
             (factory.widgetEntries === displayed) shouldBe true
         }
     }
@@ -214,8 +215,8 @@ class LongEventListTest : BaseWidgetTest() {
     }
 
     private fun verifySnapshot(liveEntries: List<CalendarEntry>, calendarId: Int) {
-        val context = provider.context
-        val widgetId = provider.widgetId
+        val context = testRig.context
+        val widgetId = testRig.widgetId
         val liveSettings = settings
         val captured = requireNotNull(QueryResultsStorage.getNewResults(context, widgetId))
         val json = captured.toJson(context, widgetId, withSettings = true)
@@ -223,14 +224,14 @@ class LongEventListTest : BaseWidgetTest() {
             .copy(snapshotModeIn = SnapshotMode.SNAPSHOT_TIME)
         snapshot.getActiveEventSources(EventProviderType.FAKE_CALENDAR).single().source.id shouldBe calendarId
         try {
-            provider.settings = snapshot
+            testRig.settings = snapshot
             factory1.reload()
             val replayed = factory1.widgetEntries.filterIsInstance<CalendarEntry>()
                 .filter { it.source.source.providerType == EventProviderType.FAKE_CALENDAR }
             replayed.map { it.event } shouldBe liveEntries.map { it.event }
             replayed.map { it.title to it.event.color } shouldBe liveEntries.map { it.title to it.event.color }
         } finally {
-            provider.settings = liveSettings
+            testRig.settings = liveSettings
         }
     }
 }

@@ -1,8 +1,9 @@
-package org.andstatus.todoagenda.util
+package org.andstatus.todoagenda.calendar
 
 import android.content.ContentUris
 import android.content.Intent
 import android.provider.CalendarContract
+import org.andstatus.todoagenda.util.IntentUtil
 import org.joda.time.DateTime
 import org.joda.time.DateTimeZone
 

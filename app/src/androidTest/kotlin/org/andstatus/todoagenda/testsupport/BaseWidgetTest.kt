@@ -1,4 +1,4 @@
-package org.andstatus.todoagenda
+package org.andstatus.todoagenda.testsupport
 
 import android.util.Log
 import io.kotest.assertions.withClue
@@ -7,9 +7,11 @@ import io.kotest.matchers.ints.shouldBeGreaterThan
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.runner.junit4.KotestTestRunner
-import org.andstatus.todoagenda.calendar.FakeCalendarContentProvider
+import org.andstatus.todoagenda.InstanceState
+import org.andstatus.todoagenda.RemoteViewsFactory
 import org.andstatus.todoagenda.prefs.FilterMode
 import org.andstatus.todoagenda.prefs.InstanceSettings
+import org.andstatus.todoagenda.updateWidget
 import org.andstatus.todoagenda.widget.LastEntry
 import org.andstatus.todoagenda.widget.LastEntryType
 import org.andstatus.todoagenda.widget.WidgetEntryPosition
@@ -22,26 +24,26 @@ import kotlin.math.abs
  */
 @RunWith(KotestTestRunner::class)
 abstract class BaseWidgetTest : AnnotationSpec() {
-    protected lateinit var provider: FakeCalendarContentProvider
+    protected lateinit var testRig: WidgetTestRig
 
     protected lateinit var factory1: RemoteViewsFactory
     val factory: RemoteViewsFactory
         get() {
-            val existingFactory = RemoteViewsFactory.factories[provider.widgetId]
+            val existingFactory = RemoteViewsFactory.factories[testRig.widgetId]
             return existingFactory ?: factory1
         }
 
     @Before
     @Throws(Exception::class)
     open fun setUp() {
-        provider = FakeCalendarContentProvider.contentProvider
-        factory1 = RemoteViewsFactory(provider.context, provider.widgetId)
+        testRig = WidgetTestRig.create()
+        factory1 = RemoteViewsFactory(testRig.context, testRig.widgetId)
     }
 
     @After
     @Throws(Exception::class)
     open fun tearDown() {
-        FakeCalendarContentProvider.tearDown()
+        WidgetTestRig.tearDown()
     }
 
     @JvmOverloads
@@ -51,30 +53,30 @@ abstract class BaseWidgetTest : AnnotationSpec() {
         dayOfMonth: Int,
         hourOfDay: Int = 0,
         minuteOfHour: Int = 0,
-    ): DateTime = DateTime(year, monthOfYear, dayOfMonth, hourOfDay, minuteOfHour, 0, 0, provider.settings.timeZone)
+    ): DateTime = DateTime(year, monthOfYear, dayOfMonth, hourOfDay, minuteOfHour, 0, 0, testRig.settings.timeZone)
 
     protected fun playResults(tag: String) {
-        Log.d(tag, provider.widgetId.toString() + " playResults started")
-        provider.updateAppSettings(tag)
-        if (provider.usesActualWidget) {
-            InstanceState.clear(provider.widgetId)
-            updateWidget(provider.context, provider.widgetId)
-            if (!RemoteViewsFactory.factories.containsKey(provider.widgetId)) {
+        Log.d(tag, testRig.widgetId.toString() + " playResults started")
+        testRig.updateAppSettings(tag)
+        if (testRig.usesActualWidget) {
+            InstanceState.clear(testRig.widgetId)
+            updateWidget(testRig.context, testRig.widgetId)
+            if (!RemoteViewsFactory.factories.containsKey(testRig.widgetId)) {
                 waitForRemoteViewsFactoryCreation()
             }
             waitTillWidgetIsUpdated(tag)
             waitTillWidgetIsReloaded(tag)
             waitTillWidgetIsRedrawn(tag)
             mySleep(1000)
-            if (InstanceState[provider.widgetId].listReloaded == 0L) {
-                Log.d(tag, provider.widgetId.toString() + " was not reloaded")
+            if (InstanceState[testRig.widgetId].listReloaded == 0L) {
+                Log.d(tag, testRig.widgetId.toString() + " was not reloaded")
                 factory.reload()
             }
         } else {
             factory.reload()
         }
         factory.logWidgetEntries(tag)
-        Log.d(tag, provider.widgetId.toString() + " playResults ended")
+        Log.d(tag, testRig.widgetId.toString() + " playResults ended")
     }
 
     private fun waitForRemoteViewsFactoryCreation() {
@@ -89,8 +91,8 @@ abstract class BaseWidgetTest : AnnotationSpec() {
     private fun waitTillWidgetIsUpdated(tag: String?) {
         val start = System.currentTimeMillis()
         while (abs(System.currentTimeMillis() - start) < MAX_MILLIS_TO_WAIT_FOR_LAUNCHER) {
-            if (InstanceState[provider.widgetId].updated > 0) {
-                Log.d(tag, provider.widgetId.toString() + " updated")
+            if (InstanceState[testRig.widgetId].updated > 0) {
+                Log.d(tag, testRig.widgetId.toString() + " updated")
                 break
             }
             mySleep(20)
@@ -100,8 +102,8 @@ abstract class BaseWidgetTest : AnnotationSpec() {
     private fun waitTillWidgetIsReloaded(tag: String?) {
         val start = System.currentTimeMillis()
         while (abs(System.currentTimeMillis() - start) < MAX_MILLIS_TO_WAIT_FOR_LAUNCHER) {
-            if (InstanceState[provider.widgetId].listReloaded > 0) {
-                Log.d(tag, provider.widgetId.toString() + " reloaded")
+            if (InstanceState[testRig.widgetId].listReloaded > 0) {
+                Log.d(tag, testRig.widgetId.toString() + " reloaded")
                 break
             }
             mySleep(20)
@@ -111,8 +113,8 @@ abstract class BaseWidgetTest : AnnotationSpec() {
     private fun waitTillWidgetIsRedrawn(tag: String?) {
         val start = System.currentTimeMillis()
         while (abs(System.currentTimeMillis() - start) < MAX_MILLIS_TO_WAIT_FOR_LAUNCHER) {
-            if (InstanceState[provider.widgetId].listRedrawn > 0) {
-                Log.d(tag, provider.widgetId.toString() + " redrawn")
+            if (InstanceState[testRig.widgetId].listRedrawn > 0) {
+                Log.d(tag, testRig.widgetId.toString() + " redrawn")
                 break
             }
             mySleep(20)
@@ -120,11 +122,11 @@ abstract class BaseWidgetTest : AnnotationSpec() {
     }
 
     protected val settings: InstanceSettings
-        get() = provider.settings
+        get() = testRig.settings
 
     protected fun ensureNonEmptyResults() {
-        provider.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.birthday)
-        provider.settings =
+        testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.birthday)
+        testRig.settings =
             settings.copy(
                 filterModeIn = FilterMode.NO_FILTERING,
             )

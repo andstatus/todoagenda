@@ -1,8 +1,8 @@
-package org.andstatus.todoagenda
+package org.andstatus.todoagenda.prefs
 
 import io.kotest.matchers.shouldBe
-import org.andstatus.todoagenda.prefs.SnapshotMode
-import org.andstatus.todoagenda.prefs.TestLocale
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.TestLocale
 import org.andstatus.todoagenda.util.MyClock
 import org.andstatus.todoagenda.util.TimeUntil
 import org.joda.time.DateTime

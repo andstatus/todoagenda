@@ -8,7 +8,6 @@ import org.andstatus.todoagenda.provider.EventProvider
 import org.andstatus.todoagenda.widget.AlarmIndicatorScaled
 import org.andstatus.todoagenda.widget.EventEntryVisualizer
 import org.andstatus.todoagenda.widget.RecurringIndicatorScaled
-import org.andstatus.todoagenda.widget.TaskEntry
 import org.andstatus.todoagenda.widget.WidgetEntry
 
 class TaskVisualizer(

@@ -2,6 +2,7 @@ package org.andstatus.todoagenda
 
 import io.kotest.assertions.withClue
 import org.andstatus.todoagenda.prefs.AllDayEventsPlacement
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 import org.andstatus.todoagenda.widget.WidgetEntryPosition
 
 /**
@@ -11,7 +12,7 @@ class AllDayEventsTest : BaseWidgetTest() {
     @Test
     fun testAllDayEventsPlacement() {
         val method = "testAllDayEventsPlacement"
-        provider.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.all_day_tasks)
+        testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.all_day_tasks)
         playResults(method)
         assertPosition(8, WidgetEntryPosition.END_OF_DAY)
         assertPosition(9, WidgetEntryPosition.END_OF_DAY)
@@ -20,7 +21,7 @@ class AllDayEventsTest : BaseWidgetTest() {
             assertPosition(11, WidgetEntryPosition.ENTRY_DATE)
         }
         assertPosition(12, WidgetEntryPosition.END_OF_DAY)
-        provider.settings =
+        testRig.settings =
             settings.copy(
                 allDayEventsPlacement = AllDayEventsPlacement.TOP_DAY,
             )

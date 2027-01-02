@@ -1,7 +1,7 @@
 package org.andstatus.todoagenda.layout
 
-import org.andstatus.todoagenda.widget.CalendarEntry.Companion.ARROW
-import org.andstatus.todoagenda.widget.CalendarEntry.Companion.SPACE_DASH_SPACE
+import org.andstatus.todoagenda.calendar.CalendarEntry.Companion.ARROW
+import org.andstatus.todoagenda.calendar.CalendarEntry.Companion.SPACE_DASH_SPACE
 
 /** Choose a shared width first, then use the fewest lines that fit it for each distinct time. */
 internal class TimeColumn(

@@ -11,7 +11,7 @@
         <!-- See https://developer.android.com/reference/android/support/test/runner/AndroidJUnitRunner -->
         <meta-data
             android:name="listener"
-            android:value="org.andstatus.todoagenda.TestRunListener" />
+            android:value="org.andstatus.todoagenda.testsupport.TestRunListener" />
     </instrumentation>
 
     <application

@@ -1,4 +1,4 @@
-package org.andstatus.todoagenda.calendar
+package org.andstatus.todoagenda.testsupport
 
 import android.appwidget.AppWidgetManager
 import android.content.Context
@@ -13,6 +13,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
 import org.andstatus.todoagenda.AppWidgetProvider
 import org.andstatus.todoagenda.WidgetConfigurationActivity
+import org.andstatus.todoagenda.calendar.CalendarEvent
 import org.andstatus.todoagenda.prefs.AllSettings
 import org.andstatus.todoagenda.prefs.ApplicationPreferences
 import org.andstatus.todoagenda.prefs.EventSource
@@ -25,7 +26,6 @@ import org.andstatus.todoagenda.provider.QueryResult
 import org.andstatus.todoagenda.provider.QueryResultsStorage
 import org.andstatus.todoagenda.provider.QueryRow
 import org.andstatus.todoagenda.provider.WidgetData
-import org.andstatus.todoagenda.util.RawResourceUtils
 import org.joda.time.DateTime
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
@@ -34,7 +34,7 @@ import java.util.concurrent.atomic.AtomicReference
 /**
  * @author yvolk@yurivolkov.com
  */
-class FakeCalendarContentProvider private constructor(
+class WidgetTestRig private constructor(
     val context: Context,
 ) {
     private val results = QueryResultsStorage()
@@ -184,7 +184,7 @@ class FakeCalendarContentProvider private constructor(
         }
 
     companion object {
-        val TAG = FakeCalendarContentProvider::class.java.simpleName
+        val TAG = WidgetTestRig::class.java.simpleName
         private const val TEST_WIDGET_ID_MIN = 434892
         private val ZONE_IDS = arrayOf("America/Los_Angeles", "Europe/Moscow", "Asia/Kuala_Lumpur", "UTC")
         private val lastWidgetId = AtomicInteger(TEST_WIDGET_ID_MIN)
@@ -204,12 +204,7 @@ class FakeCalendarContentProvider private constructor(
             }
         }
 
-        val contentProvider: FakeCalendarContentProvider
-            get() {
-                val targetContext =
-                    InstrumentationRegistry.getInstrumentation().targetContext
-                return FakeCalendarContentProvider(targetContext)
-            }
+        fun create(): WidgetTestRig = WidgetTestRig(InstrumentationRegistry.getInstrumentation().targetContext)
 
         fun tearDown() {
             ActivityLifecycleMonitorRegistry.getInstance().removeLifecycleCallback(restoreVirtualWidget)

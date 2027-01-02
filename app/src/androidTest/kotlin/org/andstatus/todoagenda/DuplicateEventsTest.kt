@@ -2,6 +2,7 @@ package org.andstatus.todoagenda
 
 import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 
 /**
  * @author yvolk@yurivolkov.com
@@ -13,7 +14,7 @@ class DuplicateEventsTest : BaseWidgetTest() {
     @Test
     fun testIssue354() {
         val method = "testIssue354"
-        provider.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.duplicates)
+        testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.duplicates)
         playResults(method)
         withClue("Number of entries") {
             factory.widgetEntries.size shouldBe 42

@@ -1,12 +1,10 @@
-package org.andstatus.todoagenda.prefs
+package org.andstatus.todoagenda.prefs.dateformat
 
 import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
-import org.andstatus.todoagenda.BaseWidgetTest
 import org.andstatus.todoagenda.R
-import org.andstatus.todoagenda.prefs.dateformat.DateFormatType
-import org.andstatus.todoagenda.prefs.dateformat.DateFormatValue
-import org.andstatus.todoagenda.prefs.dateformat.DateFormatter
+import org.andstatus.todoagenda.prefs.MyLocale
+import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 import org.joda.time.DateTime
 import java.text.SimpleDateFormat
 import java.util.TimeZone
@@ -31,8 +29,8 @@ class DateFormatterTest : BaseWidgetTest() {
 
     private fun assertNow(pattern: String) {
         val now = DateTime.parse(pattern)
-        provider!!.setExecutedAt(now)
-        provider!!.updateAppSettings("DateFormatterTest pattern:'$pattern'")
+        testRig.setExecutedAt(now)
+        testRig.updateAppSettings("DateFormatterTest pattern:'$pattern'")
         assertPattern(
             now,
             "MM-dd b",
@@ -93,10 +91,10 @@ class DateFormatterTest : BaseWidgetTest() {
                 .now()
                 .withTimeAtStartOfDay()
                 .plusHours(1)
-        provider!!.setExecutedAt(now)
-        val todayText = provider.context.getText(R.string.today)
-        val tomorrowText = provider.context.getText(R.string.tomorrow).toString()
-        val inTwoDaysText = String.format(provider.context.getText(R.string.in_N_days).toString(), 2)
+        testRig.setExecutedAt(now)
+        val todayText = testRig.context.getText(R.string.today)
+        val tomorrowText = testRig.context.getText(R.string.tomorrow).toString()
+        val inTwoDaysText = String.format(testRig.context.getText(R.string.in_N_days).toString(), 2)
         val javaPattern = "yyyy-MM-dd"
         val javaFormatted =
             String.format(
@@ -160,7 +158,7 @@ class DateFormatterTest : BaseWidgetTest() {
             now.plusDays(1),
             "",
             "(not implemented: " +
-                DateFormatValue.of(DateFormatType.CUSTOM, "").getSummary(provider.context) + ")",
+                DateFormatValue.of(DateFormatType.CUSTOM, "").getSummary(testRig.context) + ")",
         )
         assertPattern(now.plusDays(1), "b", "1")
         assertPattern(now.plusDays(1), "bbb", "001")
@@ -171,7 +169,7 @@ class DateFormatterTest : BaseWidgetTest() {
         assertPattern(
             now.plusDays(-2),
             "BBBB",
-            String.format(provider.context.getText(R.string.N_days_ago).toString(), 2),
+            String.format(testRig.context.getText(R.string.N_days_ago).toString(), 2),
         )
         assertPattern(now.plusDays(2), "BBB", "")
         assertPattern(now.plusDays(2), "BBBB", inTwoDaysText)
@@ -191,7 +189,7 @@ class DateFormatterTest : BaseWidgetTest() {
             val londonDate = DateTime.parse("2025-09-07T00:30:00.000+01:00")
             val formatter =
                 DateFormatter(
-                    provider.context,
+                    testRig.context,
                     DateFormatValue.of(DateFormatType.CUSTOM, "yyyy-MM-dd HH:mm"),
                     londonDate,
                 )
