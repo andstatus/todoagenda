@@ -20,7 +20,7 @@ import org.junit.runner.RunWith
  */
 @Suppress("DEPRECATION")
 @RunWith(KotestTestRunner::class)
-class ColorThemeTest : AnnotationSpec() {
+class ColorThemeSerializationTest : AnnotationSpec() {
     val backgroundColor = 0xFF112233.toInt()
     val textColor = 0xFF445566.toInt()
 

@@ -1,18 +1,16 @@
-package org.andstatus.todoagenda.prefs
+package org.andstatus.todoagenda.prefs.colors
 
 import io.kotest.core.spec.style.AnnotationSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.runner.junit4.KotestTestRunner
-import org.andstatus.todoagenda.prefs.colors.ColorSettingsSource
-import org.andstatus.todoagenda.prefs.colors.ColorThemeType
-import org.andstatus.todoagenda.prefs.colors.DarkLightTheme
+import org.andstatus.todoagenda.prefs.ApplicationPreferences
 import org.junit.runner.RunWith
 
 /**
  * Verifies that only one of the light/dark parts of a theme is edited at a time.
  */
 @RunWith(KotestTestRunner::class)
-class ApplicationPreferencesTest : AnnotationSpec() {
+class ColorThemeSelectionTest : AnnotationSpec() {
     @Test
     fun dynamicThemePartFollowsColorThemeSetting() {
         beingEdited(

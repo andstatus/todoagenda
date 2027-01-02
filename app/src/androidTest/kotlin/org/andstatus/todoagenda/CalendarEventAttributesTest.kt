@@ -16,7 +16,7 @@ import org.joda.time.DateTimeZone
 /**
  * @author yvolk@yurivolkov.com
  */
-class SingleEventTest : BaseWidgetTest() {
+class CalendarEventAttributesTest : BaseWidgetTest() {
     private var eventId = 0L
     private val calendar = OrderedEventSource(EventSource(EventProviderType.CALENDAR, 1, "Test calendar", "", 0, true), 1)
 

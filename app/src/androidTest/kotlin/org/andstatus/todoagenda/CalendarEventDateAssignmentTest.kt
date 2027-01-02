@@ -8,7 +8,7 @@ import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 /**
  * @author yvolk@yurivolkov.com
  */
-class WrongDatesLostEventsTest : BaseWidgetTest() {
+class CalendarEventDateAssignmentTest : BaseWidgetTest() {
     /**
      * https://github.com/plusonelabs/calendar-widget/issues/205
      */

@@ -1,19 +1,44 @@
 package org.andstatus.todoagenda
 
 import android.appwidget.AppWidgetHostView
-import android.os.Parcel
 import android.widget.ListView
 import android.widget.RemoteViews
 import androidx.test.platform.app.InstrumentationRegistry
+import io.kotest.matchers.shouldBe
 import org.andstatus.todoagenda.RemoteViewsFactory.CollectionWindow
 import org.andstatus.todoagenda.RemoteViewsFactory.Companion.COLLECTION_BYTE_BUDGET
 import org.andstatus.todoagenda.RemoteViewsFactory.Companion.fitCollectionToParcel
+import org.andstatus.todoagenda.testsupport.WidgetTestRig
+import org.andstatus.todoagenda.testsupport.configureLongCalendar
+import org.andstatus.todoagenda.testsupport.parcelSize
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class WidgetCollectionSizeTest {
+    @Test
+    fun centersTodayWhenBothEndsOfTheCalendarAreTruncated() {
+        val testRig = WidgetTestRig.create()
+        try {
+            testRig.configureLongCalendar()
+            val settings = testRig.settings
+            if (testRig.usesActualWidget) {
+                RemoteViewsFactory.updateWidget(testRig.context, testRig.widgetId) shouldBe true
+            } else {
+                RemoteViewsFactory.sendWidgetUpdate(settings, settings.widgetHeaderLayout) { }
+            }
+            val factory = requireNotNull(RemoteViewsFactory.factories[testRig.widgetId])
+            val today = settings.clock.thisDay()
+            val displayed = factory.widgetEntries
+            factory.truncatedAtStart shouldBe true
+            factory.truncatedAtEnd shouldBe true
+            displayed.indexOfFirst { !it.entryDay.isBefore(today) } shouldBe displayed.size / 2
+        } finally {
+            WidgetTestRig.tearDown()
+        }
+    }
+
     @Test
     fun keepsTodayInTheMiddleOfTheLargestWindowThatFits() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
@@ -89,15 +114,5 @@ class WidgetCollectionSizeTest {
         return RemoteViews(context.packageName, R.layout.widget_scrollable_no_header).apply {
             setRemoteAdapter(R.id.event_list, items.build())
         }
-    }
-}
-
-internal fun parcelSize(views: RemoteViews): Int {
-    val parcel = Parcel.obtain()
-    try {
-        views.writeToParcel(parcel, 0)
-        return parcel.dataSize()
-    } finally {
-        parcel.recycle()
     }
 }

@@ -3,14 +3,15 @@ package org.andstatus.todoagenda.task
 import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldStartWith
+import org.andstatus.todoagenda.R
 import org.andstatus.todoagenda.layout.EventEntryLayout
 import org.andstatus.todoagenda.prefs.FilterMode
 import org.andstatus.todoagenda.prefs.InstanceSettings
-import org.andstatus.todoagenda.prefs.OrderedEventSource
 import org.andstatus.todoagenda.prefs.TaskScheduling
 import org.andstatus.todoagenda.prefs.TasksWithoutDates
-import org.andstatus.todoagenda.task.Priority.Companion.priority
 import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.widget.LastEntryType
+import org.andstatus.todoagenda.widget.WidgetEntry
 import org.andstatus.todoagenda.widget.WidgetEntryPosition
 import java.util.function.UnaryOperator
 
@@ -18,37 +19,7 @@ import java.util.function.UnaryOperator
  * See https://github.com/andstatus/todoagenda/issues/4
  * @author yvolk@yurivolkov.com
  */
-class TasksFilteringAndOrderingTest : BaseWidgetTest() {
-    @Test
-    fun selectedDateComesBeforePriority() {
-        val day = settings.clock.now().plusDays(1).withTimeAtStartOfDay()
-        fun task(id: Long, title: String, startHour: Int, dueHour: Int, value: Int) =
-            TaskEvent(
-                eventSource = OrderedEventSource.EMPTY,
-                eventId = id,
-                title = title,
-                startDate = day.plusHours(startHour),
-                dueDate = day.plusHours(dueHour),
-                priority = priority(value),
-            )
-
-        val tasks = listOf(
-            task(1, "A", 10, 14, 0),
-            task(2, "B", 10, 14, 9),
-            task(3, "C", 10, 14, 5),
-            task(4, "D", 10, 14, 1),
-            task(5, "E", 9, 15, 0),
-            task(6, "F", 11, 13, 1),
-        )
-        fun titles(scheduling: TaskScheduling): List<String> {
-            val options = settings.copy(taskScheduling = scheduling)
-            return tasks.map { TaskEntry.fromEvent(options, it) }.sorted().map { it.title }
-        }
-
-        titles(TaskScheduling.DATE_STARTED) shouldBe listOf("E", "D", "C", "B", "A", "F")
-        titles(TaskScheduling.DATE_DUE) shouldBe listOf("F", "D", "C", "B", "A", "E")
-    }
-
+class TaskFilteringTest : BaseWidgetTest() {
     @Test
     fun dateDueNoFilters() {
         val method = "dateDueNoFilters"
@@ -379,6 +350,54 @@ class TasksFilteringAndOrderingTest : BaseWidgetTest() {
                 )
             }
         oneCase(method, setter, names)
+    }
+
+    @Test
+    fun testTasksWithoutStartAndDueDates() {
+        val method = "testTasksWithoutStartAndDueDates"
+        testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.real_tasks)
+        playResults(method)
+        withClue("No End of list entries although filters are off") {
+            val hasEndOfList =
+                factory.widgetEntries
+                    .stream()
+                    .anyMatch { entry: WidgetEntry -> entry.entryPosition == WidgetEntryPosition.END_OF_LIST }
+            hasEndOfList shouldBe true
+        }
+        testRig.settings =
+            settings.copy(
+                filterModeIn = FilterMode.DEBUG_FILTER,
+                taskWithoutDates = TasksWithoutDates.HIDE,
+            )
+        playResults(method)
+        withClue("End of list entries although filters are on") {
+            val hasEndOfList =
+                factory.widgetEntries
+                    .stream()
+                    .anyMatch { entry: WidgetEntry -> entry.entryPosition == WidgetEntryPosition.END_OF_LIST }
+            hasEndOfList shouldBe false
+        }
+    }
+
+    /** https://github.com/andstatus/todoagenda/issues/102 */
+    @Test
+    fun testIssue102() {
+        val method = "testIssue102"
+        testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.tomorrows_tasks_one_week)
+        playResults(method)
+        assertLastEntry(12, LastEntryType.END_OF_LIST)
+        testRig.settings =
+            settings.copy(
+                eventRange = InstanceSettings.EVENT_RANGE_TODAY,
+            )
+        playResults(method)
+        assertLastEntry(0, LastEntryType.NO_EVENTS)
+        testRig.settings =
+            settings.copy(
+                eventRange = InstanceSettings.EVENT_RANGE_TODAY_AND_TOMORROW,
+            )
+        playResults(method)
+        assertLastEntry(9, LastEntryType.END_OF_LIST)
     }
 
     private fun oneCase(

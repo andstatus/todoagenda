@@ -7,7 +7,7 @@ import org.andstatus.todoagenda.widget.WidgetEntryPosition
 /**
  * @author yvolk@yurivolkov.com
  */
-class WeirdDayHeaderTest : BaseWidgetTest() {
+class EndOfListHeaderTest : BaseWidgetTest() {
     @Test
     fun testWeirdDayHeader() {
         val method = "testWeirdDayHeader"

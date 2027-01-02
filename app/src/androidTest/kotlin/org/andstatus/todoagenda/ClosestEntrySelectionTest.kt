@@ -9,7 +9,7 @@ import org.andstatus.todoagenda.widget.WidgetEntry
 /**
  * @author yvolk@yurivolkov.com
  */
-class ClosestEntriesTest : BaseWidgetTest() {
+class ClosestEntrySelectionTest : BaseWidgetTest() {
     @Test
     fun testClosestAllDayDailyEvent() {
         val method = "testClosestAllDayDailyEvent"

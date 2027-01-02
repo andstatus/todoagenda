@@ -14,6 +14,18 @@ import org.junit.Test
 
 class AutoSizeColumnsTest {
     @Test
+    fun disabledAutoSizingSurvivesSaving() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val fixed = InstanceSettings(
+            contextIn = context,
+            widgetId = 1,
+            eventEntryLayout = EventEntryLayout.ONE_LINE,
+            autoSizeColumns = false,
+        )
+        assertFalse(InstanceSettings.fromJson(context, null, fixed.widgetId, fixed.toShortJson()).autoSizeColumns)
+    }
+
+    @Test
     fun layoutControlsVisibilityAndPreservesChoice() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val widgetId = generateSequence(893521) { it + 1 }.first { it !in AllSettings.getInstances(context) }

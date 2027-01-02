@@ -23,7 +23,7 @@ import java.util.concurrent.TimeUnit
 /**
  * @author yvolk@yurivolkov.com
  */
-class IllegalInstantDueToTimeZoneTransitionTest : BaseWidgetTest() {
+class DaylightSavingTransitionTest : BaseWidgetTest() {
     private var eventId = 0
 
     /**
@@ -179,6 +179,6 @@ class IllegalInstantDueToTimeZoneTransitionTest : BaseWidgetTest() {
     }
 
     companion object {
-        private val TAG = IllegalInstantDueToTimeZoneTransitionTest::class.java.simpleName
+        private val TAG = DaylightSavingTransitionTest::class.java.simpleName
     }
 }

@@ -7,7 +7,7 @@ import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 /**
  * @author yvolk@yurivolkov.com
  */
-class DefaultColorsEventsTest : BaseWidgetTest() {
+class DefaultEventColorTest : BaseWidgetTest() {
     /**
      * [#327 Today's event color...](https://github.com/plusonelabs/calendar-widget/issues/327)
      * Updated results file to have an ongoing event also.
