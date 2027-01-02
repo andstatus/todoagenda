@@ -14,11 +14,11 @@ import org.andstatus.todoagenda.prefs.SnapshotMode
 import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.task.AbstractTaskProvider
 import org.andstatus.todoagenda.task.TaskEntry
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 import org.andstatus.todoagenda.widget.WidgetEntry
 import org.andstatus.todoagenda.widget.WidgetEntryClick
 
-class EventDebugActivityTest : BaseWidgetTest() {
+class EventDebugActivityTest : WidgetTestBase() {
     @Test
     fun loadsGeneratedDetailsFromIdentifiers() {
         val calendar = EventProviderType.FAKE_CALENDAR

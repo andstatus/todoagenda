@@ -8,7 +8,7 @@ import org.andstatus.todoagenda.calendar.CalendarEvent
 import org.andstatus.todoagenda.prefs.MyLocale.APP_DEFAULT_LOCALE
 import org.andstatus.todoagenda.prefs.OrderedEventSource
 import org.andstatus.todoagenda.provider.QueryRow
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 import org.andstatus.todoagenda.util.DateUtil
 import org.andstatus.todoagenda.util.MyClock
 import org.andstatus.todoagenda.util.toPrettyJson
@@ -23,7 +23,7 @@ import java.util.concurrent.TimeUnit
 /**
  * @author yvolk@yurivolkov.com
  */
-class DaylightSavingTransitionTest : BaseWidgetTest() {
+class DaylightSavingTransitionTest : WidgetTestBase() {
     private var eventId = 0
 
     /**

@@ -6,7 +6,7 @@ import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import org.andstatus.todoagenda.test.R
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 import org.andstatus.todoagenda.widget.DayHeader
 import org.andstatus.todoagenda.widget.LastEntry
 import org.andstatus.todoagenda.widget.LastEntryType
@@ -15,7 +15,7 @@ import org.joda.time.DateTime
 /**
  * @author yvolk@yurivolkov.com
  */
-class MultidayEventTest : BaseWidgetTest() {
+class MultidayEventTest : WidgetTestBase() {
     private var eventId = 0L
 
     /**

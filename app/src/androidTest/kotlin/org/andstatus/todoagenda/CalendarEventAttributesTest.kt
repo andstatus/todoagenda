@@ -9,14 +9,14 @@ import org.andstatus.todoagenda.calendar.CalendarEvent
 import org.andstatus.todoagenda.prefs.EventSource
 import org.andstatus.todoagenda.prefs.OrderedEventSource
 import org.andstatus.todoagenda.provider.EventProviderType
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 import org.joda.time.DateTime
 import org.joda.time.DateTimeZone
 
 /**
  * @author yvolk@yurivolkov.com
  */
-class CalendarEventAttributesTest : BaseWidgetTest() {
+class CalendarEventAttributesTest : WidgetTestBase() {
     private var eventId = 0L
     private val calendar = OrderedEventSource(EventSource(EventProviderType.CALENDAR, 1, "Test calendar", "", 0, true), 1)
 

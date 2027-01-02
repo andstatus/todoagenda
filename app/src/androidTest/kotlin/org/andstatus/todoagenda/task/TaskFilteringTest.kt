@@ -13,7 +13,7 @@ import org.andstatus.todoagenda.prefs.FilterMode
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.TaskScheduling
 import org.andstatus.todoagenda.prefs.TasksWithoutDates
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 import org.andstatus.todoagenda.widget.LastEntryType
 import org.andstatus.todoagenda.widget.WidgetEntry
 import org.andstatus.todoagenda.widget.WidgetEntryPosition
@@ -22,7 +22,7 @@ import org.andstatus.todoagenda.widget.WidgetEntryPosition
  * See https://github.com/andstatus/todoagenda/issues/4
  * @author yvolk@yurivolkov.com
  */
-class TaskFilteringTest : BaseWidgetTest() {
+class TaskFilteringTest : WidgetTestBase() {
     private data class Case(
         val name: String,
         val taskScheduling: TaskScheduling,

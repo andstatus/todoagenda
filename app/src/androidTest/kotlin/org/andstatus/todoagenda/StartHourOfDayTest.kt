@@ -6,7 +6,7 @@ import io.kotest.matchers.shouldBe
 import org.andstatus.todoagenda.calendar.CalendarEntry
 import org.andstatus.todoagenda.prefs.EndedSomeTimeAgo
 import org.andstatus.todoagenda.provider.QueryResultsStorage
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 import org.andstatus.todoagenda.widget.DayHeader
 import org.joda.time.DateTime
 import org.joda.time.DateTimeZone
@@ -14,7 +14,7 @@ import org.joda.time.DateTimeZone
 /**
  * @author yvolk@yurivolkov.com
  */
-class StartHourOfDayTest : BaseWidgetTest() {
+class StartHourOfDayTest : WidgetTestBase() {
     @Test
     fun startHourOfDayTest() {
         val method = "startHourOfDayTest"

@@ -8,9 +8,9 @@ import org.andstatus.todoagenda.prefs.SnapshotMode
 import org.andstatus.todoagenda.prefs.TaskScheduling
 import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.task.astrid.AstridCloneTasksProvider
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 
-class FakeTasksProviderTest : BaseWidgetTest() {
+class FakeTasksProviderTest : WidgetTestBase() {
     private val type = EventProviderType.FAKE_TASKS
 
     @Test

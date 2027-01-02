@@ -3,10 +3,10 @@ package org.andstatus.todoagenda.provider
 import io.kotest.matchers.shouldBe
 import org.andstatus.todoagenda.calendar.CalendarEntry
 import org.andstatus.todoagenda.prefs.SnapshotMode
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 import org.andstatus.todoagenda.testsupport.configureLongCalendar
 
-class SnapshotReplayTest : BaseWidgetTest() {
+class SnapshotReplayTest : WidgetTestBase() {
     @Test
     fun replaysTheSameCalendarEntriesAsTheLiveQuery() {
         val source = testRig.configureLongCalendar()

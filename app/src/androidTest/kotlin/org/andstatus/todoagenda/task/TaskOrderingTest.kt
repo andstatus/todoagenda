@@ -4,9 +4,9 @@ import io.kotest.matchers.shouldBe
 import org.andstatus.todoagenda.prefs.OrderedEventSource
 import org.andstatus.todoagenda.prefs.TaskScheduling
 import org.andstatus.todoagenda.task.Priority.Companion.priority
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 
-class TaskOrderingTest : BaseWidgetTest() {
+class TaskOrderingTest : WidgetTestBase() {
     @Test
     fun selectedDateComesBeforePriority() {
         val day = settings.clock.now().plusDays(1).withTimeAtStartOfDay()

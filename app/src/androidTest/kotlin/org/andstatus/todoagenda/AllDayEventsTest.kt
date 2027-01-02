@@ -2,13 +2,13 @@ package org.andstatus.todoagenda
 
 import io.kotest.assertions.withClue
 import org.andstatus.todoagenda.prefs.AllDayEventsPlacement
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 import org.andstatus.todoagenda.widget.WidgetEntryPosition
 
 /**
  * @author yvolk@yurivolkov.com
  */
-class AllDayEventsTest : BaseWidgetTest() {
+class AllDayEventsTest : WidgetTestBase() {
     @Test
     fun allDayEventsFollowPlacementSetting() {
         val method = "allDayEventsFollowPlacementSetting"

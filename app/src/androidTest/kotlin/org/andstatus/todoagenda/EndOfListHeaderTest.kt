@@ -1,13 +1,13 @@
 package org.andstatus.todoagenda
 
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 import org.andstatus.todoagenda.widget.LastEntryType
 import org.andstatus.todoagenda.widget.WidgetEntryPosition
 
 /**
  * @author yvolk@yurivolkov.com
  */
-class EndOfListHeaderTest : BaseWidgetTest() {
+class EndOfListHeaderTest : WidgetTestBase() {
     @Test
     fun endOfListHeaderPrecedesUndatedEntries() {
         val method = "endOfListHeaderPrecedesUndatedEntries"

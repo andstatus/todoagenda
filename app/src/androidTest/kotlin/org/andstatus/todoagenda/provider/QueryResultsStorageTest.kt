@@ -7,12 +7,12 @@ import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldNotBeSameInstanceAs
 import org.andstatus.todoagenda.calendar.CalendarEventProvider
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 
 /**
  * @author yvolk@yurivolkov.com
  */
-class QueryResultsStorageTest : BaseWidgetTest() {
+class QueryResultsStorageTest : WidgetTestBase() {
     private val projection = CalendarEventProvider.projection
     private val sortOrder = CalendarEventProvider.EVENT_SORT_ORDER
     private var eventId: Long = 0

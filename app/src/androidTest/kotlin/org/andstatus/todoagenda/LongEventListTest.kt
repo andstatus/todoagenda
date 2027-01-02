@@ -6,12 +6,12 @@ import org.andstatus.todoagenda.calendar.FakeCalendar
 import org.andstatus.todoagenda.calendar.FakeCalendar.Companion.EVENTS_ON_EACH_SIDE
 import org.andstatus.todoagenda.calendar.FakeCalendar.Companion.MAX_EVENTS_PER_DAY
 import org.andstatus.todoagenda.prefs.OrderedEventSource
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 import org.andstatus.todoagenda.testsupport.configureLongCalendar
 import org.andstatus.todoagenda.widget.WidgetEntryClick
 import org.joda.time.Minutes
 
-class LongEventListTest : BaseWidgetTest() {
+class LongEventListTest : WidgetTestBase() {
     private val recordedIds = listOf(578L, 577L, 575L, 576L, 525L).map { 2 * EVENTS_ON_EACH_SIDE + 2 + it }
 
     private fun loadEntries(source: OrderedEventSource): List<CalendarEntry> {

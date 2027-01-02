@@ -3,7 +3,7 @@ package org.andstatus.todoagenda
 import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
 import org.andstatus.todoagenda.task.TaskEntry
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 import org.andstatus.todoagenda.util.MyClock
 import org.andstatus.todoagenda.widget.LastEntry
 import org.andstatus.todoagenda.widget.LastEntryType
@@ -12,7 +12,7 @@ import org.andstatus.todoagenda.widget.WidgetEntryPosition
 /**
  * @author yvolk@yurivolkov.com
  */
-class PastDueHeaderWithTasksTest : BaseWidgetTest() {
+class PastDueHeaderWithTasksTest : WidgetTestBase() {
     /**
      * [Issue 205](https://github.com/plusonelabs/calendar-widget/issues/205)
      */

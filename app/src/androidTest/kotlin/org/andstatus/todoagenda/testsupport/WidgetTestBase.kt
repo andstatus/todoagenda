@@ -23,7 +23,7 @@ import kotlin.math.abs
  * @author yvolk@yurivolkov.com
  */
 @RunWith(KotestTestRunner::class)
-abstract class BaseWidgetTest : AnnotationSpec() {
+abstract class WidgetTestBase : AnnotationSpec() {
     protected lateinit var testRig: WidgetTestRig
 
     /**
@@ -176,7 +176,7 @@ abstract class BaseWidgetTest : AnnotationSpec() {
     }
 
     companion object {
-        val TAG: String = BaseWidgetTest::class.java.simpleName
+        val TAG: String = WidgetTestBase::class.java.simpleName
         private const val MAX_MILLIS_TO_WAIT_FOR_LAUNCHER = 2000
         private const val MAX_MILLIS_TO_WAIT_FOR_FACTORY_CREATION = 40000
 

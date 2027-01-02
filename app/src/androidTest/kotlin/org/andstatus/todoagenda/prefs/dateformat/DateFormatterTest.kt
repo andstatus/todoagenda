@@ -4,7 +4,7 @@ import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
 import org.andstatus.todoagenda.R
 import org.andstatus.todoagenda.prefs.MyLocale
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 import org.joda.time.DateTime
 import java.text.SimpleDateFormat
 import java.util.TimeZone
@@ -12,7 +12,7 @@ import java.util.TimeZone
 /**
  * @author yvolk@yurivolkov.com
  */
-class DateFormatterTest : BaseWidgetTest() {
+class DateFormatterTest : WidgetTestBase() {
     @Test
     fun formatsDatesAcrossTimeZones() {
         ensureNonEmptyResults()

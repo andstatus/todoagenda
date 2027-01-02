@@ -4,11 +4,11 @@ import android.provider.CalendarContract
 import io.kotest.matchers.shouldBe
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.provider.EventProviderType
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 import org.andstatus.todoagenda.testsupport.configureLongCalendar
 import org.joda.time.DateTimeZone
 
-class FakeCalendarSourceTest : BaseWidgetTest() {
+class FakeCalendarSourceTest : WidgetTestBase() {
     @Test
     fun onlyTestWidgetsExposeTheFakeCalendar() {
         EventProviderType.FAKE_CALENDAR.hasEventSources() shouldBe false

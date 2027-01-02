@@ -2,14 +2,14 @@ package org.andstatus.todoagenda
 
 import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 import org.andstatus.todoagenda.testsupport.TestLocale
 import org.andstatus.todoagenda.widget.DayHeader
 
 /**
  * @author yvolk@yurivolkov.com
  */
-class DayHeadersShiftTest : BaseWidgetTest() {
+class DayHeadersShiftTest : WidgetTestBase() {
     @Test
     fun firstDayHeaderShowsJanuary8() {
         val method = "firstDayHeaderShowsJanuary8"

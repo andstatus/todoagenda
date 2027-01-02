@@ -8,9 +8,9 @@ import org.andstatus.todoagenda.R
 import org.andstatus.todoagenda.calendar.CalendarEntry
 import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.task.TaskEntry
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 
-class TimeBelowTitleLayoutTest : BaseWidgetTest() {
+class TimeBelowTitleLayoutTest : WidgetTestBase() {
     @Test
     fun eventDetailsShowLocationBelowTitle() {
         val types = setOf(EventProviderType.FAKE_CALENDAR, EventProviderType.FAKE_TASKS)

@@ -6,13 +6,13 @@ import io.kotest.matchers.shouldBe
 import org.andstatus.todoagenda.calendar.CalendarEntry
 import org.andstatus.todoagenda.calendar.CalendarEvent
 import org.andstatus.todoagenda.test.R
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 import org.andstatus.todoagenda.widget.WidgetEntry
 
 /**
  * @author yvolk@yurivolkov.com
  */
-class OngoingEventTest : BaseWidgetTest() {
+class OngoingEventTest : WidgetTestBase() {
     private var eventId = 0L
 
     /**

@@ -4,7 +4,7 @@ import android.util.Log
 import org.andstatus.todoagenda.EnvironmentChangedReceiver
 import org.andstatus.todoagenda.prefs.AllSettings
 import org.andstatus.todoagenda.provider.EventProviderType
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest.Companion.mySleep
+import org.andstatus.todoagenda.testsupport.WidgetTestBase.Companion.mySleep
 import org.junit.runner.Description
 import org.junit.runner.notification.RunListener
 

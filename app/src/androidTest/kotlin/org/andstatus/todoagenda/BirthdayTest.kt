@@ -14,7 +14,7 @@ import org.andstatus.todoagenda.prefs.LastEntryAppearance
 import org.andstatus.todoagenda.prefs.WidgetFonts
 import org.andstatus.todoagenda.prefs.dateformat.DateFormatType
 import org.andstatus.todoagenda.prefs.dateformat.DateFormatValue
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 import org.andstatus.todoagenda.widget.LastEntryType
 import org.andstatus.todoagenda.widget.LastEntryType.END_OF_LIST
 import org.andstatus.todoagenda.widget.LastEntryType.NO_EVENTS
@@ -24,7 +24,7 @@ import org.joda.time.LocalDateTime
 /**
  * @author yvolk@yurivolkov.com
  */
-class BirthdayTest : BaseWidgetTest() {
+class BirthdayTest : WidgetTestBase() {
     private data class Case(
         val now: LocalDateTime,
         val eventsEnded: EndedSomeTimeAgo = EndedSomeTimeAgo.NONE,

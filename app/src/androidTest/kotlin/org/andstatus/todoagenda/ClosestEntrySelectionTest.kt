@@ -3,13 +3,13 @@ package org.andstatus.todoagenda
 import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
 import org.andstatus.todoagenda.test.R
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 import org.andstatus.todoagenda.widget.WidgetEntry
 
 /**
  * @author yvolk@yurivolkov.com
  */
-class ClosestEntrySelectionTest : BaseWidgetTest() {
+class ClosestEntrySelectionTest : WidgetTestBase() {
     @Test
     fun closestDailyAllDayEventIsToday() {
         val method = "closestDailyAllDayEventIsToday"

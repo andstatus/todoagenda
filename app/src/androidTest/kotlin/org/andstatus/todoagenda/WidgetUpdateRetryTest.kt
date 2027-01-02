@@ -5,11 +5,11 @@ import android.os.TransactionTooLargeException
 import androidx.test.platform.app.InstrumentationRegistry
 import io.kotest.matchers.shouldBe
 import org.andstatus.todoagenda.provider.QueryResultsStorage
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 import org.andstatus.todoagenda.testsupport.configureLongCalendar
 import org.andstatus.todoagenda.testsupport.parcelSize
 
-class WidgetUpdateRetryTest : BaseWidgetTest() {
+class WidgetUpdateRetryTest : WidgetTestBase() {
     @Test
     fun retriesWithASmallerCollectionAfterTransactionTooLarge() {
         testRig.configureLongCalendar()

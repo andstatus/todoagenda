@@ -2,12 +2,12 @@ package org.andstatus.todoagenda.task
 
 import io.kotest.matchers.shouldBe
 import org.andstatus.todoagenda.R
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 
 /**
  * @author yvolk@yurivolkov.com
  */
-class TaskColorTest : BaseWidgetTest() {
+class TaskColorTest : WidgetTestBase() {
     @Test
     fun taskListColorOverridesPriority() {
         testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.all_day_tasks)

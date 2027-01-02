@@ -3,12 +3,12 @@ package org.andstatus.todoagenda
 import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
 import org.andstatus.todoagenda.calendar.CalendarEntry
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 
 /**
  * @author yvolk@yurivolkov.com
  */
-class CalendarEventDateAssignmentTest : BaseWidgetTest() {
+class CalendarEventDateAssignmentTest : WidgetTestBase() {
     /**
      * https://github.com/plusonelabs/calendar-widget/issues/205
      */

@@ -1,14 +1,14 @@
 package org.andstatus.todoagenda.prefs
 
 import io.kotest.matchers.shouldBe
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 import org.andstatus.todoagenda.testsupport.TestLocale
 import org.andstatus.todoagenda.util.MyClock
 import org.andstatus.todoagenda.util.TimeUntil
 import org.joda.time.DateTime
 import org.joda.time.DateTimeZone
 
-class TimeUntilTest : BaseWidgetTest() {
+class TimeUntilTest : WidgetTestBase() {
     @Test
     fun timeCalculation() =
         TestLocale.withEnUsLocale {

@@ -4,7 +4,7 @@ import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
 import org.andstatus.todoagenda.provider.QueryRow
-import org.andstatus.todoagenda.testsupport.BaseWidgetTest
+import org.andstatus.todoagenda.testsupport.WidgetTestBase
 import org.andstatus.todoagenda.widget.WidgetEntry
 import java.util.concurrent.TimeUnit
 import java.util.stream.Collectors
@@ -12,7 +12,7 @@ import java.util.stream.Collectors
 /**
  * @author yvolk@yurivolkov.com
  */
-class RecurringEventsTest : BaseWidgetTest() {
+class RecurringEventsTest : WidgetTestBase() {
     private var eventId = 0
 
     /**
@@ -82,6 +82,6 @@ class RecurringEventsTest : BaseWidgetTest() {
                     .setEnd(millis + TimeUnit.HOURS.toMillis(9)),
             )
         }
-        playResults(BaseWidgetTest.Companion.TAG)
+        playResults(WidgetTestBase.Companion.TAG)
     }
 }
