@@ -14,7 +14,7 @@ import java.util.TimeZone
  */
 class DateFormatterTest : BaseWidgetTest() {
     @Test
-    fun testTimeZones() {
+    fun formatsDatesAcrossTimeZones() {
         ensureNonEmptyResults()
         assertNow("2020-02-15T01:00:00.000+08:00")
         assertNow("2020-02-15T23:00:00.000+08:00")
@@ -86,7 +86,7 @@ class DateFormatterTest : BaseWidgetTest() {
         ensureNonEmptyResults()
         val settings = settings
         val now =
-            settings!!
+            settings
                 .clock
                 .now()
                 .withTimeAtStartOfDay()

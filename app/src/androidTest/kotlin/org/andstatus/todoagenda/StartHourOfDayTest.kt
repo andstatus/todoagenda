@@ -1,6 +1,7 @@
 package org.andstatus.todoagenda
 
 import io.kotest.assertions.withClue
+import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import org.andstatus.todoagenda.calendar.CalendarEntry
 import org.andstatus.todoagenda.prefs.EndedSomeTimeAgo
@@ -29,7 +30,7 @@ class StartHourOfDayTest : BaseWidgetTest() {
         assertSplitEvent(method, DateTime(2024, 12, 23, 3, 30, DateTimeZone.UTC))
 
         val thisDay: DateTime =
-            settings.resultsStorage!!
+            settings.resultsStorage.shouldNotBeNull()
                 .executedAt
                 .get()
                 .withTimeAtStartOfDay()
@@ -49,7 +50,7 @@ class StartHourOfDayTest : BaseWidgetTest() {
         entryStartDate: DateTime,
     ) {
         val method = "$methodIn $entryStartDate"
-        val inputs: QueryResultsStorage = settings.resultsStorage!!
+        val inputs: QueryResultsStorage = settings.resultsStorage.shouldNotBeNull()
         val thisDay: DateTime = inputs.executedAt.get().withTimeAtStartOfDay()
 
         playResults(method)

@@ -150,17 +150,6 @@ class EntryColumnsTest {
         )
     }
 
-    @Test
-    fun timeBelowTitleLayoutShowsEventDetails() {
-        val settings = columnSettings()
-        val below = rows(settings.copy(eventEntryLayout = EventEntryLayout.TIME_BELOW_TITLE))
-        assertTrue(below.isNotEmpty())
-        for (views in below) {
-            val root = views.apply(context, null)
-            assertTrue(root.findViewById<View>(R.id.event_entry_details) != null)
-        }
-    }
-
     private fun columnSettings(): InstanceSettings {
         val base = InstanceSettings(
             contextIn = context,

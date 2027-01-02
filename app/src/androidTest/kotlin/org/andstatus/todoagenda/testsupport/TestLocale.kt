@@ -19,7 +19,6 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.content.res.Configuration
 import android.os.LocaleList
-import android.text.TextUtils
 import androidx.test.platform.app.InstrumentationRegistry
 import org.andstatus.todoagenda.prefs.MyLocale
 import java.util.Locale
@@ -80,10 +79,10 @@ object TestLocale {
     }
 
     fun localeToLanguage(locale: String?): String {
-        if (TextUtils.isEmpty(locale)) {
+        if (locale.isNullOrEmpty()) {
             return ""
         }
-        val indHyphen = locale!!.indexOf('-')
+        val indHyphen = locale.indexOf('-')
         return if (indHyphen < 1) {
             locale
         } else {
@@ -92,10 +91,10 @@ object TestLocale {
     }
 
     fun localeToCountry(locale: String?): String {
-        if (TextUtils.isEmpty(locale)) {
+        if (locale.isNullOrEmpty()) {
             return ""
         }
-        val indHyphen = locale!!.indexOf("-r")
+        val indHyphen = locale.indexOf("-r")
         return if (indHyphen < 0) {
             ""
         } else {

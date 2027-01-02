@@ -11,8 +11,8 @@ import org.andstatus.todoagenda.widget.DayHeader
  */
 class DayHeadersShiftTest : BaseWidgetTest() {
     @Test
-    fun testDayHeadersShift() {
-        val method = "testDayHeadersShift"
+    fun firstDayHeaderShowsJanuary8() {
+        val method = "firstDayHeaderShowsJanuary8"
         testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.day_headers_shift)
         playResults(method)
         val dayHeader0 = factory.widgetEntries[0] as DayHeader

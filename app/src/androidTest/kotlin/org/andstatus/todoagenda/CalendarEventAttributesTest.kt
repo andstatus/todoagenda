@@ -21,7 +21,7 @@ class CalendarEventAttributesTest : BaseWidgetTest() {
     private val calendar = OrderedEventSource(EventSource(EventProviderType.CALENDAR, 1, "Test calendar", "", 0, true), 1)
 
     @Test
-    fun testEventAttributes() {
+    fun timedEventPreservesAlarmAndRecurrenceFlags() {
         testRig.settings = settings.copy(showCurrentTimeLine = false, activeEventSourcesIn = listOf(calendar))
         val today = settings.clock.now().withTimeAtStartOfDay()
         val event =
@@ -51,7 +51,7 @@ class CalendarEventAttributesTest : BaseWidgetTest() {
     }
 
     @Test
-    fun testAlldayEventAttributes() {
+    fun allDayEventPreservesDatesAndAttributes() {
         testRig.settings = settings.copy(showCurrentTimeLine = false, activeEventSourcesIn = listOf(calendar))
         val today = settings.clock.now().withTimeAtStartOfDay()
         val event =
@@ -78,7 +78,7 @@ class CalendarEventAttributesTest : BaseWidgetTest() {
     }
 
     @Test
-    fun testAlldayEventMillis() {
+    fun allDayEventWithoutEndLastsOneUtcDay() {
         val today = settings.clock.now(DateTimeZone.UTC).withTimeAtStartOfDay()
         val event =
             CalendarEvent(

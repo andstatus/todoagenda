@@ -19,7 +19,7 @@ class OngoingEventTest : BaseWidgetTest() {
      * See [Issue 199](https://github.com/plusonelabs/calendar-widget/issues/199)
      */
     @Test
-    fun testTodaysOngoingEvent() {
+    fun ongoingEventKeepsTodaysStartAndEndTimes() {
         val today = settings.clock.now().withTimeAtStartOfDay()
         val event =
             CalendarEvent(
@@ -43,16 +43,16 @@ class OngoingEventTest : BaseWidgetTest() {
         }
         entry.shouldNotBeNull()
         withClue("Is active event") {
-            entry!!.event.isOngoing shouldBe true
+            entry.event.isOngoing shouldBe true
         }
         withClue("Is not part of Multi Day Event") {
-            entry!!.isPartOfMultiDayEvent shouldBe false
+            entry.isPartOfMultiDayEvent shouldBe false
         }
         withClue("Start Time didn't change for today's event") {
-            entry!!.entryDate shouldBe event.startDate
+            entry.entryDate shouldBe event.startDate
         }
         withClue("End Time didn't change for today's event") {
-            entry!!.endDate shouldBe event.endDate
+            entry.endDate shouldBe event.endDate
         }
     }
 
@@ -60,7 +60,7 @@ class OngoingEventTest : BaseWidgetTest() {
      * See [Issue 199](https://github.com/plusonelabs/calendar-widget/issues/199)
      */
     @Test
-    fun testYesterdaysOngoingEvent() {
+    fun ongoingEventFromYesterdayStartsAtMidnightToday() {
         val today = settings.clock.now().withTimeAtStartOfDay()
         val event =
             CalendarEvent(
@@ -84,27 +84,27 @@ class OngoingEventTest : BaseWidgetTest() {
         }
         entry.shouldNotBeNull()
         withClue("Is active event") {
-            entry!!.event.isOngoing shouldBe true
+            entry.event.isOngoing shouldBe true
         }
         withClue("Is Part of Multi Day Event") {
-            entry!!.isPartOfMultiDayEvent shouldBe true
+            entry.isPartOfMultiDayEvent shouldBe true
         }
         withClue("Is not start of Multi Day Event") {
-            entry!!.isStartOfMultiDayEvent shouldBe false
+            entry.isStartOfMultiDayEvent shouldBe false
         }
         withClue("Is end of Multi Day Event") {
-            entry!!.isEndOfMultiDayEvent shouldBe true
+            entry.isEndOfMultiDayEvent shouldBe true
         }
         withClue("Yesterday's event entry start time is midnight") {
-            entry!!.entryDate shouldBe today
+            entry.entryDate shouldBe today
         }
         withClue("End Time didn't change for yesterday's event") {
-            entry!!.endDate shouldBe event.endDate
+            entry.endDate shouldBe event.endDate
         }
     }
 
     @Test
-    fun testEventWhichCarryOverToTheNextDay() {
+    fun ongoingOvernightEventStartsToday() {
         val today = settings.clock.now().withTimeAtStartOfDay()
         val event =
             CalendarEvent(
@@ -129,28 +129,28 @@ class OngoingEventTest : BaseWidgetTest() {
         }
         entry.shouldNotBeNull()
         withClue("Is active event") {
-            entry!!.event.isOngoing shouldBe true
+            entry.event.isOngoing shouldBe true
         }
         withClue("Is Part of Multi Day Event") {
-            entry!!.isPartOfMultiDayEvent shouldBe true
+            entry.isPartOfMultiDayEvent shouldBe true
         }
         withClue("Is start of Multi Day Event") {
-            entry!!.isStartOfMultiDayEvent shouldBe true
+            entry.isStartOfMultiDayEvent shouldBe true
         }
         withClue("Is not an end of Multi Day Event") {
-            entry!!.isEndOfMultiDayEvent shouldBe false
+            entry.isEndOfMultiDayEvent shouldBe false
         }
         withClue("Start Time didn't change for today's event") {
-            entry!!.entryDate shouldBe event.startDate
+            entry.entryDate shouldBe event.startDate
         }
         withClue("Entry end time is the same as Event end time") {
-            entry!!.endDate shouldBe event.endDate
+            entry.endDate shouldBe event.endDate
         }
     }
 
     @Test
-    fun testMultiDayOngoingEvents() {
-        val method = "testMultiDayOngoingEvents"
+    fun ongoingMultidayEventShowsOnlyItsCurrentDay() {
+        val method = "ongoingMultidayEventShowsOnlyItsCurrentDay"
         testRig.loadResultsAndSettings(R.raw.multi_day_ongoing)
         playResults(method)
         val thisDay = settings.clock.dayOf(testRig.executedAt)

@@ -336,7 +336,8 @@ class ColorThemeSettingsEditingTest : AnnotationSpec() {
                         activity.supportFragmentManager
                             .findFragmentByTag(WidgetConfigurationActivity.FRAGMENT_TAG) as? PreferenceFragmentCompat
                 }
-                if (fragment?.isResumed == true) return fragment!!
+                val candidate = fragment
+                if (candidate?.isResumed == true) return candidate
             }
             Thread.sleep(50)
         }

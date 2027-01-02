@@ -13,7 +13,7 @@ class WidgetUpdateRetryTest : BaseWidgetTest() {
     @Test
     fun retriesWithASmallerCollectionAfterTransactionTooLarge() {
         testRig.configureLongCalendar()
-        factory1.reload()
+        initialFactory.reload()
         val widgetSettings = settings
         val widgetId = widgetSettings.widgetId
         val manager = AppWidgetManager.getInstance(testRig.context)

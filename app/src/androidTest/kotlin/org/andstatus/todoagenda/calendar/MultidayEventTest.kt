@@ -22,7 +22,7 @@ class MultidayEventTest : BaseWidgetTest() {
      * Issue #206 https://github.com/plusonelabs/calendar-widget/issues/206
      */
     @Test
-    fun testEventWhichCarryOverToTheNextDay() {
+    fun overnightEventHasAnEntryForEachDay() {
         val today = settings.clock.thisDay()
         val event =
             CalendarEvent(
@@ -51,50 +51,50 @@ class MultidayEventTest : BaseWidgetTest() {
         }
         entry1.shouldNotBeNull()
         withClue("Is not active event") {
-            entry1!!.event.isOngoing shouldBe false
+            entry1.event.isOngoing shouldBe false
         }
         withClue("Days of event") {
-            entry1!!.event.daysOfEvent shouldBe 2
+            entry1.event.daysOfEvent shouldBe 2
         }
         withClue("First day of event") {
-            entry1!!.event.dayOfEvent(entry1!!.entryDay) shouldBe 1
+            entry1.event.dayOfEvent(entry1.entryDay) shouldBe 1
         }
         withClue("Is Part of Multi Day Event") {
-            entry1!!.isPartOfMultiDayEvent shouldBe true
+            entry1.isPartOfMultiDayEvent shouldBe true
         }
         withClue("Is start of Multi Day Event") {
-            entry1!!.isStartOfMultiDayEvent shouldBe true
+            entry1.isStartOfMultiDayEvent shouldBe true
         }
         withClue("Is not an end of Multi Day Event") {
-            entry1!!.isEndOfMultiDayEvent shouldBe false
+            entry1.isEndOfMultiDayEvent shouldBe false
         }
         withClue("Start Time didn't change for today's event") {
-            entry1!!.entryDate shouldBe event.startDate
+            entry1.entryDate shouldBe event.startDate
         }
         withClue("Entry end time should be the same as Event end time") {
-            entry1!!.endDate shouldBe event.endDate
+            entry1.endDate shouldBe event.endDate
         }
         entry2.shouldNotBeNull()
         withClue("Is not active event") {
-            entry2!!.event.isOngoing shouldBe false
+            entry2.event.isOngoing shouldBe false
         }
         withClue("Second day of event") {
-            entry2!!.event.dayOfEvent(entry2!!.entryDay) shouldBe 2
+            entry2.event.dayOfEvent(entry2.entryDay) shouldBe 2
         }
         withClue("Is Part of Multi Day Event") {
-            entry2!!.isPartOfMultiDayEvent shouldBe true
+            entry2.isPartOfMultiDayEvent shouldBe true
         }
         withClue("Is not start of Multi Day Event") {
-            entry2!!.isStartOfMultiDayEvent shouldBe false
+            entry2.isStartOfMultiDayEvent shouldBe false
         }
         withClue("Is end of Multi Day Event") {
-            entry2!!.isEndOfMultiDayEvent shouldBe true
+            entry2.isEndOfMultiDayEvent shouldBe true
         }
         withClue("Start Time of tomorrow's entry is midnight") {
-            entry2!!.entryDate shouldBe today.plusDays(1)
+            entry2.entryDate shouldBe today.plusDays(1)
         }
         withClue("Tomorrow event entry end time is the same as for the event") {
-            entry2!!.endDate shouldBe entry2!!.event.endDate
+            entry2.endDate shouldBe entry2.event.endDate
         }
     }
 
@@ -102,7 +102,7 @@ class MultidayEventTest : BaseWidgetTest() {
      * https://github.com/plusonelabs/calendar-widget/issues/184#issuecomment-142671469
      */
     @Test
-    fun testThreeDaysEvent() {
+    fun threeDayEventIncludesSunday() {
         val friday = dateTime(2015, 9, 18)
         val sunday = friday.plusDays(2)
         val event =
@@ -125,8 +125,8 @@ class MultidayEventTest : BaseWidgetTest() {
     }
 
     @Test
-    fun testInsidePeriod() {
-        val method = "testInsidePeriod"
+    fun multidayAllDayEventSpansVisiblePeriod() {
+        val method = "multidayAllDayEventSpansVisiblePeriod"
         testRig.loadResultsAndSettings(R.raw.multi_day)
         val dateRange = 30
         testRig.settings = settings.copy(eventRange = dateRange)
@@ -189,8 +189,8 @@ class MultidayEventTest : BaseWidgetTest() {
         sunday: DateTime,
         currentDateTime: DateTime,
     ) {
-        val entry1 = getSundayEntryAt(event, currentDateTime)
-        entry1!!.entryDate shouldBe sunday
+        val entry1 = getSundayEntryAt(event, currentDateTime).shouldNotBeNull()
+        entry1.entryDate shouldBe sunday
         entry1.endDate shouldBe event.endDate
         entry1.title shouldBe event.title
         val timeString = entry1.eventTimeString

@@ -11,8 +11,8 @@ import org.andstatus.todoagenda.widget.WidgetEntry
  */
 class ClosestEntrySelectionTest : BaseWidgetTest() {
     @Test
-    fun testClosestAllDayDailyEvent() {
-        val method = "testClosestAllDayDailyEvent"
+    fun closestDailyAllDayEventIsToday() {
+        val method = "closestDailyAllDayEventIsToday"
         testRig.loadResultsAndSettings(R.raw.daily_all_day_event)
         testRig.settings = settings.copy(showOnlyClosestInstanceOfRecurringEvent = true)
         playResults(method)
@@ -33,8 +33,8 @@ class ClosestEntrySelectionTest : BaseWidgetTest() {
     }
 
     @Test
-    fun testClosestEntryOfNotFilledMultiDayEvent() {
-        val method = "testClosestEntryOfNotFilledMultiDayEvent"
+    fun unfilledMultidayEventShowsOnlyItsClosestDay() {
+        val method = "unfilledMultidayEventShowsOnlyItsClosestDay"
         testRig.loadResultsAndSettings(R.raw.daily_all_day_event)
         testRig.settings = settings.copy(fillAllDayEvents = false)
         playResults(method)

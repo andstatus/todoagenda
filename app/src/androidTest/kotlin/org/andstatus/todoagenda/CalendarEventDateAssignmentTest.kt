@@ -13,8 +13,8 @@ class CalendarEventDateAssignmentTest : BaseWidgetTest() {
      * https://github.com/plusonelabs/calendar-widget/issues/205
      */
     @Test
-    fun testIssue205() {
-        val method = "testIssue205"
+    fun eventsRemainOnTheirExpectedWeekendDays() {
+        val method = "eventsRemainOnTheirExpectedWeekendDays"
         testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.wrong_dates_lost_events)
         testRig.settings = settings.copy(showCurrentTimeLine = false)
         playResults(method)

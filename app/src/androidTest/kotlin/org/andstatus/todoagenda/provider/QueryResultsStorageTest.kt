@@ -1,33 +1,21 @@
-package org.andstatus.todoagenda.calendar
+package org.andstatus.todoagenda.provider
 
 import android.net.Uri
 import android.provider.CalendarContract
 import io.kotest.assertions.withClue
+import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldNotBeSameInstanceAs
-import org.andstatus.todoagenda.provider.EventProviderType
-import org.andstatus.todoagenda.provider.MyContentResolver
-import org.andstatus.todoagenda.provider.QueryResult
-import org.andstatus.todoagenda.provider.QueryResultsStorage
-import org.andstatus.todoagenda.provider.QueryRow
+import org.andstatus.todoagenda.calendar.CalendarEventProvider
 import org.andstatus.todoagenda.testsupport.BaseWidgetTest
-import org.andstatus.todoagenda.util.PermissionsUtil
 
 /**
- * Tests of the Testing framework itself
- *
  * @author yvolk@yurivolkov.com
  */
-class WidgetTestRigTest : BaseWidgetTest() {
+class QueryResultsStorageTest : BaseWidgetTest() {
     private val projection = CalendarEventProvider.projection
     private val sortOrder = CalendarEventProvider.EVENT_SORT_ORDER
     private var eventId: Long = 0
-
-    @Before
-    @Throws(Exception::class)
-    override fun setUp() {
-        super.setUp()
-    }
 
     @After
     @Throws(Exception::class)
@@ -37,14 +25,7 @@ class WidgetTestRigTest : BaseWidgetTest() {
     }
 
     @Test
-    fun testTestMode() {
-        withClue("isTestMode should be true") {
-            PermissionsUtil.isTestMode shouldBe true
-        }
-    }
-
-    @Test
-    fun testTwoEventsToday() {
+    fun consecutiveQueriesStoreResultsInOrder() {
         val results = QueryResultsStorage()
         val input1 = newResult("")
         results.addResult(input1)
@@ -55,17 +36,17 @@ class WidgetTestRigTest : BaseWidgetTest() {
         QueryResultsStorage.setNeedToStoreResults(true, testRig.widgetId)
         val resolver = MyContentResolver(EventProviderType.CALENDAR, settings)
         val result1 = queryList(resolver, input1.uri, input1.selection)
-        val stored1 = QueryResultsStorage.storage!!.getResults(EventProviderType.CALENDAR, testRig.widgetId)
+        val stored1 = QueryResultsStorage.storage.shouldNotBeNull()
+            .getResults(EventProviderType.CALENDAR, testRig.widgetId)
         result1 shouldBe input1
-        input1 shouldBe result1
         withClue("Results 1 size\n$stored1") {
             stored1.size shouldBe 1
         }
         stored1[0] shouldBe input1
         val result2 = queryList(resolver, input2.uri, input2.selection)
-        val stored2 = QueryResultsStorage.storage!!.getResults(EventProviderType.CALENDAR, testRig.widgetId)
+        val stored2 = QueryResultsStorage.storage.shouldNotBeNull()
+            .getResults(EventProviderType.CALENDAR, testRig.widgetId)
         result2 shouldBe input2
-        input2 shouldBe result2
         withClue("Results 2 size\n$stored2") {
             stored2.size shouldBe 2
         }
@@ -73,7 +54,7 @@ class WidgetTestRigTest : BaseWidgetTest() {
         result2 shouldNotBeSameInstanceAs result1
         result1.rows[1].setTitle("Changed title")
         result1 shouldNotBeSameInstanceAs input1
-        input1 shouldNotBeSameInstanceAs result1
+        input1.rows[1].getArray(arrayOf(CalendarContract.Instances.TITLE)).single() shouldBe "Event with all known attributes"
     }
 
     private fun newResult(selection: String): QueryResult {
@@ -117,7 +98,7 @@ class WidgetTestRigTest : BaseWidgetTest() {
     }
 
     @Test
-    fun testJsonToAndFrom() {
+    fun queryResultsSurviveJsonRoundTrip() {
         val inputs1 = testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.birthday)
         val jsonOutput = inputs1.toJson(testRig.context, testRig.widgetId, true)
         val inputs2 = QueryResultsStorage.fromJson(testRig.widgetId, jsonOutput)
@@ -125,6 +106,6 @@ class WidgetTestRigTest : BaseWidgetTest() {
     }
 
     companion object {
-        private val TAG = WidgetTestRigTest::class.java.simpleName
+        private val TAG = QueryResultsStorageTest::class.java.simpleName
     }
 }

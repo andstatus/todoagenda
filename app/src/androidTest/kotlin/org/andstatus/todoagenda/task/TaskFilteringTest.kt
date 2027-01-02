@@ -1,9 +1,13 @@
 package org.andstatus.todoagenda.task
 
 import io.kotest.assertions.withClue
+import io.kotest.common.KotestInternal
+import io.kotest.core.names.TestNameBuilder
+import io.kotest.core.spec.TestDefinition
+import io.kotest.core.spec.TestDefinitionBuilder
+import io.kotest.core.test.TestType
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldStartWith
-import org.andstatus.todoagenda.R
 import org.andstatus.todoagenda.layout.EventEntryLayout
 import org.andstatus.todoagenda.prefs.FilterMode
 import org.andstatus.todoagenda.prefs.InstanceSettings
@@ -13,18 +17,27 @@ import org.andstatus.todoagenda.testsupport.BaseWidgetTest
 import org.andstatus.todoagenda.widget.LastEntryType
 import org.andstatus.todoagenda.widget.WidgetEntry
 import org.andstatus.todoagenda.widget.WidgetEntryPosition
-import java.util.function.UnaryOperator
 
 /**
  * See https://github.com/andstatus/todoagenda/issues/4
  * @author yvolk@yurivolkov.com
  */
 class TaskFilteringTest : BaseWidgetTest() {
-    @Test
-    fun dateDueNoFilters() {
-        val method = "dateDueNoFilters"
-        val names =
-            listOf(
+    private data class Case(
+        val name: String,
+        val taskScheduling: TaskScheduling,
+        val taskWithoutDates: TasksWithoutDates,
+        val filterMode: FilterMode,
+        val expected: List<String>,
+    )
+
+    private val cases = listOf(
+        Case(
+            name = "dateDueNoFilters",
+            taskScheduling = TaskScheduling.DATE_DUE,
+            taskWithoutDates = TasksWithoutDates.END_OF_TODAY,
+            filterMode = FilterMode.NO_FILTERING,
+            expected = listOf(
                 WidgetEntryPosition.DAY_HEADER.value,
                 "task11 ",
                 "task5 ",
@@ -53,24 +66,15 @@ class TaskFilteringTest : BaseWidgetTest() {
                 "task4 ",
                 "task2 ",
                 "task15 ",
-            )
-        val setter =
-            UnaryOperator { settings: InstanceSettings ->
-                settings.copy(
-                    taskScheduling = TaskScheduling.DATE_DUE,
-                    taskWithoutDates = TasksWithoutDates.END_OF_TODAY,
-                    filterModeIn = FilterMode.NO_FILTERING,
-                )
-            }
-        oneCase(method, setter, names)
-    }
-
-    /** T1 at https://github.com/andstatus/todoagenda/issues/4#issue-551945909  */
-    @Test
-    fun dateDueEndOfList() {
-        val method = "dateDueNoFilters"
-        val names =
-            listOf(
+            ),
+        ),
+        // T1 at https://github.com/andstatus/todoagenda/issues/4#issue-551945909
+        Case(
+            name = "dateDueEndOfList",
+            taskScheduling = TaskScheduling.DATE_DUE,
+            taskWithoutDates = TasksWithoutDates.END_OF_LIST,
+            filterMode = FilterMode.NO_FILTERING,
+            expected = listOf(
                 WidgetEntryPosition.DAY_HEADER.value,
                 "task11 ",
                 "task5 ",
@@ -99,22 +103,14 @@ class TaskFilteringTest : BaseWidgetTest() {
                 "task15 ",
                 "task10 ",
                 "task9 ",
-            )
-        val setter =
-            UnaryOperator { settings: InstanceSettings ->
-                settings.copy(
-                    taskWithoutDates = TasksWithoutDates.END_OF_LIST,
-                    filterModeIn = FilterMode.NO_FILTERING,
-                )
-            }
-        oneCase(method, setter, names)
-    }
-
-    @Test
-    fun dateDueFiltered() {
-        val method = "testDateDueFiltered"
-        val names =
-            listOf(
+            ),
+        ),
+        Case(
+            name = "dateDueFiltered",
+            taskScheduling = TaskScheduling.DATE_DUE,
+            taskWithoutDates = TasksWithoutDates.END_OF_TODAY,
+            filterMode = FilterMode.DEBUG_FILTER,
+            expected = listOf(
                 WidgetEntryPosition.DAY_HEADER.value,
                 "task5 ",
                 WidgetEntryPosition.DAY_HEADER.value,
@@ -136,22 +132,14 @@ class TaskFilteringTest : BaseWidgetTest() {
                 WidgetEntryPosition.END_OF_LIST_HEADER.value,
                 "task8 ",
                 "task2 ",
-            )
-        val setter =
-            UnaryOperator { settings: InstanceSettings ->
-                settings.copy(
-                    taskWithoutDates = TasksWithoutDates.END_OF_TODAY,
-                    filterModeIn = FilterMode.DEBUG_FILTER,
-                )
-            }
-        oneCase(method, setter, names)
-    }
-
-    @Test
-    fun dateDueFilteredHideNoDates() {
-        val method = "dateDueFilteredHideNoDates"
-        val names =
-            listOf(
+            ),
+        ),
+        Case(
+            name = "dateDueFilteredHideNoDates",
+            taskScheduling = TaskScheduling.DATE_DUE,
+            taskWithoutDates = TasksWithoutDates.HIDE,
+            filterMode = FilterMode.DEBUG_FILTER,
+            expected = listOf(
                 WidgetEntryPosition.DAY_HEADER.value,
                 "task5 ",
                 WidgetEntryPosition.DAY_HEADER.value,
@@ -172,23 +160,14 @@ class TaskFilteringTest : BaseWidgetTest() {
                 WidgetEntryPosition.END_OF_LIST_HEADER.value,
                 "task8 ",
                 "task2 ",
-            )
-        val setter =
-            UnaryOperator { settings: InstanceSettings ->
-                settings.copy(
-                    taskScheduling = TaskScheduling.DATE_DUE,
-                    taskWithoutDates = TasksWithoutDates.HIDE,
-                    filterModeIn = FilterMode.DEBUG_FILTER,
-                )
-            }
-        oneCase(method, setter, names)
-    }
-
-    @Test
-    fun dateStartedNoFilters() {
-        val method = "dateStartedNoFilters"
-        val names =
-            listOf(
+            ),
+        ),
+        Case(
+            name = "dateStartedNoFilters",
+            taskScheduling = TaskScheduling.DATE_STARTED,
+            taskWithoutDates = TasksWithoutDates.END_OF_TODAY,
+            filterMode = FilterMode.NO_FILTERING,
+            expected = listOf(
                 WidgetEntryPosition.DAY_HEADER.value,
                 "task11 ",
                 "task5 ",
@@ -216,24 +195,15 @@ class TaskFilteringTest : BaseWidgetTest() {
                 WidgetEntryPosition.END_OF_LIST_HEADER.value,
                 "task14 ",
                 "task15 ",
-            )
-        val setter =
-            UnaryOperator { settings: InstanceSettings ->
-                settings.copy(
-                    taskScheduling = TaskScheduling.DATE_STARTED,
-                    taskWithoutDates = TasksWithoutDates.END_OF_TODAY,
-                    filterModeIn = FilterMode.NO_FILTERING,
-                )
-            }
-        oneCase(method, setter, names)
-    }
-
-    /** T2 at https://github.com/andstatus/todoagenda/issues/4#issue-551945909  */
-    @Test
-    fun dateStartedEndOfList() {
-        val method = "dateStartedEndOfList"
-        val names =
-            listOf(
+            ),
+        ),
+        // T2 at https://github.com/andstatus/todoagenda/issues/4#issue-551945909
+        Case(
+            name = "dateStartedEndOfList",
+            taskScheduling = TaskScheduling.DATE_STARTED,
+            taskWithoutDates = TasksWithoutDates.END_OF_LIST,
+            filterMode = FilterMode.NO_FILTERING,
+            expected = listOf(
                 WidgetEntryPosition.DAY_HEADER.value,
                 "task11 ",
                 "task5 ",
@@ -261,23 +231,14 @@ class TaskFilteringTest : BaseWidgetTest() {
                 "task15 ",
                 "task10 ",
                 "task9 ",
-            )
-        val setter =
-            UnaryOperator { settings: InstanceSettings ->
-                settings.copy(
-                    taskScheduling = TaskScheduling.DATE_STARTED,
-                    taskWithoutDates = TasksWithoutDates.END_OF_LIST,
-                    filterModeIn = FilterMode.NO_FILTERING,
-                )
-            }
-        oneCase(method, setter, names)
-    }
-
-    @Test
-    fun dateStartedHideNoDates() {
-        val method = "dateStartedHideNoDates"
-        val names =
-            listOf(
+            ),
+        ),
+        Case(
+            name = "dateStartedHideNoDates",
+            taskScheduling = TaskScheduling.DATE_STARTED,
+            taskWithoutDates = TasksWithoutDates.HIDE,
+            filterMode = FilterMode.NO_FILTERING,
+            expected = listOf(
                 WidgetEntryPosition.DAY_HEADER.value,
                 "task11 ",
                 "task5 ",
@@ -303,23 +264,14 @@ class TaskFilteringTest : BaseWidgetTest() {
                 WidgetEntryPosition.END_OF_LIST_HEADER.value,
                 "task14 ",
                 "task15 ",
-            )
-        val setter =
-            UnaryOperator { settings: InstanceSettings ->
-                settings.copy(
-                    taskScheduling = TaskScheduling.DATE_STARTED,
-                    taskWithoutDates = TasksWithoutDates.HIDE,
-                    filterModeIn = FilterMode.NO_FILTERING,
-                )
-            }
-        oneCase(method, setter, names)
-    }
-
-    @Test
-    fun dateStartedFiltered() {
-        val method = "dateStartedFiltered"
-        val names =
-            listOf(
+            ),
+        ),
+        Case(
+            name = "dateStartedFiltered",
+            taskScheduling = TaskScheduling.DATE_STARTED,
+            taskWithoutDates = TasksWithoutDates.END_OF_TODAY,
+            filterMode = FilterMode.DEBUG_FILTER,
+            expected = listOf(
                 WidgetEntryPosition.DAY_HEADER.value,
                 "task5 ",
                 WidgetEntryPosition.DAY_HEADER.value,
@@ -340,21 +292,43 @@ class TaskFilteringTest : BaseWidgetTest() {
                 "task8 ",
                 "",
                 "task17 ",
-            )
-        val setter =
-            UnaryOperator { settings: InstanceSettings ->
-                settings.copy(
-                    taskScheduling = TaskScheduling.DATE_STARTED,
-                    taskWithoutDates = TasksWithoutDates.END_OF_TODAY,
-                    filterModeIn = FilterMode.DEBUG_FILTER,
-                )
+            ),
+        ),
+    )
+
+    @OptIn(KotestInternal::class)
+    override fun tests(): List<TestDefinition> =
+        super.tests() + cases.map { case ->
+            val name = TestNameBuilder.builder(case.name).build()
+            TestDefinitionBuilder.builder(name, TestType.Test).build { checkFiltering(case) }
+        }
+
+    private fun checkFiltering(case: Case) {
+        testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.filter_tasks_308_no_filters)
+        val base = settings.copy(
+            taskScheduling = case.taskScheduling,
+            taskWithoutDates = case.taskWithoutDates,
+            filterModeIn = case.filterMode,
+            showCurrentTimeLine = false,
+        )
+        for (layout in listOf(base.eventEntryLayout, EventEntryLayout.ONE_LINE)) {
+            testRig.settings = base.copy(eventEntryLayout = layout)
+            playResults(case.name)
+            val entries = factory.widgetEntries
+            case.expected.forEachIndexed { index, expected ->
+                withClue("layout=$layout, index=$index") {
+                    when (val position = WidgetEntryPosition.fromValue(expected)) {
+                        WidgetEntryPosition.UNKNOWN -> entries[index].title shouldStartWith expected
+                        else -> entries[index].entryPosition shouldBe position
+                    }
+                }
             }
-        oneCase(method, setter, names)
+        }
     }
 
     @Test
-    fun testTasksWithoutStartAndDueDates() {
-        val method = "testTasksWithoutStartAndDueDates"
+    fun hidingUndatedTasksRemovesEndOfListEntries() {
+        val method = "hidingUndatedTasksRemovesEndOfListEntries"
         testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.real_tasks)
         playResults(method)
         withClue("No End of list entries although filters are off") {
@@ -381,8 +355,8 @@ class TaskFilteringTest : BaseWidgetTest() {
 
     /** https://github.com/andstatus/todoagenda/issues/102 */
     @Test
-    fun testIssue102() {
-        val method = "testIssue102"
+    fun tomorrowsTasksAreExcludedFromTodaysRange() {
+        val method = "tomorrowsTasksAreExcludedFromTodaysRange"
         testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.tomorrows_tasks_one_week)
         playResults(method)
         assertLastEntry(12, LastEntryType.END_OF_LIST)
@@ -398,49 +372,5 @@ class TaskFilteringTest : BaseWidgetTest() {
             )
         playResults(method)
         assertLastEntry(9, LastEntryType.END_OF_LIST)
-    }
-
-    private fun oneCase(
-        method: String,
-        setter: UnaryOperator<InstanceSettings>,
-        names: List<String>,
-    ) {
-        testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.filter_tasks_308_no_filters)
-        oneCaseSettings(method, setter, names)
-        oneCaseSettings(
-            method,
-            { settings: InstanceSettings ->
-                setter.apply(settings).copy(
-                    eventEntryLayout = (EventEntryLayout.ONE_LINE),
-                )
-            },
-            names,
-        )
-    }
-
-    private fun oneCaseSettings(
-        method: String,
-        setter: UnaryOperator<InstanceSettings>,
-        names: List<String>,
-    ) {
-        testRig.settings =
-            setter
-                .apply(settings)
-                .copy(showCurrentTimeLine = false)
-        playResults(method)
-        val widgetEntries = factory.widgetEntries
-        for (ind in names.indices) {
-            when (val entryPosition = WidgetEntryPosition.fromValue(names[ind])) {
-                WidgetEntryPosition.UNKNOWN ->
-                    withClue("ind=$ind") {
-                        widgetEntries[ind].title shouldStartWith names[ind]
-                    }
-
-                else ->
-                    withClue("ind=$ind") {
-                        widgetEntries[ind].entryPosition shouldBe entryPosition
-                    }
-            }
-        }
     }
 }

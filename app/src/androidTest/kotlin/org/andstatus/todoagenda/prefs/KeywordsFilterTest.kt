@@ -12,7 +12,7 @@ import org.junit.runner.RunWith
 @RunWith(KotestTestRunner::class)
 class KeywordsFilterTest : AnnotationSpec() {
     @Test
-    fun testPhrases() {
+    fun parsesAndMatchesKeywordPhrases() {
         var query = "\"do it\""
         val keywordDN = "do it"
         assertOneQueryToKeywords(query, keywordDN)

@@ -15,8 +15,8 @@ class LongEventListTest : BaseWidgetTest() {
     private val recordedIds = listOf(578L, 577L, 575L, 576L, 525L).map { 2 * EVENTS_ON_EACH_SIDE + 2 + it }
 
     private fun loadEntries(source: OrderedEventSource): List<CalendarEntry> {
-        factory1.reload()
-        return factory1.widgetEntries.filterIsInstance<CalendarEntry>().filter { it.source == source }
+        initialFactory.reload()
+        return initialFactory.widgetEntries.filterIsInstance<CalendarEntry>().filter { it.source == source }
     }
 
     @Test

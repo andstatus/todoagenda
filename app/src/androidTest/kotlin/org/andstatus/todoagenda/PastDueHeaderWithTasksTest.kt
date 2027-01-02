@@ -17,8 +17,8 @@ class PastDueHeaderWithTasksTest : BaseWidgetTest() {
      * [Issue 205](https://github.com/plusonelabs/calendar-widget/issues/205)
      */
     @Test
-    fun testPastDueHeaderWithTasks() {
-        val method = "testPastDueHeaderWithTasks"
+    fun pastDueTasksPrecedeUndatedTasks() {
+        val method = "pastDueTasksPrecedeUndatedTasks"
         testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.past_due_header_with_tasks)
         testRig.settings = settings.copy(showCurrentTimeLine = false)
         playResults(method)

@@ -10,8 +10,8 @@ import org.andstatus.todoagenda.widget.WidgetEntryPosition
  */
 class AllDayEventsTest : BaseWidgetTest() {
     @Test
-    fun testAllDayEventsPlacement() {
-        val method = "testAllDayEventsPlacement"
+    fun allDayEventsFollowPlacementSetting() {
+        val method = "allDayEventsFollowPlacementSetting"
         testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.all_day_tasks)
         playResults(method)
         assertPosition(8, WidgetEntryPosition.END_OF_DAY)

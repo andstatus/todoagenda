@@ -4,8 +4,8 @@ import android.util.Log
 import io.kotest.assertions.withClue
 import io.kotest.core.spec.style.AnnotationSpec
 import io.kotest.matchers.ints.shouldBeGreaterThan
-import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
+import io.kotest.matchers.types.shouldBeInstanceOf
 import io.kotest.runner.junit4.KotestTestRunner
 import org.andstatus.todoagenda.InstanceState
 import org.andstatus.todoagenda.RemoteViewsFactory
@@ -26,18 +26,28 @@ import kotlin.math.abs
 abstract class BaseWidgetTest : AnnotationSpec() {
     protected lateinit var testRig: WidgetTestRig
 
-    protected lateinit var factory1: RemoteViewsFactory
-    val factory: RemoteViewsFactory
-        get() {
-            val existingFactory = RemoteViewsFactory.factories[testRig.widgetId]
-            return existingFactory ?: factory1
-        }
+    /**
+     * Factory created in [setUp] for this test.
+     * Use it directly to reload and inspect entries independently
+     * of widget updates.
+     */
+    protected lateinit var initialFactory: RemoteViewsFactory
+
+    /**
+     * Factory currently registered for the test widget, or [initialFactory]
+     * if none is registered.
+     *
+     * A widget update may replace the registered factory, so this property
+     * resolves it on every access.
+     */
+    protected val factory: RemoteViewsFactory
+        get() = RemoteViewsFactory.factories[testRig.widgetId] ?: initialFactory
 
     @Before
     @Throws(Exception::class)
     open fun setUp() {
         testRig = WidgetTestRig.create()
-        factory1 = RemoteViewsFactory(testRig.context, testRig.widgetId)
+        initialFactory = RemoteViewsFactory(testRig.context, testRig.widgetId)
     }
 
     @After
@@ -143,12 +153,9 @@ abstract class BaseWidgetTest : AnnotationSpec() {
         ) {
             widgetEntries.size shouldBeGreaterThan ind
         }
-        val lastEntry = widgetEntries[ind] as? LastEntry
-        withClue("Expected LastEntry but was: ${widgetEntries[ind]}") {
-            lastEntry.shouldNotBeNull()
-        }
-        withClue(widgetEntries[ind].toString()) {
-            lastEntry!!.type shouldBe lastEntryType
+        val entry = widgetEntries[ind]
+        withClue(entry.toString()) {
+            entry.shouldBeInstanceOf<LastEntry>().type shouldBe lastEntryType
         }
     }
 

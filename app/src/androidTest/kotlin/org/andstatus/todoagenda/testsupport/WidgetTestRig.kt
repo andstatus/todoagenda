@@ -12,6 +12,8 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
 import org.andstatus.todoagenda.AppWidgetProvider
+import org.andstatus.todoagenda.InstanceState
+import org.andstatus.todoagenda.RemoteViewsFactory
 import org.andstatus.todoagenda.WidgetConfigurationActivity
 import org.andstatus.todoagenda.calendar.CalendarEvent
 import org.andstatus.todoagenda.prefs.AllSettings
@@ -210,6 +212,8 @@ class WidgetTestRig private constructor(
             ActivityLifecycleMonitorRegistry.getInstance().removeLifecycleCallback(restoreVirtualWidget)
             val context = InstrumentationRegistry.getInstrumentation().targetContext
             for (widgetId in virtualWidgetIds) {
+                RemoteViewsFactory.factories.remove(widgetId)
+                InstanceState.clear(widgetId)
                 AllSettings.loadedInstances.remove(widgetId)
                 SettingsStorage.delete(context, AllSettings.getStorageKey(widgetId))
             }

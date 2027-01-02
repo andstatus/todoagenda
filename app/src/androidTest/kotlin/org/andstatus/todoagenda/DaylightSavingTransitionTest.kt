@@ -36,7 +36,7 @@ class DaylightSavingTransitionTest : BaseWidgetTest() {
      * I couldn't reproduce the problem though.
      */
     @Test
-    fun testIllegalInstantDueToTimeZoneOffsetTransition() {
+    fun eventsLoadAcrossDaylightSavingGap() {
         reproducedTimeZoneOffsetTransitionException()
         oneTimeDst("2014-09-07T00:00:00+00:00")
         oneTimeDst("2015-03-29T00:00:00+00:00")
@@ -112,7 +112,8 @@ class DaylightSavingTransitionTest : BaseWidgetTest() {
     private fun toMillis(iso8601time: String): Long {
         val date: Date =
             try {
-                SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssz", APP_DEFAULT_LOCALE).parse(iso8601time)!!
+                val formatter = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssz", APP_DEFAULT_LOCALE)
+                requireNotNull(formatter.parse(iso8601time)) { iso8601time }
             } catch (e: ParseException) {
                 throw IllegalArgumentException(iso8601time, e)
             }
@@ -121,7 +122,7 @@ class DaylightSavingTransitionTest : BaseWidgetTest() {
 
     /** https://github.com/andstatus/todoagenda/issues/13   */
     @Test
-    fun testPeriodicAlarmTimeDuringTimeGap() {
+    fun periodicAlarmSkipsMissingHour() {
         try {
             val zone = DateTimeZone.forID("America/Winnipeg")
             MyClock.myDefaultTimeZone = zone

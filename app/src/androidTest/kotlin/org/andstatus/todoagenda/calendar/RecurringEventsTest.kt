@@ -20,7 +20,7 @@ class RecurringEventsTest : BaseWidgetTest() {
      * [Issue 46](https://github.com/plusonelabs/calendar-widget/issues/46)
      */
     @Test
-    fun testShowRecurringEvents() {
+    fun closestInstanceSettingReducesRecurringEventsToOne() {
         generateEventInstances()
         withClue("Entries: " + factory.widgetEntries.size) {
             countCalendarEntries() shouldBe 15
@@ -36,8 +36,8 @@ class RecurringEventsTest : BaseWidgetTest() {
     }
 
     @Test
-    fun testShowOnlyClosestInstance() {
-        val method = "testShowOnlyClosestInstance"
+    fun closestInstancesWithDifferentEventIdsRemainSeparate() {
+        val method = "closestInstancesWithDifferentEventIdsRemainSeparate"
         testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.closest_event)
         playResults(method)
         withClue("SnaphotDate") {

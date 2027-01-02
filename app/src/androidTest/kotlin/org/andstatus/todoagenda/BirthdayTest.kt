@@ -202,10 +202,10 @@ class BirthdayTest : BaseWidgetTest() {
             val testName = TestNameBuilder.builder(name).build()
             TestDefinitionBuilder
                 .builder(testName, TestType.Test)
-                .build { testBirthdayOneDayOnly(case) }
+                .build { checkBirthdayVisibility(case) }
         }
 
-    private fun testBirthdayOneDayOnly(case: Case) {
+    private fun checkBirthdayVisibility(case: Case) {
         testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.birthday)
         testRig.settings =
             settings.copy(

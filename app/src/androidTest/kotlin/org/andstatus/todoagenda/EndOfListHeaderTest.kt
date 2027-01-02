@@ -9,8 +9,8 @@ import org.andstatus.todoagenda.widget.WidgetEntryPosition
  */
 class EndOfListHeaderTest : BaseWidgetTest() {
     @Test
-    fun testWeirdDayHeader() {
-        val method = "testWeirdDayHeader"
+    fun endOfListHeaderPrecedesUndatedEntries() {
+        val method = "endOfListHeaderPrecedesUndatedEntries"
         testRig.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.weird_day_header)
         testRig.settings = settings.copy(showCurrentTimeLine = false)
         playResults(method)
