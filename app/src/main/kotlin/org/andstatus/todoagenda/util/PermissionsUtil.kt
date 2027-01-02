@@ -28,7 +28,7 @@ object PermissionsUtil {
          * http://stackoverflow.com/questions/21367646/how-to-determine-if-android-application-is-started-with-junit-testing-instrument
          */
         try {
-            Class.forName("org.andstatus.todoagenda.provider.FakeCalendarContentProvider")
+            Class.forName("org.andstatus.todoagenda.calendar.FakeCalendarContentProvider")
             true
         } catch (e: ClassNotFoundException) {
             false

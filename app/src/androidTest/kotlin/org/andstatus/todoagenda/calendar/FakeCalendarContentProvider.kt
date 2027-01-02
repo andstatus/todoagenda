@@ -1,4 +1,4 @@
-package org.andstatus.todoagenda.provider
+package org.andstatus.todoagenda.calendar
 
 import android.appwidget.AppWidgetManager
 import android.content.Context
@@ -13,7 +13,6 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
 import org.andstatus.todoagenda.AppWidgetProvider
 import org.andstatus.todoagenda.WidgetConfigurationActivity
-import org.andstatus.todoagenda.calendar.CalendarEvent
 import org.andstatus.todoagenda.prefs.AllSettings
 import org.andstatus.todoagenda.prefs.ApplicationPreferences
 import org.andstatus.todoagenda.prefs.EventSource
@@ -21,6 +20,11 @@ import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.OrderedEventSource
 import org.andstatus.todoagenda.prefs.SettingsStorage
 import org.andstatus.todoagenda.prefs.SnapshotMode
+import org.andstatus.todoagenda.provider.EventProviderType
+import org.andstatus.todoagenda.provider.QueryResult
+import org.andstatus.todoagenda.provider.QueryResultsStorage
+import org.andstatus.todoagenda.provider.QueryRow
+import org.andstatus.todoagenda.provider.WidgetData
 import org.andstatus.todoagenda.util.RawResourceUtils
 import org.joda.time.DateTime
 import java.util.concurrent.ConcurrentHashMap

@@ -4,9 +4,11 @@ import android.database.Cursor
 import android.net.Uri
 import android.util.Log
 import io.vavr.control.Try
+import org.andstatus.todoagenda.calendar.FakeCalendarSource
 import org.andstatus.todoagenda.prefs.EventSource
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.provider.QueryResult.Companion.rowsToTake
+import org.andstatus.todoagenda.task.FakeTasksSource
 import java.util.Arrays
 import java.util.concurrent.atomic.AtomicInteger
 

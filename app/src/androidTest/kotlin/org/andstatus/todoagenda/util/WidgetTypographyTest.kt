@@ -14,6 +14,7 @@ import kotlinx.serialization.json.put
 import org.andstatus.todoagenda.R
 import org.andstatus.todoagenda.RemoteViewsFactory
 import org.andstatus.todoagenda.calendar.CalendarEvent
+import org.andstatus.todoagenda.calendar.FakeCalendarContentProvider
 import org.andstatus.todoagenda.layout.EventEntryLayout
 import org.andstatus.todoagenda.prefs.AllSettings
 import org.andstatus.todoagenda.prefs.EntrySpacing
@@ -21,7 +22,6 @@ import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.LastEntryAppearance
 import org.andstatus.todoagenda.prefs.dateformat.DateFormatType
 import org.andstatus.todoagenda.provider.EventProviderType
-import org.andstatus.todoagenda.provider.FakeCalendarContentProvider
 import org.andstatus.todoagenda.widget.CalendarEntry
 import org.andstatus.todoagenda.widget.CurrentTimeEntry
 import org.andstatus.todoagenda.widget.DayHeader

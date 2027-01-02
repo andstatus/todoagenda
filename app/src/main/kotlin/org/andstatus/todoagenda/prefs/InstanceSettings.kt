@@ -7,6 +7,7 @@ import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
+import org.andstatus.todoagenda.calendar.FakeCalendarSource
 import org.andstatus.todoagenda.layout.EventEntryLayout
 import org.andstatus.todoagenda.layout.WidgetHeaderLayout
 import org.andstatus.todoagenda.prefs.colors.ColorSettingsSource
@@ -17,10 +18,9 @@ import org.andstatus.todoagenda.prefs.dateformat.DateFormatType
 import org.andstatus.todoagenda.prefs.dateformat.DateFormatValue
 import org.andstatus.todoagenda.prefs.dateformat.DateFormatter
 import org.andstatus.todoagenda.provider.EventProviderType
-import org.andstatus.todoagenda.provider.FakeCalendarSource
-import org.andstatus.todoagenda.provider.FakeTasksSource
 import org.andstatus.todoagenda.provider.QueryResultsStorage
 import org.andstatus.todoagenda.provider.hasResults
+import org.andstatus.todoagenda.task.FakeTasksSource
 import org.andstatus.todoagenda.util.DateUtil
 import org.andstatus.todoagenda.util.InstanceId
 import org.andstatus.todoagenda.util.MyClock

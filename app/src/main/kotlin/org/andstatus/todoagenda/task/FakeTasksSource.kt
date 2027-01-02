@@ -1,4 +1,4 @@
-package org.andstatus.todoagenda.provider
+package org.andstatus.todoagenda.task
 
 import android.content.Context
 import android.database.MatrixCursor
@@ -7,6 +7,7 @@ import org.andstatus.todoagenda.R
 import org.andstatus.todoagenda.prefs.EventSource
 import org.andstatus.todoagenda.prefs.FilterMode
 import org.andstatus.todoagenda.prefs.InstanceSettings
+import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.task.astrid.AstridCloneTaskSource
 import org.andstatus.todoagenda.task.astrid.AstridCloneTasksProvider
 import org.joda.time.DateTime

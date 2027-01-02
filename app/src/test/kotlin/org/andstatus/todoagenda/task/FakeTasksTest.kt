@@ -1,4 +1,4 @@
-package org.andstatus.todoagenda.provider
+package org.andstatus.todoagenda.task
 
 import io.kotest.core.spec.style.AnnotationSpec
 import io.kotest.matchers.shouldBe

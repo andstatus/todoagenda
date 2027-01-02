@@ -1,18 +1,16 @@
-package org.andstatus.todoagenda
+package org.andstatus.todoagenda.task
 
 import android.graphics.Color
 import io.kotest.matchers.shouldBe
+import org.andstatus.todoagenda.BaseWidgetTest
+import org.andstatus.todoagenda.R
 import org.andstatus.todoagenda.prefs.FilterMode
 import org.andstatus.todoagenda.prefs.SnapshotMode
 import org.andstatus.todoagenda.prefs.TaskScheduling
 import org.andstatus.todoagenda.provider.EventProviderType
-import org.andstatus.todoagenda.provider.FakeTasks
-import org.andstatus.todoagenda.task.AbstractTaskProvider
-import org.andstatus.todoagenda.task.TaskEvent
-import org.andstatus.todoagenda.task.TaskStatus
 import org.andstatus.todoagenda.task.astrid.AstridCloneTasksProvider
 
-class FakeTasksTest : BaseWidgetTest() {
+class FakeTasksProviderTest : BaseWidgetTest() {
     private val type = EventProviderType.FAKE_TASKS
 
     @Test

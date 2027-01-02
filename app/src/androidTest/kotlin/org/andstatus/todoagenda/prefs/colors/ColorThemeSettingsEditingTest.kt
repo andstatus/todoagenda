@@ -16,12 +16,12 @@ import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import io.kotest.runner.junit4.KotestTestRunner
 import org.andstatus.todoagenda.WidgetConfigurationActivity
+import org.andstatus.todoagenda.calendar.FakeCalendarContentProvider
 import org.andstatus.todoagenda.layout.TextShadow
 import org.andstatus.todoagenda.prefs.AllSettings
 import org.andstatus.todoagenda.prefs.ApplicationPreferences
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.InstanceSettings.Companion.PREF_COLOR_SETTINGS_SOURCE
-import org.andstatus.todoagenda.provider.FakeCalendarContentProvider
 import org.junit.runner.RunWith
 import java.util.concurrent.CopyOnWriteArrayList
 

@@ -1,6 +1,5 @@
-package org.andstatus.todoagenda.provider
+package org.andstatus.todoagenda.task
 
-import org.andstatus.todoagenda.task.Priority
 import org.joda.time.DateTime
 import org.joda.time.LocalTime
 

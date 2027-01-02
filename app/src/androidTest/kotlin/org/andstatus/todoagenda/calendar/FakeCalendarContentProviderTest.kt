@@ -1,4 +1,4 @@
-package org.andstatus.todoagenda.provider
+package org.andstatus.todoagenda.calendar
 
 import android.net.Uri
 import android.provider.CalendarContract
@@ -6,7 +6,11 @@ import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldNotBeSameInstanceAs
 import org.andstatus.todoagenda.BaseWidgetTest
-import org.andstatus.todoagenda.calendar.CalendarEventProvider
+import org.andstatus.todoagenda.provider.EventProviderType
+import org.andstatus.todoagenda.provider.MyContentResolver
+import org.andstatus.todoagenda.provider.QueryResult
+import org.andstatus.todoagenda.provider.QueryResultsStorage
+import org.andstatus.todoagenda.provider.QueryRow
 import org.andstatus.todoagenda.util.PermissionsUtil
 
 /**

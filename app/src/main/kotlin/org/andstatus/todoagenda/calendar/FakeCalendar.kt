@@ -1,4 +1,4 @@
-package org.andstatus.todoagenda.provider
+package org.andstatus.todoagenda.calendar
 
 import org.joda.time.DateTime
 import org.joda.time.DateTimeZone

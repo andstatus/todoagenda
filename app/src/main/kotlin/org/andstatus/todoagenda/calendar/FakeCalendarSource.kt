@@ -1,4 +1,4 @@
-package org.andstatus.todoagenda.provider
+package org.andstatus.todoagenda.calendar
 
 import android.content.Context
 import android.database.MatrixCursor
@@ -7,9 +7,9 @@ import android.provider.CalendarContract
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
 import org.andstatus.todoagenda.R
-import org.andstatus.todoagenda.calendar.CalendarEventProvider
 import org.andstatus.todoagenda.prefs.EventSource
 import org.andstatus.todoagenda.prefs.InstanceSettings
+import org.andstatus.todoagenda.provider.EventProviderType
 import kotlin.random.Random
 
 internal object FakeCalendarSource {
