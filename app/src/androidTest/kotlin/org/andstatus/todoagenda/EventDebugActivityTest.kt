@@ -27,9 +27,9 @@ class EventDebugActivityTest : BaseWidgetTest() {
             snapshotModeIn = SnapshotMode.LIVE_DATA,
             filterModeIn = FilterMode.NO_FILTERING,
         )
-        val event = (calendar.getEventProvider(provider.context, provider.widgetId) as CalendarEventProvider)
+        val event = (calendar.getEventProvider(settings) as CalendarEventProvider)
             .queryEvents().first { it.isRecurring }
-        val task = (tasks.getEventProvider(provider.context, provider.widgetId) as AbstractTaskProvider)
+        val task = (tasks.getEventProvider(settings) as AbstractTaskProvider)
             .queryEvents().first { it.dueDate != null }
         checkDetails(CalendarEntry.fromEvent(settings, event, event.startDate), event.startDate.toString())
         checkDetails(TaskEntry.fromEvent(settings, task), task.dueDate.toString())
@@ -54,7 +54,7 @@ class EventDebugActivityTest : BaseWidgetTest() {
         val current = settings.availableEventSources.single { it.source.providerType == type }.source
         settings.activeEventSources.single().source.toJson() shouldBe current.toJson()
         settings.hasUnavailableSources shouldBe false
-        val task = (type.getEventProvider(provider.context, provider.widgetId) as AbstractTaskProvider)
+        val task = (type.getEventProvider(settings) as AbstractTaskProvider)
             .queryEvents().first { it.dueDate != null }
         checkDetails(TaskEntry.fromEvent(settings, task), task.dueDate.toString())
     }

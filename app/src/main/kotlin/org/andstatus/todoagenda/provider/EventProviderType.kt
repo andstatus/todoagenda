@@ -10,6 +10,7 @@ import org.andstatus.todoagenda.EnvironmentChangedReceiver
 import org.andstatus.todoagenda.calendar.CalendarEventProvider
 import org.andstatus.todoagenda.prefs.ApplicationPreferences
 import org.andstatus.todoagenda.prefs.EventSource
+import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.prefs.OrderedEventSource
 import org.andstatus.todoagenda.task.astrid.AstridCloneTasksProvider
 import org.andstatus.todoagenda.task.dmfs.DmfsOpenTasksContract
@@ -29,22 +30,16 @@ enum class EventProviderType(
 ) {
     EMPTY(0, true, "", ""),
     CALENDAR(1, true, Manifest.permission.READ_CALENDAR, "com.android.calendar") {
-        override fun getEventProvider(
-            context: Context,
-            widgetId: Int,
-        ): EventProvider = CalendarEventProvider(this, context, widgetId)
+        override fun getEventProvider(settings: InstanceSettings): EventProvider =
+            CalendarEventProvider(this, settings)
     },
     DMFS_OPEN_TASKS(2, false, DmfsOpenTasksContract.PERMISSION, "org.dmfs.tasks") {
-        override fun getEventProvider(
-            context: Context,
-            widgetId: Int,
-        ): EventProvider = DmfsOpenTasksProvider(this, context, widgetId)
+        override fun getEventProvider(settings: InstanceSettings): EventProvider =
+            DmfsOpenTasksProvider(this, settings)
     },
     SAMSUNG_TASKS(3, false, Manifest.permission.READ_CALENDAR, "com.android.calendar") {
-        override fun getEventProvider(
-            context: Context,
-            widgetId: Int,
-        ): EventProvider = SamsungTasksProvider(this, context, widgetId)
+        override fun getEventProvider(settings: InstanceSettings): EventProvider =
+            SamsungTasksProvider(this, settings)
     },
     ASTRID_CLONE_TASKS(
         4,
@@ -52,10 +47,8 @@ enum class EventProviderType(
         AstridCloneTasksProvider.PERMISSION,
         AstridCloneTasksProvider.AUTHORITY,
     ) {
-        override fun getEventProvider(
-            context: Context,
-            widgetId: Int,
-        ): EventProvider = AstridCloneTasksProvider.newTasksProvider(this, context, widgetId)
+        override fun getEventProvider(settings: InstanceSettings): EventProvider =
+            AstridCloneTasksProvider.newTasksProvider(this, settings)
     },
     ASTRID_CLONE_GOOGLE_TASKS(
         5,
@@ -63,28 +56,26 @@ enum class EventProviderType(
         AstridCloneTasksProvider.PERMISSION,
         AstridCloneTasksProvider.AUTHORITY,
     ) {
-        override fun getEventProvider(
-            context: Context,
-            widgetId: Int,
-        ): EventProvider = AstridCloneTasksProvider.newGoogleTasksProvider(this, context, widgetId)
+        override fun getEventProvider(settings: InstanceSettings): EventProvider =
+            AstridCloneTasksProvider.newGoogleTasksProvider(this, settings)
     },
     DAY_HEADER(6, true, "", ""),
     LAST_ENTRY(7, true, "", ""),
     CURRENT_TIME(8, true, "", ""),
     FAKE_CALENDAR(9, true, "", "") {
-        override fun getEventProvider(context: Context, widgetId: Int): EventProvider =
-            CalendarEventProvider(this, context, widgetId)
+        override fun getEventProvider(settings: InstanceSettings): EventProvider =
+            CalendarEventProvider(this, settings)
     },
     FAKE_TASKS(10, false, "", "") {
-        override fun getEventProvider(context: Context, widgetId: Int): EventProvider =
-            AstridCloneTasksProvider.newTasksProvider(this, context, widgetId)
+        override fun getEventProvider(settings: InstanceSettings): EventProvider =
+            AstridCloneTasksProvider.newTasksProvider(this, settings)
     },
     ;
 
     val isUnavailable: Boolean get() = this in unavailableProviders
     val isPermissionNeeded: Boolean get() = neededPermissions.contains(permission)
 
-    open fun getEventProvider(context: Context, widgetId: Int): EventProvider? = null
+    open fun getEventProvider(settings: InstanceSettings): EventProvider? = null
 
     fun hasEventSources(): Boolean {
         for (orderedSource in availableSources) {
@@ -108,10 +99,11 @@ enum class EventProviderType(
         ) {
             if (initialized && !reInitialize) return
             forget()
+            val settings = InstanceSettings(contextIn = context, widgetId = 0)
             for (type in entries) {
                 if (type == FAKE_CALENDAR || type == FAKE_TASKS) continue
 
-                val provider = type.getEventProvider(context, 0) ?: continue
+                val provider = type.getEventProvider(settings) ?: continue
                 provider
                     .fetchAvailableSources()
                     .onSuccess { ss: List<EventSource> ->

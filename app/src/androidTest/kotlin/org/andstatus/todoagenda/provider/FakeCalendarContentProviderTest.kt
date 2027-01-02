@@ -1,6 +1,5 @@
 package org.andstatus.todoagenda.provider
 
-import android.database.Cursor
 import android.net.Uri
 import android.provider.CalendarContract
 import io.kotest.assertions.withClue
@@ -9,7 +8,6 @@ import io.kotest.matchers.types.shouldNotBeSameInstanceAs
 import org.andstatus.todoagenda.BaseWidgetTest
 import org.andstatus.todoagenda.calendar.CalendarEventProvider
 import org.andstatus.todoagenda.util.PermissionsUtil
-import java.util.function.Function
 
 /**
  * Tests of the Testing framework itself
@@ -51,7 +49,7 @@ class FakeCalendarContentProviderTest : BaseWidgetTest() {
         provider.addResults(results)
         provider.updateAppSettings(TAG)
         QueryResultsStorage.setNeedToStoreResults(true, provider.widgetId)
-        val resolver = MyContentResolver(EventProviderType.CALENDAR, provider.context, provider.widgetId)
+        val resolver = MyContentResolver(EventProviderType.CALENDAR, settings)
         val result1 = queryList(resolver, input1.uri, input1.selection)
         val stored1 = QueryResultsStorage.storage!!.getResults(EventProviderType.CALENDAR, provider.widgetId)
         result1 shouldBe input1
@@ -106,11 +104,9 @@ class FakeCalendarContentProviderTest : BaseWidgetTest() {
             EventProviderType.CALENDAR, settings,
             uri, projection, selection, null, sortOrder
         )
-        result = resolver.foldEvents(uri, projection, selection, null, sortOrder, result) { r: QueryResult ->
-            Function { cursor: Cursor? ->
-                r.addRow(cursor)
-                r
-            }
+        result = resolver.foldEvents(uri, projection, selection, null, sortOrder, result) { rows, cursor ->
+            rows.addRow(cursor)
+            rows
         }
         result.dropNullColumns()
         return result

@@ -7,6 +7,7 @@ import android.util.Log
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import org.andstatus.todoagenda.prefs.AllSettings
+import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.task.AbstractTaskProvider
 import org.andstatus.todoagenda.util.CalendarIntentUtil
@@ -49,7 +50,7 @@ internal fun dispatchWidgetAction(
         }
 
         RemoteViewsFactory.ACTION_VIEW_ENTRY -> {
-            viewEntry(context, intent, action, widgetId)
+            viewEntry(context, intent, action, settings!!)
         }
 
         RemoteViewsFactory.ACTION_GOTO_TODAY -> {
@@ -61,7 +62,7 @@ internal fun dispatchWidgetAction(
                 settings!!
                     .getFirstSource(true)
                     .source.providerType
-                    .getEventProvider(context, widgetId)
+                    .getEventProvider(settings)
                     ?.addEventIntent ?: MainActivity.intentToConfigure(context, widgetId)
             startActivity(context, addCalendarEvent, action, widgetId, "Add calendar event")
         }
@@ -71,7 +72,7 @@ internal fun dispatchWidgetAction(
                 settings!!
                     .getFirstSource(false)
                     .source.providerType
-                    .getEventProvider(context, widgetId)
+                    .getEventProvider(settings)
                     ?.addEventIntent ?: MainActivity.intentToConfigure(context, widgetId)
             startActivity(context, addTask, action, widgetId, "Add task")
         }
@@ -91,10 +92,11 @@ private fun viewEntry(
     context: Context,
     intent: Intent,
     action: String,
-    widgetId: Int,
+    settings: InstanceSettings,
 ) {
+    val widgetId = settings.widgetId
     val entry = intentToWidgetEntry(intent) ?: return
-    val debug = entry is WidgetEntryClick.Event && !hasAvailableSource(context, widgetId, entry)
+    val debug = entry is WidgetEntryClick.Event && !hasAvailableSource(context, settings, entry)
     val activityIntent = if (debug) {
         Intent(context, EventDebugActivity::class.java)
             .setAction(Intent.ACTION_VIEW)
@@ -107,7 +109,7 @@ private fun viewEntry(
             CalendarIntentUtil.newViewEventIntent(entry.eventId, entry.startMillis, entry.endMillis)
 
         is WidgetEntryClick.Task ->
-            (entry.providerType.getEventProvider(context, widgetId) as? AbstractTaskProvider)
+            (entry.providerType.getEventProvider(settings) as? AbstractTaskProvider)
                 ?.newViewEventIntent(entry.eventId)
     }
     startActivity(
@@ -121,13 +123,12 @@ private fun viewEntry(
     if (!debug) updateWidget(context, widgetId)
 }
 
-private fun hasAvailableSource(context: Context, widgetId: Int, click: WidgetEntryClick.Event): Boolean {
+private fun hasAvailableSource(context: Context, settings: InstanceSettings, click: WidgetEntryClick.Event): Boolean {
     val type = click.providerType
     if (type == EventProviderType.FAKE_CALENDAR || type == EventProviderType.FAKE_TASKS ||
         !PermissionsUtil.isPermissionGranted(context, type.permission)
     ) return false
 
-    val settings = AllSettings.loadedInstances[widgetId] ?: return false
     val source = settings.getActiveEventSources(type).firstOrNull { it.source.id == click.sourceId }?.source
         ?: return false
     return source.isAvailable && EventProviderType.availableSources.any { it.source == source && it.source.isAvailable }

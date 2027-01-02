@@ -19,8 +19,10 @@ class FakeTasksTest : BaseWidgetTest() {
     fun matchesOriginalRecordingBeforeAstridEncoding() {
         provider.loadResultsAndSettings(org.andstatus.todoagenda.test.R.raw.filter_tasks_308_no_filters)
         provider.settings = settings.copy(filterModeIn = FilterMode.NO_FILTERING, snapshotModeIn = SnapshotMode.SNAPSHOT_TIME)
-        val original = EventProviderType.DMFS_OPEN_TASKS.getEventProvider(provider.context, provider.widgetId)
-        val recorded = (original as AbstractTaskProvider).queryEvents()
+        val original = EventProviderType.DMFS_OPEN_TASKS.getEventProvider(settings)
+        val taskProvider = original as AbstractTaskProvider
+        val recorded = taskProvider.queryEvents()
+        taskProvider.queryEvents().map { it.eventId } shouldBe recorded.map { it.eventId }
         val generated = FakeTasks.tasksFor(settings.clock.now())
         recorded.size shouldBe 16
         generated.map { it.id } shouldBe recorded.map { it.eventId }
@@ -70,13 +72,13 @@ class FakeTasksTest : BaseWidgetTest() {
     }
 
     private fun query(mode: FilterMode): List<TaskEvent> {
-        provider.settings = settings.copy(
+        val querySettings = settings.copy(
             activeEventSourcesIn = settings.availableEventSources.filter { it.source.providerType == type },
             snapshotModeIn = SnapshotMode.LIVE_DATA,
             filterModeIn = mode,
             taskScheduling = TaskScheduling.DATE_DUE,
             eventRange = 30,
         )
-        return (type.getEventProvider(provider.context, provider.widgetId) as AstridCloneTasksProvider).queryEvents()
+        return (type.getEventProvider(querySettings) as AstridCloneTasksProvider).queryEvents()
     }
 }

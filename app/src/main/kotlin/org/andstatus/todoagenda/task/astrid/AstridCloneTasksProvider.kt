@@ -2,11 +2,9 @@ package org.andstatus.todoagenda.task.astrid
 
 import android.annotation.SuppressLint
 import android.content.ContentUris
-import android.content.Context
 import android.content.Intent
 import android.database.Cursor
 import android.net.Uri
-import android.text.TextUtils
 import androidx.annotation.ColorRes
 import androidx.core.database.getIntOrNull
 import androidx.core.database.getStringOrNull
@@ -16,72 +14,44 @@ import org.andstatus.todoagenda.MainActivity
 import org.andstatus.todoagenda.R
 import org.andstatus.todoagenda.prefs.EventSource
 import org.andstatus.todoagenda.prefs.FilterMode
+import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.provider.EventProviderType
 import org.andstatus.todoagenda.task.AbstractTaskProvider
 import org.andstatus.todoagenda.task.Priority.Companion.priority
 import org.andstatus.todoagenda.task.TaskEvent
 import org.andstatus.todoagenda.task.TaskStatus
 import org.andstatus.todoagenda.util.IntentUtil
-import java.util.function.Function
 
 class AstridCloneTasksProvider private constructor(
-    type: EventProviderType, context: Context, widgetId: Int, private val taskSource: AstridCloneTaskSource
-) : AbstractTaskProvider(type, context, widgetId) {
-    override fun queryTasks(): List<TaskEvent> {
-        myContentResolver.onQueryEvents()
-        val where = whereClause
-        return myContentResolver.foldEvents(
-            TODOAGENDA_URI,
-            null,
-            where,
-            null,
-            null,
-            ArrayList()
-        ) { tasks: ArrayList<TaskEvent> ->
-            Function { cursor: Cursor ->
-                val task = newTask(cursor)
-                if (matchedFilter(task)) {
-                    tasks.add(task)
-                }
-                tasks
-            }
+    type: EventProviderType,
+    settings: InstanceSettings,
+    private val taskSource: AstridCloneTaskSource,
+) : AbstractTaskProvider(type, settings) {
+    override val addEventIntent: Intent
+        get() = if (type == EventProviderType.FAKE_TASKS) {
+            MainActivity.intentToConfigure(context, widgetId)
+        } else {
+            Intent(ADD_TASK_INTENT)
         }
+
+    override fun newViewEventIntent(eventId: Long): Intent {
+        if (type == EventProviderType.FAKE_TASKS) return MainActivity.intentToConfigure(context, widgetId)
+        return IntentUtil.newViewIntent()
+            .setData(ContentUris.withAppendedId(TASKS_URI, eventId))
     }
 
-    private val whereClause: String
-        get() {
-            val whereBuilder = StringBuilder()
-            if (filterMode == FilterMode.NORMAL_FILTER) {
-                whereBuilder
-                    .append(TASKS_COLUMN_COMPLETED)
-                    .append(EQUALS)
-                    .append(0)
-                    .append(AND)
-                    .append(TASKS_COLUMN_START_DATE)
-                    .append(LTE)
-                    .append(mEndOfTimeRange.millis)
-            }
-            val taskLists: MutableSet<String> = HashSet()
-            for (orderedSource in settings.getActiveEventSources(type)) {
-                taskLists.add(orderedSource.source.id.toString())
-            }
-            if (taskLists.isNotEmpty()) {
-                if (whereBuilder.isNotEmpty()) {
-                    whereBuilder.append(AND)
-                }
-                whereBuilder
-                    .append(taskSource.listColumnId)
-                    .append(IN)
-                    .append(OPEN_BRACKET)
-                    .append(TextUtils.join(",", taskLists))
-                    .append(CLOSING_BRACKET)
-            }
-            return whereBuilder.toString()
-        }
+    override fun EventQuery.queryTasks(): List<TaskEvent> = readTasks(
+        uri = TODOAGENDA_URI,
+        projection = null,
+        listIdColumn = taskSource.listColumnId,
+        selection = if (filterMode == FilterMode.NORMAL_FILTER) {
+            "$TASKS_COLUMN_COMPLETED = 0 AND $TASKS_COLUMN_START_DATE <= ${endOfTimeRange.millis}"
+        } else null,
+    )
 
     @SuppressLint("Range")
-    private fun newTask(cursor: Cursor): TaskEvent {
-        val dueMillisRaw = getPositiveLongOrNull(cursor, TASKS_COLUMN_DUE_DATE)
+    override fun newTask(cursor: Cursor): TaskEvent {
+        val dueMillisRaw = cursor.positiveLongOrNull(TASKS_COLUMN_DUE_DATE)
         val importance = cursor.getIntOrNull(cursor.getColumnIndex(TASKS_COLUMN_IMPORTANCE))
         val listColor = cursor.getColumnIndex(taskSource.listColumnListColor)
             .takeIf { it >= 0 }
@@ -95,14 +65,14 @@ class AstridCloneTasksProvider private constructor(
             eventId = cursor.getLong(cursor.getColumnIndex(TASKS_COLUMN_ID)),
             title = cursor.getStringOrNull(cursor.getColumnIndex(TASKS_COLUMN_TITLE)) ?: "",
             timeZone = settings.timeZone,
-            startMillis = getPositiveLongOrNull(cursor, TASKS_COLUMN_START_DATE),
+            startMillis = cursor.positiveLongOrNull(TASKS_COLUMN_START_DATE),
             dueMillis = taskSource.toDueMillis(dueMillisRaw, settings.timeZone),
             priority = astridPriority(importance),
             isAllDay = taskSource.isAllDay(dueMillisRaw),
             color = getAsOpaque(listColor ?: context.getColor(priorityToColor(importance))),
             status = when {
                 cursor.getColumnIndex(TASKS_COLUMN_COMPLETED) < 0 -> TaskStatus.UNKNOWN
-                getPositiveLongOrNull(cursor, TASKS_COLUMN_COMPLETED) != null -> TaskStatus.COMPLETED
+                cursor.positiveLongOrNull(TASKS_COLUMN_COMPLETED) != null -> TaskStatus.COMPLETED
                 else -> TaskStatus.NEEDS_ACTION
             },
         )
@@ -126,37 +96,19 @@ class AstridCloneTasksProvider private constructor(
             else -> R.color.tasks_priority_none
         }
 
-    override fun fetchAvailableSources(): Try<MutableList<EventSource>> {
-        return myContentResolver.foldAvailableSources(
-            taskSource.listUri, null, ArrayList()
-        ) { eventSources: MutableList<EventSource> -> loadList(eventSources) }
-    }
-
     @SuppressLint("Range")
-    private fun loadList(eventSources: MutableList<EventSource>): (Cursor) -> MutableList<EventSource> {
-        return { cursor: Cursor ->
-            val indSummary = cursor.getColumnIndex(taskSource.listColumnAccount)
-            val source = EventSource(
-                type,
-                cursor.getInt(cursor.getColumnIndex(taskSource.listColumnId)),
-                cursor.getStringOrNull(cursor.getColumnIndex(taskSource.listColumnTitle)),
-                if (indSummary >= 0) cursor.getStringOrNull(indSummary) else null,
-                cursor.getInt(cursor.getColumnIndex(taskSource.listColumnListColor)),
-                true
+    override fun fetchAvailableSources(): Try<List<EventSource>> =
+        fetchSources(taskSource.listUri, null) { cursor ->
+            val account = cursor.getColumnIndex(taskSource.listColumnAccount)
+            EventSource(
+                providerType = type,
+                id = cursor.getInt(cursor.getColumnIndex(taskSource.listColumnId)),
+                title = cursor.getStringOrNull(cursor.getColumnIndex(taskSource.listColumnTitle)),
+                summary = if (account >= 0) cursor.getStringOrNull(account) else null,
+                color = cursor.getInt(cursor.getColumnIndex(taskSource.listColumnListColor)),
+                isAvailable = true,
             )
-            eventSources.add(source)
-            eventSources
         }
-    }
-
-    override fun newViewEventIntent(eventId: Long): Intent {
-        if (type == EventProviderType.FAKE_TASKS) return MainActivity.intentToConfigure(context, widgetId)
-        return IntentUtil.newViewIntent()
-            .setData(ContentUris.withAppendedId(TASKS_URI, eventId))
-    }
-
-    override val addEventIntent: Intent
-        get() = if (type == EventProviderType.FAKE_TASKS) MainActivity.intentToConfigure(context, widgetId) else ADD_TASK_INTENT
 
     companion object {
         const val AUTHORITY = BuildConfig.ORG_TASKS_AUTHORITY
@@ -175,16 +127,10 @@ class AstridCloneTasksProvider private constructor(
         internal const val TASKS_COLUMN_IMPORTANCE = "importance"
         internal const val TASKS_COLUMN_COMPLETED = "completed"
 
-        fun newTasksProvider(type: EventProviderType, context: Context, widgetId: Int): AstridCloneTasksProvider {
-            return AstridCloneTasksProvider(type, context, widgetId, AstridCloneTaskSource.ASTRID_TASKS)
-        }
+        fun newTasksProvider(type: EventProviderType, settings: InstanceSettings): AstridCloneTasksProvider =
+            AstridCloneTasksProvider(type, settings, AstridCloneTaskSource.ASTRID_TASKS)
 
-        fun newGoogleTasksProvider(
-            type: EventProviderType,
-            context: Context,
-            widgetId: Int
-        ): AstridCloneTasksProvider {
-            return AstridCloneTasksProvider(type, context, widgetId, AstridCloneTaskSource.GOOGLE_TASKS)
-        }
+        fun newGoogleTasksProvider(type: EventProviderType, settings: InstanceSettings): AstridCloneTasksProvider =
+            AstridCloneTasksProvider(type, settings, AstridCloneTaskSource.GOOGLE_TASKS)
     }
 }

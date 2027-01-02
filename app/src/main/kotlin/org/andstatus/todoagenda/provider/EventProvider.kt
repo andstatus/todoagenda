@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.database.Cursor
 import android.graphics.Color
+import android.net.Uri
 import io.vavr.control.Try
 import org.andstatus.todoagenda.layout.EventEntryLayoutApplier
 import org.andstatus.todoagenda.prefs.EventSource
@@ -13,62 +14,45 @@ import org.andstatus.todoagenda.prefs.KeywordsFilter
 import org.andstatus.todoagenda.widget.WidgetEntry
 import org.andstatus.todoagenda.widget.WidgetEntryVisualizer
 import org.joda.time.DateTime
-import java.util.Optional
 
-abstract class EventProvider(val type: EventProviderType, val context: Context, val widgetId: Int) {
-    protected val myContentResolver: MyContentResolver = MyContentResolver(type, context, widgetId)
+abstract class EventProvider(
+    val type: EventProviderType,
+    val settings: InstanceSettings,
+) {
+    protected val context: Context = settings.context
+    protected val widgetId: Int = settings.widgetId
+    protected val filterMode: FilterMode = settings.filterMode
 
-    // Below are parameters, which may change in settings
-    protected var hideBasedOnKeywordsFilter: KeywordsFilter? = null
-    protected var showBasedOnKeywordsFilter: KeywordsFilter? = null
-    protected var mStartOfTimeRange: DateTime? = null
-    protected lateinit var mEndOfTimeRange: DateTime
+    private val hideFilter = KeywordsFilter(false, settings.hideBasedOnKeywords)
+    private val showFilter = KeywordsFilter(true, settings.showBasedOnKeywords)
 
-    protected open fun initialiseParameters() {
-        hideBasedOnKeywordsFilter = KeywordsFilter(false, settings.hideBasedOnKeywords)
-        showBasedOnKeywordsFilter = KeywordsFilter(true, settings.showBasedOnKeywords)
-        mStartOfTimeRange = settings.startOfTimeRange
-        mEndOfTimeRange = settings.endOfTimeRange
-    }
-
-    val settings: InstanceSettings
-        get() = myContentResolver.settings
-
-    protected fun getAsOpaque(color: Int): Int {
-        return Color.argb(255, Color.red(color), Color.green(color), Color.blue(color))
-    }
-
-    abstract fun queryEventEntries(): List<WidgetEntry>
+    abstract val addEventIntent: Intent
 
     abstract fun getVisualizer(layout: EventEntryLayoutApplier): WidgetEntryVisualizer
 
-    abstract fun fetchAvailableSources(): Try<MutableList<EventSource>>
+    abstract fun queryEventEntries(): List<WidgetEntry>
 
-    protected val filterMode: FilterMode
-        get() = settings.filterMode
-    abstract val addEventIntent: Intent
+    abstract fun fetchAvailableSources(): Try<List<EventSource>>
 
-    companion object {
-        const val OPEN_BRACKET = "( "
-        const val CLOSING_BRACKET = " )"
-        const val AND = " AND "
-        const val OR = " OR "
-        const val IN = " IN "
-        const val EQUALS = " = "
-        const val NOT_EQUALS = " != "
-        const val LTE = " <= "
-        const val IS_NULL = " IS NULL"
-        fun getPositiveLongOrNull(cursor: Cursor, columnName: String?): Long? {
-            return getColumnIndex(cursor, columnName)
-                .map { columnIndex: Int? -> cursor.getLong(columnIndex!!) }
-                .filter { value: Long? -> value!! > 0 }
-                .orElse(null)
-        }
+    protected fun matchesKeywords(title: String?): Boolean = !hideFilter.matched(title) && showFilter.matched(title)
 
-        fun getColumnIndex(cursor: Cursor, columnName: String?): Optional<Int> {
-            return Optional.of(cursor.getColumnIndex(columnName))
-                .filter { ind: Int -> ind >= 0 }
-                .filter { ind: Int? -> cursor.getType(ind!!) != Cursor.FIELD_TYPE_NULL }
-        }
+    protected fun getAsOpaque(color: Int): Int = Color.argb(255, Color.red(color), Color.green(color), Color.blue(color))
+
+    protected fun Cursor.columnIndexOrNull(name: String): Int? =
+        getColumnIndex(name).takeIf { it >= 0 && !isNull(it) }
+
+    protected fun fetchSources(
+        uri: Uri,
+        projection: Array<String>?,
+        readSource: (Cursor) -> EventSource,
+    ): Try<List<EventSource>> = MyContentResolver(type, settings).mapAvailableSources(uri, projection, readSource)
+
+    // Each query has its own time window and snapshot replay position.
+    protected inner class EventQuery {
+        val resolver = MyContentResolver(type, settings)
+        val startOfTimeRange: DateTime = requireNotNull(settings.startOfTimeRange)
+        val endOfTimeRange: DateTime = settings.endOfTimeRange
+        val sourceIds = settings.getActiveEventSources(type).map { it.source.id }
+        val canQuery = sourceIds.isNotEmpty() && !(settings.isLiveMode && type.isPermissionNeeded)
     }
 }

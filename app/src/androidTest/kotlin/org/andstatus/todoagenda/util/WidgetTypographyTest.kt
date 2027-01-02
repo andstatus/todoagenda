@@ -62,7 +62,7 @@ class WidgetTypographyTest {
                 val allDayEvent = event.copy(isAllDay = true, startDateIn = midnight, endDateIn = midnight.plusDays(1))
                 val allDay = CalendarEntry.fromEvent(settings, allDayEvent, midnight)
                 val layout = settings.eventEntryLayout.applier(settings, listOf(timed, allDay))
-                val visualizer = checkNotNull(type.getEventProvider(context, id)).getVisualizer(layout)
+                val visualizer = checkNotNull(type.getEventProvider(settings)).getVisualizer(layout)
                 timed.showTimeUntil = true
                 val row = visualizer.getRemoteViews(timed, 0).apply(context, null)
                 val tag = row.findViewById<TextView>(R.id.time_until)

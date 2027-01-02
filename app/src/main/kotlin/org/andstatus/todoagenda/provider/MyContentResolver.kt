@@ -1,50 +1,43 @@
 package org.andstatus.todoagenda.provider
 
-import android.content.Context
 import android.database.Cursor
 import android.net.Uri
 import android.util.Log
 import io.vavr.control.Try
-import org.andstatus.todoagenda.prefs.AllSettings
+import org.andstatus.todoagenda.prefs.EventSource
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import org.andstatus.todoagenda.provider.QueryResult.Companion.rowsToTake
 import java.util.Arrays
 import java.util.concurrent.atomic.AtomicInteger
-import java.util.function.Function
 
 /**
  * Testing and mocking Calendar and Tasks Providers
  *
  * @author yvolk@yurivolkov.com
  */
-class MyContentResolver(val type: EventProviderType, val context: Context, val widgetId: Int) {
+class MyContentResolver(val type: EventProviderType, val settings: InstanceSettings) {
+    private val context = settings.context
+    private val widgetId = settings.widgetId
     private val requestsCounter = AtomicInteger()
-    val settings: InstanceSettings by lazy {
-        AllSettings.instanceFromId(
-            context, widgetId
-        )
-    }
 
-    fun isPermissionNeeded(providerType: EventProviderType): Boolean =
-        settings.isLiveMode && providerType.isPermissionNeeded
-
-    fun <R> foldAvailableSources(
-        uri: Uri, projection: Array<String>?,
-        identity: R, foldingFunction: (R) -> (Cursor) -> R
-    ): Try<R> {
-        var folded = identity
+    fun mapAvailableSources(
+        uri: Uri,
+        projection: Array<String>?,
+        readSource: (Cursor) -> EventSource,
+    ): Try<List<EventSource>> {
+        val sources = mutableListOf<EventSource>()
         try {
             queryAvailableSources(uri, projection).use { cursor ->
                 checkNotNull(cursor) { "No cursor returned for $uri" }
                 for (i in 0 until cursor.count) {
                     check(cursor.moveToPosition(i)) { "Cannot read source $i from $uri" }
-                    folded = foldingFunction(folded)(cursor)
+                    sources.add(readSource(cursor))
                 }
             }
         } catch (e: Exception) {
             return Try.failure(e)
         }
-        return Try.success(folded)
+        return Try.success(sources)
     }
 
     private fun queryAvailableSources(uri: Uri, projection: Array<String>?): Cursor? {
@@ -66,14 +59,14 @@ class MyContentResolver(val type: EventProviderType, val context: Context, val w
         return cursor
     }
 
-    fun onQueryEvents() {
-        requestsCounter.set(0)
-    }
-
     fun <R> foldEvents(
-        uri: Uri, projection: Array<String>?, selection: String,
-        selectionArgs: Array<String>?, sortOrder: String?,
-        identity: R, foldingFunction: Function<R, Function<Cursor, R>>
+        uri: Uri,
+        projection: Array<String>?,
+        selection: String,
+        selectionArgs: Array<String>?,
+        sortOrder: String?,
+        identity: R,
+        foldingFunction: (R, Cursor) -> R,
     ): R {
         var folded = identity
         val needToStoreResults: Boolean = QueryResultsStorage.getNeedToStoreResults(widgetId)
@@ -85,7 +78,7 @@ class MyContentResolver(val type: EventProviderType, val context: Context, val w
                     for (i in 0 until rowsToTake("queryForEvents", cursor.count)) {
                         cursor.moveToPosition(i)
                         if (needToStoreResults) result!!.addRow(cursor)
-                        folded = foldingFunction.apply(folded).apply(cursor)
+                        folded = foldingFunction(folded, cursor)
                     }
                 }
             }

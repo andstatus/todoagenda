@@ -100,7 +100,7 @@ class RemoteViewsFactory(val context: Context, private val widgetId: Int) {
 
     fun reload() {
         val settings = this.settings
-        val providers = settings.typesOfActiveEventProviders.mapNotNull { it.getEventProvider(settings.context, widgetId) }
+        val providers = settings.typesOfActiveEventProviders.mapNotNull { it.getEventProvider(settings) }
         val events = queryEventEntries(settings, providers)
         val layout = settings.eventEntryLayout.applier(settings, events)
         val visualizers = buildList {

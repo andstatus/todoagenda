@@ -71,7 +71,7 @@ class EventDebugActivity : MyActivity() {
 
         // After process death, replay local data without contacting a missing provider.
         if (settings == null || (!settings.isSnapshotMode && !generated)) return null
-        return when (val provider = type.getEventProvider(applicationContext, widgetId)) {
+        return when (val provider = type.getEventProvider(settings)) {
             is CalendarEventProvider -> provider.queryEvents().firstOrNull {
                 click is WidgetEntryClick.CalendarOccurrence && it.eventId == click.eventId &&
                     it.eventSource.source.id == click.sourceId &&

@@ -7,6 +7,7 @@ import android.provider.CalendarContract
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
 import org.andstatus.todoagenda.R
+import org.andstatus.todoagenda.calendar.CalendarEventProvider
 import org.andstatus.todoagenda.prefs.EventSource
 import org.andstatus.todoagenda.prefs.InstanceSettings
 import kotlin.random.Random
@@ -46,9 +47,7 @@ internal object FakeCalendarSource {
         val segments = uri.pathSegments
         val start = segments.getOrNull(segments.lastIndex - 1)?.toLongOrNull() ?: return cursor
         val end = uri.lastPathSegment?.toLongOrNull() ?: return cursor
-        val defaultColorCondition =
-            CalendarContract.Instances.DISPLAY_COLOR + EventProvider.EQUALS + CalendarContract.Instances.CALENDAR_COLOR
-        val onlyDefaultColor = selection?.contains(defaultColorCondition) == true
+        val onlyDefaultColor = selection?.contains(CalendarEventProvider.DEFAULT_COLOR_CONDITION) == true
         for (event in FakeCalendar.current().eventsFor(settings.clock.now())) {
             if (event.end.millis <= start || event.start.millis >= end) continue
             if (onlyDefaultColor && event.color != FakeCalendar.CALENDAR_COLOR) continue
